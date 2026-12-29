@@ -2,18 +2,16 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
     window.abprf_parent = jQuery('div.abprf_area');
 }
 function abprf_init(target = abprf_parent) {
+    abprf_toast_init();
     abprf_load_tabs(target);
     abprf_load_more(target);
     abprf_load_image(target);
-    // abptf_sortable(target);
-    // abptf_color_picker_init(target);
-    // abptf_wp_editor_init(target);
-    // abptf_location_selection(target);
-    // abptf_ticket_type_selection(target);
-    // abptf_toast_init(target);
-    // abptf_required(target);
-    // abptf_load_datepicker(target);
-    // abptf_init_dynamic_date_pickers();
+    abprf_load_datepicker(target);
+    abprf_init_all_dynamic_datepickers();
+    if (typeof abprf_admin_init === 'function') {
+        abprf_admin_init(target);
+    }
+    return true;
 }
 function abprf_load_tabs(parent = abprf_parent) {
     if (parent.find('.abp_tabs').length === 0) return;
@@ -60,54 +58,132 @@ function abprf_load_image(parent = abprf_parent) {
         }
         if (bg_url) {
             target.find('img').attr('src', bg_url).promise().done(function () {
-                abp_spinner_remove(target);
+                abprf_spinner_remove(target);
             });
         }
     });
     return true;
 }
-//==============================================================================================//
-function abprf_ajx_error(xhr, target) {
-    abp_spinner_remove(target);
-    if (xhr.response && xhr.response.data) {
-        abprf_toast_msg(xhr.response.data.msg, xhr.response.data.type);
-    }
-}
-//=============================================================================Load initial=================//
-(function ($) {
-    "use strict";
-    $(document).ready(function () {
-        abprf_load_datepicker();
-        abprf_init_all_dynamic_datepickers();
-        abprf_load_tabs();
-        $('body').find('div.abprf_area [data-image-href]').each(function () {
-            abp_spinner($(this));
+function abprf_load_datepicker(parent = abprf_parent) {
+    parent.find(".abp_datepicker.hasDatepicker").each(function () {
+        jQuery(this).removeClass('hasDatepicker').attr('id', '').removeData('datepicker').unbind();
+    }).promise().done(function () {
+        parent.find(".abp_datepicker").datepicker({
+            dateFormat: abprf_var.date_format, autoSize: true, changeMonth: true, changeYear: true, //showButtonPanel: true,
+            onSelect: function (dateString, data) {
+                let date = data.selectedYear + '-' + ('0' + (parseInt(data.selectedMonth) + 1)).slice(-2) + '-' + ('0' + parseInt(data.selectedDay)).slice(-2);
+                jQuery(this).closest('label').find('input[type="hidden"]').val(date).trigger('change');
+            }
         });
-        abprf_load_image();
-        if ($('.toast_msg_area').length === 0) {
-            $('div.abprf_area').first().append('<div class="toast_msg_area"></div>');
-        }
-        let toast_notices = $('body div.abprf_area ').find('.toast_notice');
-        if (toast_notices.length > 0) {
-            toast_notices.each(function (index) {
-                let current_notice = $(this);
-                let type = current_notice.attr('data-type') || 'info';
-                let msg = current_notice.html();
-                setTimeout(function () {
-                    abprf_toast_msg(msg, type);
-                }, index * 600);
+    });
+}
+function abprf_init_all_dynamic_datepickers(newSelector = null, newConfig = null) {
+    window.abprf_picker_data = window.abprf_picker_data || {};
+    if (newSelector && newConfig) {
+        window.abprf_picker_data[newSelector] = newConfig;
+    }
+    if (jQuery.isEmptyObject(window.abprf_picker_data)) {
+        return;
+    }
+    let currentDateFormat = (typeof abprf_var !== 'undefined' && abprf_var.date_format) ? abprf_var.date_format : 'yy-mm-dd';
+    jQuery.each(window.abprf_picker_data, function (selector, config) {
+        let $el = jQuery(selector);
+        if ($el.length) {
+            if ($el.hasClass('hasDatepicker')) {
+                $el.datepicker("destroy").removeClass('hasDatepicker').removeAttr('id').unbind();
+            }
+            $el.datepicker({
+                dateFormat: currentDateFormat,
+                autoSize: true,
+                changeMonth: true,
+                changeYear: true,
+                minDate: new Date(config.minYear, config.minMonth, config.minDay),
+                maxDate: new Date(config.maxYear, config.maxMonth, config.maxDay),
+                beforeShowDay: function (date) {
+                    var dmy = date.getDate() + "-" + (date.getMonth() + 1) + "-" + date.getFullYear();
+                    if (jQuery.inArray(dmy, config.activeDates) !== -1) {
+                        return [true, "enabled-date", config.txtAvail];
+                    } else {
+                        return [false, "disabled-date", config.txtUnavail];
+                    }
+                },
+                onSelect: function (dateString, data) {
+                    let date = data.selectedYear + '-' + ('0' + (parseInt(data.selectedMonth) + 1)).slice(-2) + '-' + ('0' + parseInt(data.selectedDay)).slice(-2);
+                    jQuery(this).closest('label').find('input[type="hidden"]').val(date).trigger('change');
+                }
             });
         }
     });
-    //======================================================================Outer Close==========//
-    $(document).click(function (e) {
-        let target = $(e.target);
-        if (target.closest('.abp_dropdown').length === 0) {
-            $('body').find('.dropdown_list').slideUp(250);
-        }
-    });
-}(jQuery));
-//=============================================================================Change icon and text=================//
+}
+//====================================================================================================//
+function abprf_required(input) {
+    if (input.val() !== '') {
+        input.removeClass('abp_required');
+        return true;
+    } else {
+        input.addClass('abp_required');
+        return false;
+    }
+}
+function abprf_alert($this, attr = 'alert') {
+    alert($this.data(attr));
+}
+function abprf_page_scroll(target) {
+    jQuery('html, body').animate({
+        scrollTop: target.offset().top -= 150
+    }, 1000);
+}
+//====================================================================================================//
+function abprf_toast_init() {
+    if (abprf_parent.find('.toast_msg_area').length === 0) {
+        abprf_parent.first().append('<div class="toast_msg_area"></div>');
+    }
+    let toast_notices = abprf_parent.find('.toast_notice');
+    if (toast_notices.length > 0) {
+        toast_notices.each(function (index) {
+            let current_notice = jQuery(this);
+            let type = current_notice.attr('data-type') || 'info';
+            let msg = current_notice.html();
+            setTimeout(function () {
+                abprf_toast_msg(msg, type);
+            }, index * 600);
+        });
+    }
+}
+function abprf_toast_msg(msg, type = 'info') {
+    const icons = {success: '✅', error: '❌', warn: '⚠️', info: 'ℹ️'};
+    const el = jQuery(`<div class="toast_msg_box ${type}"><span>${icons[type] || 'ℹ️'}</span><span>${msg}</span></div>`);
+    abprf_parent.find('.toast_msg_area').append(el).hide().fadeIn(200);
+    setTimeout(() => el.fadeOut(300, () => el.remove()), 3400);
+}
+//====================================================================================================//
+function abprf_content_toogle(target) {
+    let openClass = target.data('open-class');
+    let closeClass = target.data('close-class');
+    if (target.hasClass('content_switch') && openClass) {
+        target.removeClass().addClass(openClass);
+    }
+    if (!target.hasClass('content_switch') && closeClass) {
+        target.removeClass().addClass(closeClass)
+    }
+    let openIcon = target.data('open-icon');
+    let closeIcon = target.data('close-icon');
+    if (target.hasClass('content_switch') && openIcon) {
+        target.find('[data-icon]').removeClass().addClass(openIcon);
+    }
+    if (!target.hasClass('content_switch') && closeIcon) {
+        target.find('[data-icon]').removeClass().addClass(closeIcon)
+    }
+    let openText = target.data('open-text');
+    let closeText = target.data('close-text');
+    if (target.hasClass('content_switch') && openText) {
+        target.find('[data-text]').html(openText);
+    }
+    if (!target.hasClass('content_switch') && closeText) {
+        target.find('[data-text]').html(closeText);
+    }
+    target.toggleClass('content_switch');
+}
 function abprf_data_change($this) {
     abprf_load_image();
     abprf_class_change($this);
@@ -163,6 +239,103 @@ function abprf_input_value_change(currentTarget) {
         jQuery(this).trigger('change');
     });
 }
+//======================================================================================Loader==============//
+function abprf_spinner(target) {
+    if (target.find('.abp_spinner').length < 1) {
+        target.addClass('_p_relative').append('<div class="abp_spinner"></div>');
+    }
+}
+function abprf_spinner_remove(target = jQuery('body')) {
+    target.removeClass('_p_relative').find('.abp_spinner').remove();
+}
+//==============================================================================================//
+function abprf_wc_price_format(price) {
+    if (typeof price === 'string') {
+        price = Number(price);
+    }
+    price = price.toFixed(abprf_var.decimal_num);
+    let total_part = price.toString().split(".");
+    total_part[0] = total_part[0].replace(/\B(?=(\d{3})+(?!\d))/g, abprf_var.thousands_separator);
+    price = total_part.join(abprf_var.currency_decimal);
+    let price_text = '';
+    if (abprf_var.currency_position === 'right') {
+        price_text = price + abprf_var.currency_symbol;
+    } else if (abprf_var.currency_position === 'right_space') {
+        price_text = price + '&nbsp;' + abprf_var.currency_symbol;
+    } else if (abprf_var.currency_position === 'left') {
+        price_text = abprf_var.currency_symbol + price;
+    } else {
+        price_text = abprf_var.currency_symbol + '&nbsp;' + price;
+    }
+    if (abprf_var.currency_suffix) {
+        price_text = price + '&nbsp;' + abprf_var.currency_suffix;
+    }
+    return price_text;
+}
+function abprf_get_form_data(form_area) {
+    let formData = new FormData();
+    if (typeof tinymce !== 'undefined' && tinymce.triggerSave) {
+        tinymce.triggerSave();
+    }
+    form_area.find('input, select, textarea').each(function () {
+        let name = jQuery(this).attr('name');
+        let value = jQuery(this).val();
+        if (name) {
+            if (jQuery(this).attr('type') === 'checkbox' || jQuery(this).attr('type') === 'radio') {
+                if (jQuery(this).is(':checked')) {
+                    formData.append(name, value);
+                }
+            } else {
+                formData.append(name, value);
+            }
+        }
+    });
+    return formData;
+}
+function abprf_ajx_error(xhr, target) {
+    abprf_spinner_remove(target);
+    if (xhr.response && xhr.response.data) {
+        abprf_toast_msg(xhr.response.data.msg, xhr.response.data.type);
+    }
+}
+//==============================================================================================//
+window.abprf_switch_view = function (el, mode) {
+    const btn = jQuery(el);
+    const isGrid = mode === 'grid';
+    const fromClass = isGrid ? 'abp_lists' : 'abp_grid';
+    const toClass = isGrid ? 'abp_grid' : 'abp_lists';
+    const otherBtnClass = isGrid ? '.list_view' : '.grid_view';
+    const parent = btn.closest('.abp_pagination,.abp_booking');
+    const target = parent.find('.' + fromClass);
+    if (parent.length && target.length) {
+        parent.addClass('view-switching');
+        setTimeout(function () {
+            target.removeClass(fromClass).addClass(toClass);
+            parent.removeClass('view-switching');
+            parent.find(otherBtnClass).removeClass('abp_active');
+            btn.addClass('abp_active');
+            abprf_load_more();
+        }, 150);
+    }
+};
+//=============================================================================Load initial=================//
+(function ($) {
+    "use strict";
+    $(document).ready(function () {
+        $('body').find('div.abprf_area [data-image-href]').each(function () {
+            abprf_spinner($(this));
+        });
+        abprf_init();
+    });
+    //======================================================================Outer Close==========//
+    $(document).click(function (e) {
+        let target = $(e.target);
+        if (target.closest('.abp_dropdown').length === 0) {
+            $('body').find('.dropdown_list').slideUp(250);
+        }
+    });
+}(jQuery));
+//=============================================================================Change icon and text=================//
 (function ($) {
     "use strict";
     $(document).on('click', '.abprf_area [data-all-change]', function () {
@@ -232,13 +405,6 @@ function abprf_target_open(close_id, $this) {
         jQuery('body').find('[data-close="' + close_id + '"]').slideDown(250);
     }
     return true;
-}
-function abprf_popup_close(target_id = '') {
-    if (target_id) {
-        jQuery('body').find('[data-popup="' + target_id + '"]').find('.popup_close').trigger('click');
-    } else {
-        jQuery('body').find('.popup_close').trigger('click');
-    }
 }
 (function ($) {
     "use strict";
@@ -481,15 +647,6 @@ function abprf_popup_close(target_id = '') {
     $(document).on('keyup change', 'div.abprf_area [required]', function () {
         abprf_required($(this));
     });
-    function abprf_required(input) {
-        if (input.val() !== '') {
-            input.removeClass('abprf_required');
-            return true;
-        } else {
-            input.addClass('abprf_required');
-            return false;
-        }
-    }
     //==============================================================================custom select ================//
     $(document).on("click", "div.abprf_area .abp_dropdown .dropdown_list li", function (e) {
         e.preventDefault();
@@ -563,7 +720,7 @@ function abprf_popup_close(target_id = '') {
 }(jQuery));
 //================================================================================Filter and pagination=================//
 function abprf_filter(parent) {
-    abp_spinner(parent);
+    abprf_spinner(parent);
     let cat_id = parent.find('[name="cat_id"]').val();
     let loc_id = parent.find('[name="loc_id"]').val();
     let brand_id = parent.find('[name="brand_id"]').val();
@@ -647,168 +804,42 @@ function abprf_pagination_item(parent) {
     } else {
         parent.find('.live_pagination').removeAttr('disabled').show();
     }
-    abp_spinner_remove(parent);
+    abprf_spinner_remove(parent);
 }
 (function ($) {
     "use strict";
-    $(document).on('change', 'div.abprf_area .rf_pagination [name="cat_id"]', function () {
-        let parent = $(this).closest('div.rf_pagination');
+    $(document).on('change', 'div.abprf_area .abp_pagination [name="cat_id"]', function () {
+        let parent = $(this).closest('.abp_pagination');
         abprf_filter(parent);
     });
-    $(document).on('abp_trigger', 'div.abprf_area .rf_pagination [name="cat_id"]', function () {
-        let parent = $(this).closest('div.rf_pagination');
+    $(document).on('abp_trigger', 'div.abprf_area .abp_pagination [name="cat_id"]', function () {
+        let parent = $(this).closest('.abp_pagination');
         abprf_filter(parent);
     });
-    $(document).on('change', 'div.abprf_area .rf_pagination [name="loc_id"]', function () {
-        let parent = $(this).closest('div.rf_pagination');
+    $(document).on('change', 'div.abprf_area .abp_pagination [name="loc_id"]', function () {
+        let parent = $(this).closest('.abp_pagination');
         abprf_filter(parent);
     });
-    $(document).on('abp_trigger', 'div.abprf_area .rf_pagination [name="loc_id"]', function () {
-        let parent = $(this).closest('div.rf_pagination');
+    $(document).on('abp_trigger', 'div.abprf_area .abp_pagination [name="loc_id"]', function () {
+        let parent = $(this).closest('.abp_pagination');
         abprf_filter(parent);
     });
-    $(document).on('change', 'div.abprf_area .rf_pagination [name="brand_id"]', function () {
-        let parent = $(this).closest('div.rf_pagination');
+    $(document).on('change', 'div.abprf_area .abp_pagination [name="brand_id"]', function () {
+        let parent = $(this).closest('.abp_pagination');
         abprf_filter(parent);
     });
-    $(document).on('abp_trigger', 'div.abprf_area .rf_pagination [name="brand_id"]', function () {
-        let parent = $(this).closest('div.rf_pagination');
+    $(document).on('abp_trigger', 'div.abprf_area .abp_pagination [name="brand_id"]', function () {
+        let parent = $(this).closest('.abp_pagination');
         abprf_filter(parent);
     });
-    $(document).on('click', 'div.abprf_area  .grid_view', function () {
-        let parent = $(this).closest('div.abprf_area');
-        let container = parent.find('.abprf_lists');
-        if (container) {
-            container.addClass('view-switching');
-            setTimeout(function () {
-                container.removeClass('abprf_lists').addClass('abprf_grid');
-                container.removeClass('view-switching');
-            }, 150);
-        }
-        parent.find('.list_view').removeClass('abp_active');
-        $(this).addClass('abp_active');
-        abprf_load_more();
-    });
-    $(document).on('click', 'div.abprf_area  .list_view', function () {
-        let parent = $(this).closest('div.abprf_area');
-        let container = parent.find('.abprf_grid');
-        if (container) {
-            container.addClass('view-switching');
-            setTimeout(function () {
-                container.removeClass('abprf_grid').addClass('abprf_lists');
-                container.removeClass('view-switching');
-                abprf_load_more();
-            }, 150);
-        }
-        parent.find('.grid_view').removeClass('abp_active');
-        $(this).addClass('abp_active');
-    });
-    $(document).on('click', 'div.abprf_area .rf_pagination .live_pagination', function () {
-        let parent = $(this).closest('div.rf_pagination');
-        abp_spinner(parent);
+    $(document).on('click', 'div.abprf_area .abp_pagination .live_pagination', function () {
+        let parent = $(this).closest('.abp_pagination');
+        abprf_spinner(parent);
         let pagination_page = parseInt($(this).attr('data-load-more')) + 1;
         $(this).attr('data-load-more', pagination_page);
         abprf_live_pagination(parent);
     });
 }(jQuery));
-//=================================================================================Date picker & Sticky & Price Format & Page Scroll==============//
-function abprf_load_datepicker(parent = jQuery('.abprf_area')) {
-    parent.find(".abp_datepicker.hasDatepicker").each(function () {
-        jQuery(this).removeClass('hasDatepicker').attr('id', '').removeData('datepicker').unbind();
-    }).promise().done(function () {
-        parent.find(".abp_datepicker").datepicker({
-            dateFormat: abprf_var.date_format, autoSize: true, changeMonth: true, changeYear: true, //showButtonPanel: true,
-            onSelect: function (dateString, data) {
-                let date = data.selectedYear + '-' + ('0' + (parseInt(data.selectedMonth) + 1)).slice(-2) + '-' + ('0' + parseInt(data.selectedDay)).slice(-2);
-                jQuery(this).closest('label').find('input[type="hidden"]').val(date).trigger('change');
-            }
-        });
-    });
-}
-function abprf_init_all_dynamic_datepickers(newSelector = null, newConfig = null) {
-    window.abprf_picker_data = window.abprf_picker_data || {};
-    if (newSelector && newConfig) {
-        window.abprf_picker_data[newSelector] = newConfig;
-    }
-    if (jQuery.isEmptyObject(window.abprf_picker_data)) {
-        return;
-    }
-    let currentDateFormat = (typeof abprf_var !== 'undefined' && abprf_var.date_format) ? abprf_var.date_format : 'yy-mm-dd';
-    jQuery.each(window.abprf_picker_data, function (selector, config) {
-        let $el = jQuery(selector);
-        if ($el.length) {
-            if ($el.hasClass('hasDatepicker')) {
-                $el.datepicker("destroy").removeClass('hasDatepicker').removeAttr('id').unbind();
-            }
-            $el.datepicker({
-                dateFormat: currentDateFormat,
-                autoSize: true,
-                changeMonth: true,
-                changeYear: true,
-                minDate: new Date(config.minYear, config.minMonth, config.minDay),
-                maxDate: new Date(config.maxYear, config.maxMonth, config.maxDay),
-                beforeShowDay: function (date) {
-                    var dmy = date.getDate() + "-" + (date.getMonth() + 1) + "-" + date.getFullYear();
-                    if (jQuery.inArray(dmy, config.activeDates) !== -1) {
-                        return [true, "enabled-date", config.txtAvail];
-                    } else {
-                        return [false, "disabled-date", config.txtUnavail];
-                    }
-                },
-                onSelect: function (dateString, data) {
-                    let date = data.selectedYear + '-' + ('0' + (parseInt(data.selectedMonth) + 1)).slice(-2) + '-' + ('0' + parseInt(data.selectedDay)).slice(-2);
-                    jQuery(this).closest('label').find('input[type="hidden"]').val(date).trigger('change');
-                }
-            });
-        }
-    });
-}
-function abprf_alert($this, attr = 'alert') {
-    alert($this.data(attr));
-}
-function abprf_page_scroll(target) {
-    jQuery('html, body').animate({
-        scrollTop: target.offset().top -= 150
-    }, 1000);
-}
-function abprf_toast_msg(msg, type = 'info') {
-    const icons = {success: '✅', error: '❌', warn: '⚠️', info: 'ℹ️'};
-    const el = jQuery(`<div class="toast_msg_box ${type}"><span>${icons[type] || 'ℹ️'}</span><span>${msg}</span></div>`);
-    jQuery('div.abprf_area .toast_msg_area').append(el).hide().fadeIn(200);
-    setTimeout(() => el.fadeOut(300, () => el.remove()), 3400);
-}
-function abprf_wc_price_format(price) {
-    if (typeof price === 'string') {
-        price = Number(price);
-    }
-    price = price.toFixed(abprf_var.decimal_num);
-    let total_part = price.toString().split(".");
-    total_part[0] = total_part[0].replace(/\B(?=(\d{3})+(?!\d))/g, abprf_var.thousands_separator);
-    price = total_part.join(abprf_var.currency_decimal);
-    let price_text = '';
-    if (abprf_var.currency_position === 'right') {
-        price_text = price + abprf_var.currency_symbol;
-    } else if (abprf_var.currency_position === 'right_space') {
-        price_text = price + '&nbsp;' + abprf_var.currency_symbol;
-    } else if (abprf_var.currency_position === 'left') {
-        price_text = abprf_var.currency_symbol + price;
-    } else {
-        price_text = abprf_var.currency_symbol + '&nbsp;' + price;
-    }
-    if (abprf_var.currency_suffix) {
-        price_text = price + '&nbsp;' + abprf_var.currency_suffix;
-    }
-    return price_text;
-}
-//======================================================================================Loader==============//
-function abp_spinner(target) {
-    if (target.find('.abp_spinner').length < 1) {
-        target.addClass('_p_relative').append('<div class="abp_spinner"></div>');
-    }
-}
-function abp_spinner_remove(target = jQuery('body')) {
-    target.removeClass('_p_relative').find('.abp_spinner').remove();
-}
 //=============================================================================Slider=================//
 (function ($) {
     "use strict";

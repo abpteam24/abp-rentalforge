@@ -2,7 +2,7 @@
     if (!defined('ABSPATH')) {
         exit;
     }
-    add_action('abprf_post_filter_template', function ($params) {
+    add_action('abprf_post_filter', function ($params) {
         if (!is_array($params)) {
             return;
         }
@@ -102,9 +102,9 @@
                         </label>
                     <?php }
                     if ($style === 'grid' || $style === 'list') { ?>
-                        <div class="_group_content">
-                            <button type="button" class="_btn_light_info_xs_fs_h6 grid_view <?php echo esc_attr($style === 'grid' ? 'abp_active' : ''); ?>"><span class="fas fa-table-cells"></span></button>
-                            <button type="button" class="_btn_light_info_xs_fs_h6 list_view <?php echo esc_attr($style === 'list' ? 'abp_active' : ''); ?>"><span class="fas fa-list"></span></button>
+                        <div class="_gap_xs">
+                            <button type="button" class="_btn_light_theme grid_view <?php echo esc_attr($style === 'grid' ? 'abp_active' : ''); ?>" onclick="abprf_switch_view(this, 'grid')"><span class="fas fa-table-cells"></span></button>
+                            <button type="button" class="_btn_light_theme list_view <?php echo esc_attr($style === 'list' ? 'abp_active' : ''); ?>" onclick="abprf_switch_view(this, 'list')"><span class="fas fa-list"></span></button>
                         </div>
                     <?php } ?>
             </div>

@@ -5,18 +5,18 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
     "use strict";
     let abprf_time_slot_infos = JSON.parse(abprf_infos.date_info);
     $(document).ready(function () {
-        $('body').find('#abprf_search_area').each(function () {
+        $('body').find('div.abprf_area #abp_seach_area').each(function () {
             load_start_time($(this));
         })
     });
-    $(document).on('abp_trigger', '#abprf_search_area [name="post_id"]', function () {
+    $(document).on('abp_trigger', 'div.abprf_area #abp_seach_area [name="post_id"]', function () {
         let post_id = $(this).val();
         load_global_data(post_id, $(this));
     });
     $(document).on('click', 'div.abprf_area .pagination_item .select_post', function (e) {
         e.preventDefault();
         let post_id = parseInt($(this).attr('data-post_id'));
-        let target = $(this).closest('div.abprf_area').find('#abprf_search_area .post_selection .dropdown_list li');
+        let target = $(this).closest('div.abprf_area').find('#abp_seach_area .post_selection .dropdown_list li');
         target.each(function () {
             if (parseInt($(this).attr('data-value')) === post_id) {
                 $(this).trigger('click');
@@ -24,18 +24,18 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
             }
         });
     });
-    $(document).on("change", "#abprf_search_area [name='rent_start_date']", function (e) {
+    $(document).on("change", "div.abprf_area #abp_seach_area [name='rent_start_date']", function (e) {
         e.preventDefault();
-        let parent = $(this).closest("#abprf_search_area");
+        let parent = $(this).closest("#abp_seach_area");
         let rent_rule = $.trim(parent.find('[name="rent_rule"]').val());
         load_start_time(parent);
         if (rent_rule === 'daily' || rent_rule === 'multi_day' || rent_rule === 'monthly' || rent_rule === 'multi_month') {
             load_end_date(parent);
         }
     });
-    $(document).on("change", "#abprf_search_area [name='rent_end_date']", function (e) {
+    $(document).on("change", "div.abprf_area #abp_seach_area [name='rent_end_date']", function (e) {
         e.preventDefault();
-        let parent = $(this).closest("#abprf_search_area");
+        let parent = $(this).closest("#abp_seach_area");
         let rent_rule = $.trim(parent.find('[name="rent_rule"]').val());
         if (rent_rule === 'multi_day') {
             let date = parent.find('[name="rent_end_date"]').val();
@@ -43,9 +43,9 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
             load_end_time(parent, date, start_time);
         }
     });
-    $(document).on("change", "#abprf_search_area [name='start_time']", function (e) {
+    $(document).on("change", "div.abprf_area #abp_seach_area [name='start_time']", function (e) {
         e.preventDefault();
-        let parent = $(this).closest("#abprf_search_area");
+        let parent = $(this).closest("#abp_seach_area");
         let rent_rule = $.trim(parent.find('[name="rent_rule"]').val());
         if (rent_rule === 'hourly') {
             let date = parent.find('[name="rent_start_date"]').val();
@@ -58,10 +58,10 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
             load_end_time(parent, date, start_time);
         }
     });
-    $(document).on('submit', '#abprf_search_area form.abprf_property_form', function (e) {
+    $(document).on('submit', 'div.abprf_area #abp_seach_area form.abprf_property_form', function (e) {
         e.preventDefault();
         let parent = $(this).closest('.abprf_area');
-        let form_area = $(this).closest('#abprf_search_area');
+        let form_area = $(this).closest('#abp_seach_area');
         let rent_rule = $.trim(form_area.find('[name="rent_rule"]').val());
         let post_id = form_area.find('[name="post_id"]').val();
         if (!post_id || post_id.trim() === "") {
@@ -108,20 +108,20 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
                 return;
             }
         }
-        let target = parent.find('.abprf_booking');
+        let target = parent.find('.abp_booking');
         let formData = new FormData(this);
         formData.append('action', 'abprf_load_property');
         formData.append('nonce', abprf_infos.nonce);
         $.ajax({
             type: 'POST', url: abprf_infos.ajax_url, contentType: false, processData: false, data: formData,
             beforeSend: function () {
-                abp_spinner(target);
-                abp_spinner(form_area);
+                abprf_spinner(target);
+                abprf_spinner(form_area);
                 abprf_toast_msg(abprf_infos.msg.property_loading);
             },
             success: function (response) {
-                abp_spinner_remove(target);
-                abp_spinner_remove(form_area);
+                abprf_spinner_remove(target);
+                abprf_spinner_remove(form_area);
                 if (response.data && response.data.hasOwnProperty('property_info')) {
                     target.find('.property_item_area').html(response.data.property_info);
                     target.find('.property_others').html(response.data.property_others);
@@ -141,17 +141,18 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
         let text_val = $this.siblings('input').val() + ' ' + abprf_infos.msg.loading;
         let parent = $this.closest('.abprf_area');
         let target_form = parent.find('.global_form');
-        let target_area = parent.find('.abprf_global_registration');
+        let target_area = parent.find('.abp_global_registration');
+        let list_style = target_form.length>0?target_form.find('input[name="list_style"]').val():'';
         $.ajax({
             type: 'POST', url: abprf_infos.ajax_url, data: {
-                "action": "abprf_get_global_booking", 'post_id': post_id, 'nonce': abprf_infos.nonce
+                "action": "abprf_get_global_booking", 'post_id': post_id, 'list_style':list_style,'nonce': abprf_infos.nonce
             }, beforeSend: function () {
-                abp_spinner(target_form);
-                abp_spinner(target_area);
+                abprf_spinner(target_form);
+                abprf_spinner(target_area);
                 abprf_toast_msg(text_val);
             }, success: function (response) {
-                abp_spinner_remove(target_form);
-                abp_spinner_remove(target_area);
+                abprf_spinner_remove(target_form);
+                abprf_spinner_remove(target_area);
                 if (response.data && response.data.hasOwnProperty('form') && response.data.hasOwnProperty('details')) {
                     target_form.html(response.data.form).promise().done(function () {
                         if (response.data.hasOwnProperty('start_date') && $('#start_date').length > 0) {
@@ -222,11 +223,11 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
         $.ajax({
             type: 'POST', url: abprf_infos.ajax_url, contentType: false, processData: false, data: formData,
             beforeSend: function () {
-                abp_spinner(target);
+                abprf_spinner(target);
                 abprf_toast_msg(abprf_infos.msg.end_date_loading);
             },
             success: function (response) {
-                abp_spinner_remove(target);
+                abprf_spinner_remove(target);
                 if (response.data && response.data.hasOwnProperty('html')) {
                     target.html(response.data.html).promise().done(function () {
                         if (response.data.hasOwnProperty('picker_config') && response.data.picker_config) {
@@ -281,7 +282,7 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
 }(jQuery));
 (function ($) {
     "use strict";
-    $(document).on("abp_trigger", "div.abprf_booking [name='property_check[]']", function (e) {
+    $(document).on("abp_trigger", "div.abprf_area .abp_booking [name='property_check[]']", function (e) {
         e.preventDefault();
         let $this = $(this);
         let parent = $this.closest(".select_property");
@@ -293,18 +294,18 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
         }
         parent.find('[name="property_qty[]"]').trigger('change');
     });
-    $(document).on('change', 'div.abprf_booking [name="property_qty[]"]', function () {
-        let parent = $(this).closest('div.abprf_booking');
+    $(document).on('change', 'div.abprf_area .abp_booking [name="property_qty[]"]', function () {
+        let parent = $(this).closest('.abp_booking');
         all_management(parent);
     })
-    $(document).on('change', 'div.abprf_booking .ex_price_calculate', function () {
-        let parent = $(this).closest('div.abprf_booking');
+    $(document).on('change', 'div.abprf_area .abp_booking .ex_price_calculate', function () {
+        let parent = $(this).closest('.abp_booking');
         all_management(parent);
     });
-    $(document).on('click', 'div.abprf_booking .abprf_book_continue', function (e) {
+    $(document).on('click', 'div.abprf_area .abp_booking .abp_book_continue', function (e) {
         e.preventDefault();
         let current = $(this);
-        let parent = current.closest('div.abprf_booking');
+        let parent = current.closest('.abp_booking');
         if (get_quantity(parent) > 0) {
             if (submit_validation(current) < 1) {
                 let cartBtn = parent.find("[name='add-to-cart']");
@@ -410,7 +411,7 @@ if (!window.abprf_parent || !window.abprf_parent.length) {
         current.closest('form').find("[required]").each(function () {
             let value = $(this).val();
             if (!value || value === ' ' || value === 'undefined' || value === '') {
-                $(this).trigger('focus').addClass('abprf_required');
+                $(this).trigger('focus').addClass('abp_required');
                 exit++;
             }
         });

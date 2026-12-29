@@ -27,12 +27,12 @@
 				$abprf_infos['property_id']   = $property['id'] ?? '';
 				//echo '<pre>';print_r($property );echo '</pre>';
 				?>
-                <div class="property_item item_box_1 <?php echo esc_attr( $abprf_infos['add_class'] ?? '' ); ?>" data-cat_id="<?php echo esc_attr( $cat_id ); ?>" data-loc_id="<?php echo esc_attr( $loc_id ); ?>" data-brand_id="<?php echo esc_attr( $brand_id ); ?>">
+                <div class="property_item item_box <?php echo esc_attr( $abprf_infos['add_class'] ?? '' ); ?>" data-cat_id="<?php echo esc_attr( $cat_id ); ?>" data-loc_id="<?php echo esc_attr( $loc_id ); ?>" data-brand_id="<?php echo esc_attr( $brand_id ); ?>">
                     <div class="item_head">
-						<?php ABPRF_Layout::image_icon( ($others['icon'] ?? ''),'' ); ?>
+						<?php ABPRF_Layout::image_icon( ($others['icon'] ?? ''),'svg_icon' ); ?>
                     </div>
-                    <div class="item_body">
-                        <div>
+                    <div class="item_body _fc_gap_xxs">
+                        <div class="_fc_gap_xxs">
                             <h5 class="abp list_title">
 								<?php echo esc_html( $property_name ); ?>
 								<?php if ( ($property['brand'] ?? '') && ABPRF_Function::on_off( 'brand' )  ) { ?>

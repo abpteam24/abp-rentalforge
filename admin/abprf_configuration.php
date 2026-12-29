@@ -5,8 +5,6 @@ if (!defined('ABSPATH')) {
 if (!class_exists('ABPRF_Configuration')) {
 	class ABPRF_Configuration {
 		public function __construct() {
-			add_action('abprf_notice', [$this, 'wc_notice']);
-			add_action('wp_ajax_abprf_dismiss_pro_offer', array($this, 'dismiss_pro_offer'));
 			add_action('admin_init', array($this, 'admin_init'));
 			add_action('abprf_load_configuration', array($this, 'load_configuration'));
 			add_action('update_option_abprf_configuration', array($this, 'permalink_flush'));
@@ -18,47 +16,6 @@ if (!class_exists('ABPRF_Configuration')) {
 			add_filter('pre_update_option_abprf_pdf', array($this, 'update_sanitize'), 10, 3);
 			add_filter('pre_update_option_abprf_pdf_list', array($this, 'update_sanitize'), 10, 3);
 			add_filter('pre_update_option_abprf_csv', array($this, 'update_sanitize'), 10, 3);
-		}
-		public function wc_notice(): void {
-			$pro_active = defined('ABPRF_DIR_PRO');
-			$offer_key = 'abprf_pro_offer_dismissed_' . get_current_user_id();
-			$offer_dismissed = get_transient($offer_key);
-			if (ABPRF_WC < 2) { ?>
-                <div class="_section_1_xs abp_notice">
-                    <h6 class=" abp_color_warning_gap_xs"><span class="fas fa-exclamation-triangle"></span><?php esc_html_e('ABP RentalForge is entirely dependent on the WooCommerce plugin. Please install and activate the WooCommerce plugin otherwise the plugin will not work. Installing this tool may take some time', 'abp-rentalforge'); ?></h6>
-					<?php if (ABPRF_WC == 1) { ?>
-                        <button class="_btn_warning_xs" onclick="abprf_wc_config('wc_active')" type="button"><span class="fas fa-tasks"></span><?php esc_html_e('Active Now', 'abp-rentalforge'); ?></button>
-					<?php } else { ?>
-                        <button class="_btn_warning_xs" onclick="abprf_wc_config('wc_install_active')" type="button"><span class="fas fa-file-download"></span><?php esc_html_e('Install & Active Now', 'abp-rentalforge'); ?></button>
-					<?php } ?>
-                </div>
-				<?php
-			}
-			if (!$pro_active && !$offer_dismissed) { ?>
-                <div class="dash_card" id="abprf-pro-offer-notice" style="padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,#fff7e6 0%,#ffffff 100%);border:1px solid #f5b700;">
-                    <div class="_gap_xs">
-                        <div style="color:#b8860b;font-size:18px;"><i class="fas fa-gift"></i></div>
-                        <div>
-                            <strong style="color:#8a6d3b;"><?php esc_html_e('Limited Time Offer - 50% OFF!', 'abp-rentalforge'); ?></strong>
-                            <div style="color:#8a6d3b;margin-top:2px;"><?php echo wp_kses_post(__('Use coupon code <strong id="abprf-pro-offer-code">ABP50</strong> at checkout.', 'abp-rentalforge')); ?>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="_gap_xs">
-                        <button type="button" class="_btn_theme_xs abprf-copy-offer-code"><i class="fas fa-copy"></i> <?php esc_html_e('Copy Code', 'abp-rentalforge'); ?></button>
-                        <a href="https://abp-team.com/downloads/abp-rentalforge-pro/" target="_blank" class="_btn_warning_xs"><i class="fas fa-shopping-cart"></i> <?php esc_html_e('Buy PRO Now', 'abp-rentalforge'); ?></a>
-                        <button type="button" class="_btn_theme_xs abprf-dismiss-pro-offer"><i class="fas fa-times"></i> <?php esc_html_e('Dismiss', 'abp-rentalforge'); ?></button>
-                    </div>
-                </div>
-			<?php }
-		}
-		public function dismiss_pro_offer(): void {
-			if (!check_ajax_referer('abprf_admin_ajax_nonce', 'nonce', false) || !current_user_can('manage_options')) {
-				wp_send_json_error(['msg' => __('Invalid security token or Insufficient permissions.', 'abp-rentalforge'), 'type' => 'warn'], 403);
-			}
-			$offer_key = 'abprf_pro_offer_dismissed_' . get_current_user_id();
-			set_transient($offer_key, 1, 24 * HOUR_IN_SECONDS);
-			wp_send_json_success(['msg' => __('Offer dismissed.', 'abp-rentalforge')]);
 		}
 		public function admin_init(): void {
 			foreach ($this->configuration_section() as $section) {
@@ -114,7 +71,7 @@ if (!class_exists('ABPRF_Configuration')) {
 			$fields = $all_fields[$section_id] ?? [];
 			$current_section = [];
 			?>
-            <div id="abprf_configuration" class="_section_card">
+            <div id="abprf_configuration" class="">
                 <div class="abp_tabs tab_left">
                     <ul class="abp tab_lists">
 						<?php foreach ($all_sections as $tab) {
@@ -123,9 +80,9 @@ if (!class_exists('ABPRF_Configuration')) {
 								$key = preg_replace('/^abprf_/', '', $tab_id);
 								$current_section = $key == $active_tab ? $tab : $current_section; ?>
                                 <li data-href="<?php echo esc_url(ABPRF_Function::build_url('configuration', ['configuration' => $key])); ?>" class="<?php echo esc_attr($active_tab == $key ? 'abp_active' : ''); ?>">
-									<?php ABPRF_Layout::image_icon($tab['icon'] ?? '');
-									ABPRF_Static::svg($tab['svg'] ?? '');
-									echo esc_html($tab['menu'] ?? ''); ?>
+									<?php ABPRF_Layout::image_icon($tab['icon'] ?? ''); ?>
+									<?php ABPRF_Static::svg($tab['svg'] ?? ''); ?>
+									<?php echo esc_html($tab['menu'] ?? ''); ?>
                                 </li>
 							<?php }
 						} ?>
@@ -133,9 +90,16 @@ if (!class_exists('ABPRF_Configuration')) {
                     <div class="tab_content <?php echo esc_attr($section_id); ?>">
 						<?php if (sizeof($fields) > 0) {
 							$title = $current_section['menu'] ?? ''; ?>
-                            <h4 class="abp"><?php echo esc_html($title . ' ' . __('Configuration', 'abp-rentalforge')); ?></h4>
-                            <div class="_divider_xs"></div>
                             <form method="post" action="options.php">
+                                <div class="_fj_between">
+                                    <h4 class="abp_color_theme_gap_xs">
+	                                    <?php ABPRF_Layout::image_icon($current_section['icon'] ?? ''); ?>
+	                                    <?php ABPRF_Static::svg($current_section['svg'] ?? ''); ?>
+                                        <?php echo esc_html($title . ' ' . __('Configuration', 'abp-rentalforge')); ?>
+                                    </h4>
+                                    <button type="submit" class="_btn_theme" value="submit"><?php ABPRF_Static::svg('save'); ?><?php echo esc_html(__('Save', 'abp-rentalforge') . ' ' . $title . ' ' . __('Configuration', 'abp-rentalforge')); ?></button>
+                                </div>
+                                <div class="_divider_xs"></div>
                                 <div class="group_setting">
 									<?php
 									settings_fields($section_id);
@@ -188,9 +152,6 @@ if (!class_exists('ABPRF_Configuration')) {
 									}
 									?>
                                 </div>
-                                <div class="_divider_xs"></div>
-                                <button type="submit" class="_btn_theme" value="submit"><?php ABPRF_Static::svg('save');
-									echo esc_html(__('Save', 'abp-rentalforge') . ' ' . $title . ' ' . __('Configuration', 'abp-rentalforge')); ?></button>
                             </form>
 						<?php } else {
 							do_action('abprf_global_' . $active_tab, $abprf_info);
@@ -230,8 +191,11 @@ if (!class_exists('ABPRF_Configuration')) {
 			if (ABPRF_Function::on_off('client_info')) {
 				$configuration[] = array('id' => 'abprf_client_form', 'icon' => '📋', 'menu' => __('Client Form', 'abp-rentalforge'));
 			}
-			if (ABPRF_Function::on_off('tc') || ABPRF_Function::on_off('faq')) {
-				$configuration[] = array('id' => 'abprf_resource', 'icon' => '📚', 'menu' => __('Resources', 'abp-rentalforge'));
+			if (ABPRF_Function::on_off('faq')) {
+				$configuration[] = array('id' => 'abprf_faq', 'icon' => '❓', 'menu' => __('F.A.Q', 'abp-rentalforge'));
+			}
+			if (ABPRF_Function::on_off('tc')) {
+				$configuration[] = ['id' => 'abprf_tc', 'icon' => '🤝', 'menu' => __('Term & Conditions', 'abp-rentalforge')];
 			}
 			if (ABPRF_Function::on_off('category')) {
 				$configuration[] = array('id' => 'abprf_category', 'icon' => '🏘️', 'menu' => ABPRF_Function::category_label());
@@ -247,7 +211,7 @@ if (!class_exists('ABPRF_Configuration')) {
 			$contact = apply_filters('abprf_contact_after', array(
 				array('id' => 'abprf_slider', 'icon' => 'fas fa-photo-video', 'menu' => __('Slider', 'abp-rentalforge')),
 				array('id' => 'abprf_contact', 'icon' => 'fas fa-id-card-alt', 'menu' => __('Contact Information', 'abp-rentalforge')),
-				array('id' => 'abprf_css_var', 'icon' => 'fas fa-drafting-compass', 'menu' => __('CSS Property', 'abp-rentalforge')),
+				array('id' => 'abprf_css_var', 'icon' => 'fa fa-heading', 'menu' => __('Typography', 'abp-rentalforge')),
 			));
 			return array_merge($configuration, $contact);
 		}
@@ -598,7 +562,7 @@ if (!class_exists('ABPRF_Configuration')) {
 						'label' => __('Base Color', 'abp-rentalforge'),
 						'desc' => __('Pick the primary corporate core signature theme color for accents, links, and buttons.', 'abp-rentalforge'),
 						'type' => 'color',
-						'default' => '#95951c'
+						'default' => '#0e7490'
 					),
 					array(
 						'name' => 'color_theme_alternate',
@@ -695,32 +659,20 @@ if (!class_exists('ABPRF_Configuration')) {
 						'validation' => 'validation_number'
 					),
 					array(
-						'name' => 'color_button',
-						'label' => __('Button Text Color', 'abp-rentalforge'),
-						'desc' => __('Pick a default foreground color shade for interactive typography labels inside button boundaries.', 'abp-rentalforge'),
-						'type' => 'color',
-						'default' => '#FFF'
+						'name' => 'fs_small',
+						'label' => __('Small Font Size', 'abp-rentalforge'),
+						'desc' => __('Specify the responsive scaling text size applied directly to interactive call-to-action control items.', 'abp-rentalforge'),
+						'type' => 'number',
+						'default' => '11',
+						'validation' => 'validation_number'
 					),
 					array(
-						'name' => 'bg_button',
-						'label' => __('Button Background Color', 'abp-rentalforge'),
-						'desc' => __('Set the default fill backdrop hexadecimal color value for transactional action trigger containers.', 'abp-rentalforge'),
-						'type' => 'color',
-						'default' => '#222'
-					),
-					array(
-						'name' => 'color_warning',
-						'label' => __('Warning Color', 'abp-rentalforge'),
-						'desc' => __('Define the system default color block layout rule reserved for error outputs, alerts, or pending notices.', 'abp-rentalforge'),
-						'type' => 'color',
-						'default' => '#E67C30'
-					),
-					array(
-						'name' => 'bg_section',
-						'label' => __('Section Background Color', 'abp-rentalforge'),
-						'desc' => __('Determine the fallback structural base background color applied to global layout wrapper segment panels.', 'abp-rentalforge'),
-						'type' => 'color',
-						'default' => '#FAFCFE'
+						'name' => 'gap',
+						'label' => __('Margin/Pagging/Gap', 'abp-rentalforge'),
+						'desc' => __('Default = Base value. Used for standard spacing across margin, padding, and gap. Large = 2× Default; Small = ½ Default.', 'abp-rentalforge'),
+						'type' => 'number',
+						'default' => '10',
+						'validation' => 'validation_number'
 					),
 				)
 			));
@@ -728,7 +680,7 @@ if (!class_exists('ABPRF_Configuration')) {
 		public static function description($option): void {
 			$desc = $option['desc'] ?? '';
 			if ($desc) { ?>
-                <div class="_divider_xs"></div>
+                <div class="_divider_xxs"></div>
 				<?php
 				ABPRF_Layout::info_text('', $desc);
 			}
@@ -873,7 +825,7 @@ if (!class_exists('ABPRF_Configuration')) {
 			$section_target = $option['collapse_target'] ?? [];
 			?>
             <div class="setting_item <?php echo esc_attr($option['class'] ?? ''); ?>" <?php if (!empty($section_target)) { ?> data-collapse="#<?php echo esc_attr($section_target); ?>"  <?php } ?>>
-                <div class="_f_wrap_fj_between_fa_center">
+                <div class="_fj_between_fa_start">
                     <span class="abp_label"><?php echo esc_html($option['label'] ?? ''); ?></span>
                     <div class="custom_radio">
                         <input type="hidden" class="_form_control" name="<?php echo esc_attr($name); ?>" value="<?php echo esc_attr($value); ?>"/>
@@ -899,7 +851,7 @@ if (!class_exists('ABPRF_Configuration')) {
 			$section_target = $option['collapse_target'] ?? [];
 			?>
             <div class="setting_item <?php echo esc_attr($option['class'] ?? ''); ?>" <?php if (!empty($section_target)) { ?> data-collapse="#<?php echo esc_attr($section_target); ?>"  <?php } ?>>
-                <div class="_f_wrap_fj_between_fa_center">
+                <div class="_fj_between_fa_start">
                     <span class="abp_label"><?php echo esc_html($option['label'] ?? ''); ?></span>
                     <label>
                         <input type="hidden" name="<?php echo esc_attr($option['name'] ?? ''); ?>" value="off"/>
@@ -928,9 +880,9 @@ if (!class_exists('ABPRF_Configuration')) {
 			$section_target = $option['collapse_target'] ?? [];
 			?>
             <div class="setting_item <?php echo esc_attr($option['class'] ?? ''); ?>" <?php if (!empty($section_target)) { ?> data-collapse="#<?php echo esc_attr($section_target); ?>"  <?php } ?>>
-                <div class="_f_wrap_fj_between_fa_center">
+                <div class="_fj_between_fa_start">
                     <span class="abp_label"><?php echo esc_html($option['label'] ?? ''); ?></span>
-                    <div class="custom_checkbox _group_content">
+                    <div class="custom_checkbox">
                         <input type="hidden" name="<?php echo esc_attr($option['name'] ?? ''); ?>" value="<?php echo esc_attr($value); ?>"/>
 						<?php foreach ($option_data as $key => $label) { ?>
                             <div class="checkbox_item">
@@ -952,7 +904,7 @@ if (!class_exists('ABPRF_Configuration')) {
                 <div class="_f_wrap_fj_between_fa_center">
                     <span class="abp_label"><?php echo esc_html($option['label'] ?? ''); ?></span>
                     <label>
-                        <input type="text" name="<?php echo esc_attr($option['name'] ?? ''); ?>" disabled class="_form_control abprf_color_picker" value="<?php echo esc_attr($option['value'] ?? ''); ?>" data-default-color="<?php echo esc_html($option['default'] ?? ''); ?>"/>
+                        <input type="text" name="<?php echo esc_attr($option['name'] ?? ''); ?>" class="_form_control abprf_color_picker" value="<?php echo esc_attr($option['value'] ?? ''); ?>" data-default-color="<?php echo esc_html($option['default'] ?? ''); ?>"/>
                     </label>
                 </div>
 				<?php self::description($option); ?>
@@ -966,7 +918,7 @@ if (!class_exists('ABPRF_Configuration')) {
 			$section_target = $option['collapse_target'] ?? [];
 			?>
             <div class="setting_item <?php echo esc_attr($option['class'] ?? ''); ?>" <?php if (!empty($section_target)) { ?> data-collapse="#<?php echo esc_attr($section_target); ?>"  <?php } ?>>
-                <div class="_f_wrap_fj_between_fa_center">
+                <div class="_fj_between_fa_start">
                     <span class="abp_label"><?php echo esc_html($option['label'] ?? ''); ?></span>
                     <div class="custom_checkbox">
                         <input type="hidden" name="<?php echo esc_attr($option['name'] ?? ''); ?>" value="<?php echo esc_attr($option['value'] ?? ''); ?>"/>
@@ -993,7 +945,7 @@ if (!class_exists('ABPRF_Configuration')) {
 			$value = html_entity_decode($value);
 			$section_target = $option['collapse_target'] ?? [];
 			?>
-            <div class="setting_item <?php echo esc_attr($option['class'] ?? ''); ?>" <?php if (!empty($section_target)) { ?> data-collapse="#<?php echo esc_attr($section_target); ?>"  <?php } ?>>
+            <div class="setting_item full_width <?php echo esc_attr($option['class'] ?? ''); ?>" <?php if (!empty($section_target)) { ?> data-collapse="#<?php echo esc_attr($section_target); ?>"  <?php } ?>>
                 <div class="_fd_column">
                     <span class="abp_label"><?php echo esc_html($option['label'] ?? ''); ?></span>
 					<?php self::description($option); ?>

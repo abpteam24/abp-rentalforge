@@ -2,25 +2,34 @@
 if (!defined('ABSPATH')) {
 	exit;
 }
-add_action('abprf_term_condition_template', function ($abprf_infos = [], $type = '') {
+add_action('abprf_term_condition', function ($post_infos = [], $type = '') {
 	if (ABPRF_Function::on_off('tc')) {
 		$infos = '';
-		if (!empty($abprf_infos) && is_array($abprf_infos)) {
-			$display = $abprf_infos['display_tc'] ?? 'on';
-			$active_global_tc = $abprf_infos['active_global_tc'] ?? 'on';
+		if (!empty($post_infos) && is_array($post_infos)) {
+			$display = $post_infos['display_tc'] ?? 'on';
+			$active_global_tc = $post_infos['active_global_tc'] ?? 'on';
 			if ($display === 'on') {
-				$infos = ($active_global_tc === 'on') ? ABPRF_Function::get_option('abprf_tc', '') : ($abprf_infos['abprf_tc'] ?? '');
+				$infos = ($active_global_tc === 'on') ? ABPRF_Function::get_option('abprf_tc', '') : ($post_infos['abprf_tc'] ?? '');
 			}
 		} elseif ($type === 'global') {
 			$infos = ABPRF_Function::get_option('abprf_tc', '');
 		}
 		if (!empty($infos) && is_string($infos)) {
 			?>
-            <div class="_section ">
-                <h4 class="abp_gap_xs">🤝 <?php esc_html_e('Term & Conditions', 'abp-rentalforge'); ?></h4>
-                <div class="_divider_xs"></div>
-				<?php echo wp_kses_post(ABPRF_Function::format_content($infos)); ?>
-            </div>
+            <section class="term_condition theme_card">
+                <div class="card_head pro">
+                    <div class="_gap_xs">
+                        <span class="card_head_icon _fs_h3">🤝</span>
+                        <div class="card_head_info">
+                            <label class="card_head_label"><?php esc_html_e('To be Continue', 'abp-rentalforge'); ?></label>
+                            <h5 class="abp card_head_title"><?php esc_html_e('Term & Condition', 'abp-rentalforge'); ?></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="card_body">
+					<?php echo wp_kses_post(ABPRF_Function::format_content($infos)); ?>
+                </div>
+            </section>
 			<?php
 		}
 	}

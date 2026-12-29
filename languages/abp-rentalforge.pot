@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ABP RentalForge\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 12:41+0000\n"
+"POT-Creation-Date: 2026-12-29 12:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Domain: abp-rentalforge"
 
 #. %s = Days
-#: includes/abprf_function.php:842
+#: includes/abprf_function.php:864
 #, php-format
 msgid " %s Day"
 msgid_plural " %s Days"
@@ -25,7 +25,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s = Hours
-#: includes/abprf_function.php:848
+#: includes/abprf_function.php:870
 #, php-format
 msgid " %s Hour"
 msgid_plural " %s Hours"
@@ -33,7 +33,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s = Minutes
-#: includes/abprf_function.php:854
+#: includes/abprf_function.php:876
 #, php-format
 msgid " %s Minute"
 msgid_plural " %s Minutes"
@@ -41,7 +41,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s = Months
-#: includes/abprf_function.php:835
+#: includes/abprf_function.php:857
 #, php-format
 msgid " %s Month"
 msgid_plural " %s Months"
@@ -49,7 +49,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s = Seconds
-#: includes/abprf_function.php:860
+#: includes/abprf_function.php:882
 #, php-format
 msgid " %s Second"
 msgid_plural " %s Seconds"
@@ -57,97 +57,89 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s =Years
-#: includes/abprf_function.php:829
+#: includes/abprf_function.php:851
 #, php-format
 msgid " %s Year"
 msgid_plural " %s Years"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/abprf_layout.php:1011
+#: includes/abprf_layout.php:1046
 msgid " & "
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:87
-#: rf_templates/layout/display_cart_item.php:109
+#: rf_templates/layout/display_cart_item.php:73
+#: rf_templates/layout/display_cart_item.php:92
 msgid " : "
 msgstr ""
 
-#: includes/abprf_static.php:203
+#: includes/abprf_static.php:355
 msgid " Hybrid"
 msgstr ""
 
 #. %d: number of items.
-#: admin/abprf_dashboard.php:168 admin/abprf_dashboard.php:346
+#: admin/abprf_dashboard.php:337 admin/abprf_dashboard.php:493
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
 msgstr[1] ""
 
 #. %d: number of orders.
-#: admin/abprf_dashboard.php:166 admin/abprf_dashboard.php:181
-#: admin/abprf_dashboard.php:344
+#: admin/abprf_dashboard.php:335 admin/abprf_dashboard.php:350
+#: admin/abprf_dashboard.php:491
 msgid "%d order"
 msgid_plural "%d orders"
 msgstr[0] ""
 msgstr[1] ""
 
 #. %d: number of overdue orders.
-#: admin/abprf_dashboard.php:348
+#: admin/abprf_dashboard.php:495
 msgid "%d overdue"
 msgid_plural "%d overdue"
 msgstr[0] ""
 msgstr[1] ""
 
 #. %d: number of posts.
-#: admin/abprf_dashboard.php:164
+#: admin/abprf_dashboard.php:333
 msgid "%d post"
 msgid_plural "%d posts"
 msgstr[0] ""
 msgstr[1] ""
 
-#. %s: plugin label.
-#: admin/abprf_dashboard.php:842
-#, php-format
-msgid "%s List Page"
-msgstr ""
-
 #. %s: Custom rental item type label (e.g., Vehicle, Equipment, Property)
-#: admin/abprf_dashboard.php:1166
+#: includes/abprf_static.php:146
 #, php-format
 msgid "%s Page Created successfully....."
 msgstr ""
 
-#: includes/abprf_layout.php:163 includes/abprf_layout.php:173
+#: includes/abprf_layout.php:172 includes/abprf_layout.php:182
 msgid ".... Less "
 msgstr ""
 
-#: admin/abprf_orders.php:242 admin/abprf_orders.php:250
-#: admin/abprf_orders.php:250 includes/abprf_layout.php:163
-#: includes/abprf_layout.php:163 includes/abprf_layout.php:173
-#: includes/abprf_layout.php:173 includes/abprf_layout.php:894
-#: includes/abprf_layout.php:894
+#: admin/abprf_orders.php:218 includes/abprf_layout.php:172
+#: includes/abprf_layout.php:172 includes/abprf_layout.php:182
+#: includes/abprf_layout.php:182 includes/abprf_layout.php:929
+#: includes/abprf_layout.php:929
 msgid ".... More"
 msgstr ""
 
-#: admin/abprf_orders.php:242 admin/abprf_orders.php:250
-#: includes/abprf_layout.php:894
+#: admin/abprf_orders.php:218 includes/abprf_layout.php:929
 msgid "....Less "
 msgstr ""
 
-#: admin/abprf_orders.php:242
+#: admin/abprf_orders.php:218
 msgid "....More"
 msgstr ""
 
-#: includes/abprf_layout.php:624 includes/abprf_layout.php:625
+#: includes/abprf_layout.php:641 includes/abprf_layout.php:642
 msgid "/day"
 msgstr ""
 
-#: includes/abprf_layout.php:623
+#: includes/abprf_layout.php:640
 msgid "/hr"
 msgstr ""
 
-#: includes/abprf_layout.php:626 includes/abprf_layout.php:627
+#: includes/abprf_layout.php:643 includes/abprf_layout.php:644
 msgid "/month"
 msgstr ""
 
@@ -155,27 +147,27 @@ msgstr ""
 msgid "1. Ok : To Remove Item ."
 msgstr ""
 
-#: includes/abprf_static.php:209
+#: includes/abprf_static.php:361
 msgid "10 km/L"
 msgstr ""
 
-#: includes/abprf_static.php:227
+#: includes/abprf_static.php:379
 msgid "1000W"
 msgstr ""
 
-#: includes/abprf_static.php:207
+#: includes/abprf_static.php:359
 msgid "15 km/L"
 msgstr ""
 
-#: includes/abprf_static.php:284
+#: includes/abprf_static.php:436
 msgid "150 kg"
 msgstr ""
 
-#: includes/abprf_static.php:239
+#: includes/abprf_static.php:391
 msgid "15KM"
 msgstr ""
 
-#: includes/abprf_static.php:194
+#: includes/abprf_static.php:346
 msgid ""
 "1x Safety Helmet per order. Keep your head protected at no extra cost. Your "
 "safety is our priority!"
@@ -185,91 +177,91 @@ msgstr ""
 msgid "2. Cancel : To Cancel ."
 msgstr ""
 
-#: includes/abprf_static.php:268
+#: includes/abprf_static.php:420
 msgid "2.5 kg"
 msgstr ""
 
-#: includes/abprf_static.php:218
+#: includes/abprf_static.php:370
 msgid "24 MP"
 msgstr ""
 
-#: includes/abprf_static.php:258
+#: includes/abprf_static.php:410
 msgid "24/7 Concierge"
 msgstr ""
 
-#: includes/abprf_static.php:248
+#: includes/abprf_static.php:400
 msgid "249g"
 msgstr ""
 
-#: includes/abprf_static.php:240
+#: includes/abprf_static.php:392
 msgid "30 Minutes"
 msgstr ""
 
-#: includes/abprf_static.php:245
+#: includes/abprf_static.php:397
 msgid "30-40 Mins"
 msgstr ""
 
-#: includes/abprf_static.php:223
+#: includes/abprf_static.php:375
 msgid "30x Optical"
 msgstr ""
 
-#: includes/abprf_static.php:213
+#: includes/abprf_static.php:365
 msgid "4 Persons"
 msgstr ""
 
-#: includes/abprf_static.php:208
+#: includes/abprf_static.php:360
 msgid "40 km/L"
 msgstr ""
 
-#: includes/abprf_static.php:215
+#: includes/abprf_static.php:367
 msgid "400L"
 msgstr ""
 
-#: includes/abprf_static.php:242
+#: includes/abprf_static.php:394
 msgid "4K / 12MP"
 msgstr ""
 
-#: includes/abprf_static.php:217
+#: includes/abprf_static.php:369
 msgid "4K / 8K cinematic recording"
 msgstr ""
 
-#: includes/abprf_static.php:219
+#: includes/abprf_static.php:371
 msgid "4K UHD"
 msgstr ""
 
-#: includes/abprf_static.php:241
+#: includes/abprf_static.php:393
 msgid "5 km"
 msgstr ""
 
-#: includes/abprf_static.php:214
+#: includes/abprf_static.php:366
 msgid "5 Seater"
 msgstr ""
 
-#: includes/abprf_static.php:250
+#: includes/abprf_static.php:402
 msgid "5-star ultra luxury hospitality service"
 msgstr ""
 
-#: includes/abprf_static.php:224
+#: includes/abprf_static.php:376
 msgid "500 Shots"
 msgstr ""
 
-#: includes/abprf_static.php:244
+#: includes/abprf_static.php:396
 msgid "500g"
 msgstr ""
 
-#: includes/abprf_static.php:269
+#: includes/abprf_static.php:421
 msgid "60 Liters"
 msgstr ""
 
-#: includes/abprf_static.php:246
+#: includes/abprf_static.php:398
 msgid "70 KM/H"
 msgstr ""
 
-#: includes/abprf_static.php:271
+#: includes/abprf_static.php:423
 msgid "70×35×25 cm"
 msgstr ""
 
-#: admin/abprf_documentation.php:87
+#: admin/abprf_documentation.php:83
 msgid ""
 "A property is one rentable unit — e.g. Ducati Panigale V4 under Motor Bike. "
 "Each property has its own stock quantity, reserved quantity, price per rent "
@@ -277,21 +269,21 @@ msgid ""
 "automatically."
 msgstr ""
 
-#: includes/abprf_static.php:388
+#: includes/abprf_static.php:540
 msgid ""
 "A rental booking is considered confirmed only after successful completion of "
 "the booking process and payment, where applicable. Customers are responsible "
 "for providing accurate information during the booking process."
 msgstr ""
 
-#: includes/abprf_static.php:367
+#: includes/abprf_static.php:519
 msgid ""
 "A security deposit may be required depending on the rental item and the "
 "provider’s configuration. Any applicable deposit amount will be shown during "
 "the booking process."
 msgstr ""
 
-#: includes/abprf_static.php:402
+#: includes/abprf_static.php:554
 msgid ""
 "A security deposit may be required for certain rental items. The deposit may "
 "be refunded after the rental period if the item is returned according to the "
@@ -303,90 +295,76 @@ msgstr ""
 msgid "ABP RentalForge"
 msgstr ""
 
-#: admin/abprf_configuration.php:28
-msgid ""
-"ABP RentalForge is entirely dependent on the WooCommerce plugin. Please "
-"install and activate the WooCommerce plugin otherwise the plugin will not "
-"work. Installing this tool may take some time"
-msgstr ""
-
 #. Author of the plugin
 msgid "abpteam"
 msgstr ""
 
-#: includes/abprf_static.php:211
+#: includes/abprf_static.php:363
 msgid "ABS, Airbags, ADAS systems"
 msgstr ""
 
-#: includes/abprf_static.php:385
+#: includes/abprf_static.php:537
 msgid "Acceptance of Terms"
 msgstr ""
 
-#: includes/abprf_static.php:282
+#: includes/abprf_static.php:434
 msgid "Accurate control & performance tuning"
 msgstr ""
 
-#: admin/abprf_additional.php:84 admin/abprf_brand.php:32
-#: admin/abprf_brand.php:92 admin/abprf_category.php:51
-#: admin/abprf_feature.php:29 admin/abprf_form.php:86
-#: admin/abprf_location.php:62 admin/abprf_orders.php:118
+#: admin/abprf_additional.php:85 admin/abprf_brand.php:70
+#: admin/abprf_brand.php:112 admin/abprf_category.php:56
+#: admin/abprf_feature.php:42 admin/abprf_form.php:87
+#: admin/abprf_location.php:62 admin/abprf_orders.php:112
 msgid "Action"
 msgstr ""
 
-#: admin/abprf_post.php:89 admin/abprf_properties.php:169
+#: admin/abprf_post.php:88 admin/abprf_properties.php:340
 msgid "Actions"
 msgstr ""
 
-#: admin/abprf_additional.php:41
+#: admin/abprf_additional.php:43
 msgid "Active Additional services ?"
 msgstr ""
 
-#: admin/abprf_form.php:41
+#: admin/abprf_form.php:43
 msgid "Active Client Form ?"
 msgstr ""
 
-#: admin/abprf_resource.php:92
+#: admin/abprf_faq.php:46
 msgid "Active FAQs ?"
 msgstr ""
 
-#: admin/abprf_configuration.php:30 admin/abprf_dashboard.php:898
+#: includes/abprf_static.php:18
 msgid "Active Now"
 msgstr ""
 
-#: admin/abprf_resource.php:139
+#: admin/abprf_tc.php:44
 msgid "Active Term & Conditions ?"
 msgstr ""
 
-#: includes/abprf_layout.php:439
+#: admin/abprf_properties.php:829 includes/abprf_layout.php:454
 msgid "Add  Image"
 msgstr ""
 
-#: admin/abprf_category.php:22 admin/abprf_category.php:135
-#: admin/abprf_category.php:139
+#: admin/abprf_brand.php:20 admin/abprf_category.php:20
+#: admin/abprf_location.php:20 admin/abprf_post.php:40
+#: includes/abprf_layout.php:83 includes/abprf_layout.php:157
 msgid "Add New"
-msgstr ""
-
-#: admin/abprf_properties.php:351
-msgid "Add New "
 msgstr ""
 
 #: admin/abprf_additional.php:100
 msgid "Add New Additional services"
 msgstr ""
 
-#: admin/abprf_brand.php:41
+#: admin/abprf_brand.php:84
 msgid "Add New Brand"
 msgstr ""
 
-#: admin/abprf_dashboard.php:876
-msgid "Add New Dummy Post"
-msgstr ""
-
-#: admin/abprf_resource.php:248
+#: admin/abprf_faq.php:89
 msgid "Add New FAQ Item"
 msgstr ""
 
-#: admin/abprf_feature.php:38 admin/abprf_properties.php:644
+#: admin/abprf_feature.php:56
 msgid "Add New Feature"
 msgstr ""
 
@@ -394,95 +372,82 @@ msgstr ""
 msgid "Add New Form"
 msgstr ""
 
-#: admin/abprf_location.php:23 admin/abprf_location.php:192
-#: admin/abprf_location.php:196
-msgid "Add New Location"
-msgstr ""
-
-#: admin/abprf_post.php:40
-msgid "Add New Post"
-msgstr ""
-
-#: admin/abprf_properties.php:43 admin/abprf_properties.php:136
+#: admin/abprf_properties.php:43 admin/abprf_properties.php:68
 msgid "Add New Property"
 msgstr ""
 
-#: admin/abprf_dates.php:312
+#: admin/abprf_feature.php:18
+msgid "Add NewFeature"
+msgstr ""
+
+#: admin/abprf_dates.php:322
 msgid "Add Off Date Range"
 msgstr ""
 
-#: includes/abprf_dependencies.php:329 includes/abprf_dependencies.php:330
-#: includes/abprf_dependencies.php:331
+#: admin/abprf_dashboard.php:200 includes/abprf_dependencies.php:349
+#: includes/abprf_dependencies.php:350 includes/abprf_dependencies.php:351
 msgid "Add Post"
 msgstr ""
 
-#: admin/abprf_documentation.php:85
+#: admin/abprf_documentation.php:81
 msgid "Add Properties"
 msgstr ""
 
-#: admin/abprf_documentation.php:93
+#: admin/abprf_documentation.php:89
 msgid "Add Shortcodes & Pages"
 msgstr ""
 
-#: admin/abprf_dates.php:346
+#: admin/abprf_dates.php:358
 msgid "Add Special On Dates"
 msgstr ""
 
-#: admin/abprf_dates.php:448
+#: admin/abprf_dates.php:451
 msgid "Add Specific Date"
 msgstr ""
 
-#: admin/abprf_dates.php:279
+#: admin/abprf_dates.php:286
 msgid "Add Specific Off Date"
 msgstr ""
 
-#: admin/abprf_documentation.php:86
+#: admin/abprf_documentation.php:82
 msgid "Add the individual units customers actually rent."
 msgstr ""
 
-#: includes/abprf_woocommerce.php:58
-msgid "Add to cart successfully!"
-msgstr ""
-
-#: admin/abprf_documentation.php:78
+#: admin/abprf_documentation.php:74
 msgid "Add your first rentable item type."
 msgstr ""
 
-#: rf_templates/layout/total_price.php:28
+#: rf_templates/layout/total_price.php:24
 msgid "Added to Cart Successfully"
 msgstr ""
 
-#: admin/abprf_dashboard.php:759 includes/abprf_my_account.php:160
+#: admin/abprf_dashboard.php:819 includes/abprf_my_account.php:163
 msgid "Additional"
 msgstr ""
 
-#: admin/abprf_orders.php:137
-msgid "Additional "
-msgstr ""
-
-#: rf_templates/layout/total_price.php:41
+#: rf_templates/layout/total_price.php:36
 msgid "Additional : "
 msgstr ""
 
-#: admin/abprf_orders.php:133
+#: admin/abprf_orders.php:120
 msgid "Additional Info"
 msgstr ""
 
-#: includes/abprf_woocommerce.php:280 includes/abprf_woocommerce.php:392
+#: includes/abprf_woocommerce.php:359 includes/abprf_woocommerce.php:485
 msgid "Additional Information"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:70
+#: rf_templates/layout/display_cart_item.php:58
 msgid "Additional Information : "
 msgstr ""
 
-#: admin/abprf_dashboard.php:439 admin/abprf_documentation.php:134
-#: admin/abprf_documentation.php:261
+#: admin/abprf_dashboard.php:95 admin/abprf_documentation.php:126
+#: admin/abprf_documentation.php:243
 msgid "Additional Services"
 msgstr ""
 
-#: admin/abprf_configuration.php:228 admin/abprf_configuration.php:446
-#: admin/abprf_post.php:184
+#: admin/abprf_configuration.php:189 admin/abprf_configuration.php:410
+#: admin/abprf_post.php:180
 msgid "Additional services"
 msgstr ""
 
@@ -490,56 +455,60 @@ msgstr ""
 msgid "Additional services ( Optional ) : "
 msgstr ""
 
-#: admin/abprf_additional.php:34
+#: admin/abprf_additional.php:37
 msgid "Additional services Configuration"
 msgstr ""
 
-#: admin/abprf_additional.php:174
+#: admin/abprf_additional.php:165
 msgid "Additional services Configuration Saved Successfully ..... !! "
 msgstr ""
 
-#: admin/abprf_additional.php:222
+#: admin/abprf_additional.php:207
 msgid "Additional services ImportedSuccessfully ..... !! "
 msgstr ""
 
-#: admin/abprf_configuration.php:491 admin/abprf_location.php:137
-#: includes/abprf_static.php:183
+#: admin/abprf_configuration.php:455 admin/abprf_location.php:138
+#: includes/abprf_static.php:335
 msgid "Address"
 msgstr ""
 
-#: includes/abprf_layout.php:1230
+#: includes/abprf_layout.php:1265
 msgid "Address :"
 msgstr ""
 
-#: includes/abprf_static.php:335
+#: includes/abprf_static.php:487
 msgid "Adidas"
 msgstr ""
 
-#: includes/abprf_static.php:285
+#: includes/abprf_static.php:437
 msgid "Adjustable"
 msgstr ""
 
-#: admin/abprf_dashboard.php:44
+#: admin/abprf_dashboard.php:35
 msgid "Admin"
 msgstr ""
 
-#: admin/abprf_documentation.php:225
+#: admin/abprf_documentation.php:192
 msgid "Admin & Support"
 msgstr ""
 
-#: admin/abprf_documentation.php:227
+#: admin/abprf_dates.php:173
+msgid "Advance booking date"
+msgstr ""
+
+#: admin/abprf_documentation.php:194
 msgid "Advanced Email Notifications"
 msgstr ""
 
-#: includes/abprf_static.php:291
+#: includes/abprf_static.php:443
 msgid "Aerodynamics"
 msgstr ""
 
-#: admin/abprf_dates.php:129
-msgid "After Buffer time in MIN (Optional)"
+#: admin/abprf_dates.php:135
+msgid "After Buffer time (Optional)"
 msgstr ""
 
-#: includes/abprf_static.php:237
+#: includes/abprf_static.php:389
 msgid "AI Features"
 msgstr ""
 
@@ -552,20 +521,20 @@ msgstr ""
 msgid "All "
 msgstr ""
 
-#: admin/abprf_orders.php:86 admin/abprf_orders.php:87
+#: admin/abprf_orders.php:80 admin/abprf_orders.php:81
 msgid "All Booking"
 msgstr ""
 
-#: includes/abprf_static.php:256
+#: includes/abprf_static.php:408
 msgid "All Inclusive"
 msgstr ""
 
-#: admin/abprf_documentation.php:177
+#: admin/abprf_documentation.php:207
 msgid ""
 "all individual units across every post, with stock, prices and deposits."
 msgstr ""
 
-#: includes/abprf_static.php:287
+#: includes/abprf_static.php:439
 msgid "All Levels"
 msgstr ""
 
@@ -573,7 +542,7 @@ msgstr ""
 msgid "All Location"
 msgstr ""
 
-#: admin/abprf_dashboard.php:491
+#: admin/abprf_dashboard.php:264
 msgid "All Orders"
 msgstr ""
 
@@ -581,24 +550,24 @@ msgstr ""
 msgid "All Post"
 msgstr ""
 
-#: includes/abprf_static.php:392
+#: includes/abprf_static.php:544
 msgid ""
 "All rental bookings are subject to availability. Availability may vary "
 "depending on the selected rental item, location, rental period, quantity, "
 "and other booking conditions."
 msgstr ""
 
-#: admin/abprf_documentation.php:176
+#: admin/abprf_documentation.php:206
 msgid ""
 "all your rental posts: create, edit, clone, trash, restore, and permanently "
 "delete them."
 msgstr ""
 
-#: admin/abprf_configuration.php:605
+#: admin/abprf_configuration.php:569
 msgid "Alternate Color"
 msgstr ""
 
-#: includes/abprf_static.php:332
+#: includes/abprf_static.php:484
 msgid "American Tourister"
 msgstr ""
 
@@ -614,40 +583,44 @@ msgstr ""
 msgid "An error occurred. Please try again."
 msgstr ""
 
+#: rf_templates/layout/faq.php:24
+msgid "Any Questions ?"
+msgstr ""
+
 #: includes/abprf_dependencies.php:44
 msgid "Are you sure you want to delete this item?"
 msgstr ""
 
-#: includes/abprf_static.php:329
+#: includes/abprf_static.php:481
 msgid "Autel Robotics"
 msgstr ""
 
-#: admin/abprf_configuration.php:369
+#: admin/abprf_configuration.php:333
 msgid "Auto Delivery"
 msgstr ""
 
-#: admin/abprf_configuration.php:376
+#: admin/abprf_configuration.php:340
 msgid "Auto Return"
 msgstr ""
 
-#: includes/abprf_static.php:221
+#: includes/abprf_static.php:373
 msgid "Autofocus"
 msgstr ""
 
-#: includes/abprf_static.php:206
+#: includes/abprf_static.php:358
 msgid "Automatic"
 msgstr ""
 
-#: admin/abprf_documentation.php:219
+#: admin/abprf_documentation.php:188
 msgid "Automatically Send PDF Invoices by Email"
 msgstr ""
 
 #. %d: available count
-#: admin/abprf_dashboard.php:196
+#: admin/abprf_dashboard.php:361
 msgid "Avail %d"
 msgstr ""
 
-#: includes/abprf_static.php:411
+#: includes/abprf_static.php:563
 msgid "Availability and Substitution"
 msgstr ""
 
@@ -656,124 +629,124 @@ msgid "Available"
 msgstr ""
 
 #. %d: available count.
-#: admin/abprf_dashboard.php:628
+#: admin/abprf_dashboard.php:690
 msgid "Available %d"
 msgstr ""
 
-#: rf_templates/layout/location.php:26
+#: rf_templates/layout/location.php:23
 msgid "Available Location : "
 msgstr ""
 
-#: includes/abprf_static.php:363
+#: includes/abprf_static.php:515
 msgid ""
 "Available payment methods depend on the payment gateways configured by the "
 "website administrator or rental provider."
 msgstr ""
 
 #: rf_templates/layout/registration.php:34
-#: rf_templates/layout/registration.php:57
+#: rf_templates/layout/registration.php:52
 msgid "Available Property"
 msgstr ""
 
-#: admin/abprf_properties.php:411
+#: admin/abprf_properties.php:579
 msgid "Available Qty"
 msgstr ""
 
-#: includes/abprf_static.php:355
+#: includes/abprf_static.php:507
 msgid ""
 "Available rental durations depend on the rental item. Depending on the "
 "configuration, you may be able to rent an item hourly, daily, monthly, or "
 "for a custom rental period."
 msgstr ""
 
-#: admin/abprf_configuration.php:598
+#: admin/abprf_configuration.php:562
 msgid "Base Color"
 msgstr ""
 
-#: includes/abprf_static.php:222 includes/abprf_static.php:224
-#: includes/abprf_static.php:233
+#: includes/abprf_static.php:374 includes/abprf_static.php:376
+#: includes/abprf_static.php:385
 msgid "Battery Life"
 msgstr ""
 
-#: includes/abprf_static.php:238
+#: includes/abprf_static.php:390
 msgid "Battery Range"
 msgstr ""
 
-#: includes/abprf_static.php:249
+#: includes/abprf_static.php:401
 msgid "Beachfront / Mountain / Island premium spots"
 msgstr ""
 
-#: admin/abprf_dates.php:125
-msgid "Before Buffer time in MIN (Optional)"
+#: admin/abprf_dates.php:127
+msgid "Before Buffer time (Optional)"
 msgstr ""
 
-#: includes/abprf_layout.php:1399 includes/abprf_layout.php:1400
+#: admin/abprf_orders.php:127
+msgid "Billing & Client  Info"
+msgstr ""
+
+#: includes/abprf_layout.php:1433 includes/abprf_layout.php:1434
 msgid "Billing Email"
 msgstr ""
 
-#: admin/abprf_orders.php:145
-msgid "Billing Info"
-msgstr ""
-
-#: includes/abprf_layout.php:1389 includes/abprf_layout.php:1390
+#: includes/abprf_layout.php:1423 includes/abprf_layout.php:1424
 msgid "Billing Name"
 msgstr ""
 
-#: includes/abprf_layout.php:1409 includes/abprf_layout.php:1410
+#: includes/abprf_layout.php:1443 includes/abprf_layout.php:1444
 msgid "Billing phone"
 msgstr ""
 
-#: includes/abprf_static.php:231
+#: includes/abprf_static.php:383
 msgid "Bluetooth / USB / AUX / Wireless sync"
 msgstr ""
 
-#: includes/abprf_static.php:321
+#: includes/abprf_static.php:473
 msgid "BMW"
 msgstr ""
 
-#: rf_templates/layout/property_item.php:68 rf_templates/list/default.php:72
-#: rf_templates/list/default.php:76
+#: rf_templates/layout/property_item.php:68 rf_templates/list/default.php:68
+#: rf_templates/list/default.php:72 rf_templates/list/minimal.php:48
+#: rf_templates/list/minimal.php:52
 msgid "Book Now"
 msgstr ""
 
-#. %d: booked count
-#: admin/abprf_dashboard.php:194
-msgid "Booked %d"
+#: admin/abprf_dashboard.php:359
+msgid "Booked"
 msgstr ""
 
-#: admin/abprf_configuration.php:259
+#: admin/abprf_configuration.php:223
 msgid "Booked Status"
 msgstr ""
 
-#: admin/abprf_dashboard.php:85
+#: admin/abprf_dashboard.php:70
 msgid "Booked Today"
 msgstr ""
 
-#: admin/abprf_dashboard.php:1139
+#: includes/abprf_static.php:119
 msgid "Booking"
 msgstr ""
 
-#: admin/abprf_orders.php:89 admin/abprf_orders.php:92
+#: admin/abprf_orders.php:83 admin/abprf_orders.php:86
 msgid "Booking Completed"
 msgstr ""
 
-#: includes/abprf_layout.php:1286
+#: includes/abprf_layout.php:1320
 msgid "Booking Date"
 msgstr ""
 
-#: includes/abprf_layout.php:1313
+#: includes/abprf_layout.php:1347
 msgid "Booking Date Between"
 msgstr ""
 
-#: includes/abprf_woocommerce.php:110
+#: includes/abprf_woocommerce.php:190
 msgid "Booking Details"
 msgstr ""
 
-#: admin/abprf_dashboard.php:643
+#: admin/abprf_dashboard.php:705
 msgid "Booking details loaded."
 msgstr ""
 
-#: includes/abprf_woocommerce.php:255 includes/abprf_woocommerce.php:366
+#: includes/abprf_woocommerce.php:334 includes/abprf_woocommerce.php:459
 msgid "Booking Information"
 msgstr ""
 
@@ -781,403 +754,391 @@ msgstr ""
 msgid "Booking Information : "
 msgstr ""
 
-#: admin/abprf_dashboard.php:660
+#: includes/abprf_dependencies.php:69
+msgid "Booking List page creating.....!"
+msgstr ""
+
+#: admin/abprf_dashboard.php:721
 msgid "Booking not found."
 msgstr ""
 
-#: admin/abprf_dashboard.php:839
+#: admin/abprf_dashboard.php:164
 msgid "Booking Page"
 msgstr ""
 
-#: rf_templates/layout/total_price.php:21
+#: includes/abprf_my_account.php:131
+msgid "Booking Status"
+msgstr ""
+
+#: rf_templates/layout/total_price.php:18
 msgid "Booking Summary"
 msgstr ""
 
-#: admin/abprf_dashboard.php:637
+#: admin/abprf_dashboard.php:699
 msgid "Bookings"
 msgstr ""
 
-#: includes/abprf_static.php:215
+#: includes/abprf_static.php:367
 msgid "Boot Space"
 msgstr ""
 
-#: includes/abprf_static.php:90
+#: includes/abprf_static.php:238
 msgid ""
 "Both the Title and Description fields are required. If either field is left "
 "empty, this FAQ item will not be displayed on the frontend."
 msgstr ""
 
-#: admin/abprf_configuration.php:560
+#: admin/abprf_configuration.php:524
 msgid "Bottom"
 msgstr ""
 
-#: admin/abprf_configuration.php:325 admin/abprf_documentation.php:132
-#: includes/abprf_function.php:84
+#: admin/abprf_configuration.php:289 admin/abprf_documentation.php:124
+#: includes/abprf_function.php:129
 msgid "Brand"
 msgstr ""
 
-#: admin/abprf_brand.php:311
+#: admin/abprf_brand.php:294
 msgid "Brand Delete Successfully !"
 msgstr ""
 
-#: admin/abprf_configuration.php:322
+#: admin/abprf_brand.php:98 admin/abprf_feature.php:70
+msgid "Brand Form Loaded Successfully .....! "
+msgstr ""
+
+#: admin/abprf_configuration.php:286
 msgid "Brand Label"
 msgstr ""
 
-#: admin/abprf_brand.php:265
+#: admin/abprf_brand.php:275
 msgid "Brand not Saved ! Brand Name can not Blank !...!"
 msgstr ""
 
-#: admin/abprf_brand.php:332
-msgid "Brand Ready to Editing...... !"
-msgstr ""
-
-#: admin/abprf_brand.php:262
+#: admin/abprf_brand.php:272
 msgid "Brand Saved Successfully !"
 msgstr ""
 
-#: admin/abprf_configuration.php:329
+#: admin/abprf_configuration.php:293
 msgid "Brand Slug"
 msgstr ""
 
-#: admin/abprf_brand.php:30
+#: admin/abprf_brand.php:68
 msgid "Brand Slug (Optional)"
 msgstr ""
 
-#: admin/abprf_brand.php:29 admin/abprf_brand.php:88
+#: admin/abprf_brand.php:67 admin/abprf_brand.php:108
 msgid "Brand Title"
 msgstr ""
 
-#: admin/abprf_dashboard.php:451
+#: admin/abprf_dashboard.php:107
 msgid "Brands"
 msgstr ""
 
-#: includes/abprf_static.php:267
+#: includes/abprf_static.php:419
 msgid "Build Material"
 msgstr ""
 
-#: admin/abprf_documentation.php:69
+#: admin/abprf_documentation.php:65
 msgid "Build the reusable lists every rental shares."
 msgstr ""
 
-#: includes/abprf_static.php:289
+#: includes/abprf_static.php:441
 msgid "Built-in Heart Sensors"
 msgstr ""
 
-#: includes/abprf_static.php:225
+#: includes/abprf_static.php:377
 msgid "Built-in Wi-Fi/NFC"
 msgstr ""
 
-#: admin/abprf_configuration.php:706
-msgid "Button Background Color"
-msgstr ""
-
-#: admin/abprf_configuration.php:691
+#: admin/abprf_configuration.php:655
 msgid "Button Font Size"
 msgstr ""
 
-#: admin/abprf_configuration.php:699
-msgid "Button Text Color"
-msgstr ""
-
-#: admin/abprf_documentation.php:37
+#: admin/abprf_documentation.php:31
 msgid "Buy Now"
 msgstr ""
 
-#: admin/abprf_configuration.php:49
+#: includes/abprf_static.php:46
 msgid "Buy PRO Now"
 msgstr ""
 
-#: includes/abprf_static.php:386
+#: includes/abprf_static.php:538
 msgid ""
 "By using our rental service, you agree to comply with these terms and "
 "conditions. If you do not agree with any part of these terms, please do not "
 "use this service."
 msgstr ""
 
-#: includes/abprf_static.php:310
+#: includes/abprf_static.php:462
 msgid "California"
 msgstr ""
 
-#: includes/abprf_static.php:242 includes/abprf_static.php:298
+#: includes/abprf_static.php:394 includes/abprf_static.php:450
 msgid "Camera"
 msgstr ""
 
-#: includes/abprf_static.php:346
+#: includes/abprf_static.php:498
 msgid "Can I cancel my rental booking?"
 msgstr ""
 
-#: includes/abprf_static.php:350
+#: includes/abprf_static.php:502
 msgid "Can I change my rental dates?"
 msgstr ""
 
-#: includes/abprf_ajax.php:51
+#: includes/abprf_ajax.php:49
 msgid "can not permission to view this.....! "
 msgstr ""
 
-#: includes/abprf_layout.php:490
+#: includes/abprf_layout.php:505
 msgid "Canceled"
 msgstr ""
 
-#: includes/abprf_static.php:398
+#: includes/abprf_static.php:550
 msgid ""
 "Cancellation and refund eligibility may vary depending on the rental "
 "provider’s policy. Applicable processing fees, service charges, or other non-"
 "refundable amounts may be deducted from the refund."
 msgstr ""
 
-#: includes/abprf_static.php:397
+#: includes/abprf_static.php:549
 msgid "Cancellation and Refund Policy"
 msgstr ""
 
-#: includes/abprf_static.php:322
+#: includes/abprf_static.php:474
 msgid "Canon"
 msgstr ""
 
-#: includes/abprf_static.php:213 includes/abprf_static.php:214
+#: includes/abprf_static.php:365 includes/abprf_static.php:366
 msgid "Capacity"
 msgstr ""
 
-#: admin/abprf_configuration.php:522
+#: admin/abprf_configuration.php:486
 msgid "Carousel Slider"
 msgstr ""
 
-#: admin/abprf_dashboard.php:448
+#: admin/abprf_dashboard.php:104
 msgid "Categories"
 msgstr ""
 
-#: admin/abprf_configuration.php:307 includes/abprf_function.php:87
+#: admin/abprf_configuration.php:271 includes/abprf_function.php:132
 msgid "Category"
 msgstr ""
 
-#: admin/abprf_documentation.php:259
+#: admin/abprf_documentation.php:241
 msgid "Category / Brand"
 msgstr ""
 
-#: admin/abprf_documentation.php:136
+#: admin/abprf_documentation.php:128
 msgid "Category / Location"
 msgstr ""
 
-#: admin/abprf_category.php:226
-msgid "Category Delete Successfully !"
-msgstr ""
-
-#: admin/abprf_category.php:239
+#: admin/abprf_category.php:218
 msgid "Category Form Loaded Successfully .....! "
 msgstr ""
 
-#: admin/abprf_configuration.php:304
+#: admin/abprf_configuration.php:268
 msgid "Category Label"
 msgstr ""
 
-#: includes/abprf_dependencies.php:346
+#: includes/abprf_dependencies.php:366
 msgid "Category list navigation"
 msgstr ""
 
-#: admin/abprf_category.php:160
+#: admin/abprf_category.php:51
+msgid "Category Name"
+msgstr ""
+
+#: admin/abprf_category.php:110
 msgid "Category Name cannot be blank!"
 msgstr ""
 
-#: admin/abprf_category.php:186
-msgid "Category Saved Successfully !"
-msgstr ""
-
-#: admin/abprf_configuration.php:311
+#: admin/abprf_configuration.php:275
 msgid "Category Slug"
 msgstr ""
 
-#: admin/abprf_category.php:46
-msgid "Category Title"
-msgstr ""
-
-#: includes/abprf_static.php:292
+#: includes/abprf_static.php:444
 msgid "Certification"
 msgstr ""
 
-#: includes/abprf_static.php:417
+#: includes/abprf_static.php:569
 msgid "Changes to Terms"
 msgstr ""
 
-#: rf_templates/layout/search_form.php:79
+#: rf_templates/layout/search_form.php:81
 msgid "Check Availability"
 msgstr ""
 
-#: admin/abprf_documentation.php:51
+#: admin/abprf_documentation.php:47
 msgid "Check Dashboard"
 msgstr ""
 
-#: admin/abprf_documentation.php:211
+#: rf_templates/layout/related_item.php:19
+msgid "Check More"
+msgstr ""
+
+#: admin/abprf_documentation.php:182
 msgid "Check-in Management"
 msgstr ""
 
-#: admin/abprf_form.php:155
+#: admin/abprf_form.php:151
 msgid "Checkbox"
 msgstr ""
 
-#: includes/abprf_static.php:312
+#: includes/abprf_static.php:464
 msgid "Chicago"
 msgstr ""
 
 #. %s: Dashicons library link
-#: admin/abprf_configuration.php:289
+#: admin/abprf_configuration.php:253
 #, php-format
 msgid ""
 "Choose a custom admin menu icon. Please browse the %s, copy the desired icon "
 "class name, and paste it here."
 msgstr ""
 
-#: admin/abprf_configuration.php:554
+#: admin/abprf_configuration.php:518
 msgid ""
 "Choose the geometric layout alignment position anchor for the slide tracking "
 "dot interface elements."
 msgstr ""
 
-#: admin/abprf_form.php:177 includes/abprf_layout.php:305
-#: includes/abprf_layout.php:807 includes/abprf_layout.php:823
-#: includes/abprf_layout.php:842 includes/abprf_layout.php:858
-#: includes/abprf_layout.php:1289 includes/abprf_layout.php:1303
-#: includes/abprf_layout.php:1318 includes/abprf_layout.php:1323
-#: includes/abprf_layout.php:1339 includes/abprf_layout.php:1344
+#: admin/abprf_form.php:173 includes/abprf_layout.php:320
+#: includes/abprf_layout.php:844 includes/abprf_layout.php:860
+#: includes/abprf_layout.php:879 includes/abprf_layout.php:895
+#: includes/abprf_layout.php:1323 includes/abprf_layout.php:1337
+#: includes/abprf_layout.php:1352 includes/abprf_layout.php:1357
+#: includes/abprf_layout.php:1373 includes/abprf_layout.php:1378
 msgid "Clear Date"
 msgstr ""
 
-#: includes/abprf_layout.php:314
+#: includes/abprf_layout.php:329
 msgid "Clear Time"
 msgstr ""
 
-#: admin/abprf_dashboard.php:184
+#: admin/abprf_dashboard.php:353
 msgid "Click to view booking details"
 msgstr ""
 
-#: admin/abprf_configuration.php:231 admin/abprf_dashboard.php:442
-#: admin/abprf_documentation.php:262 admin/abprf_post.php:187
+#: admin/abprf_configuration.php:192 admin/abprf_dashboard.php:98
+#: admin/abprf_documentation.php:244 admin/abprf_post.php:183
 msgid "Client Form"
 msgstr ""
 
-#: admin/abprf_form.php:231
+#: admin/abprf_form.php:214
 msgid "Client Form Configuration Saved Successfully..... !! "
 msgstr ""
 
-#: admin/abprf_form.php:34
+#: admin/abprf_form.php:37
 msgid "Client Forms Configuration"
 msgstr ""
 
-#: admin/abprf_orders.php:148
-msgid "Client Info"
-msgstr ""
-
-#: admin/abprf_documentation.php:135
+#: admin/abprf_documentation.php:127
 msgid "Client Info (Name / Address / Phone / Email)"
 msgstr ""
 
-#: rf_templates/layout/client_form.php:23
+#: rf_templates/layout/client_form.php:22
 msgid "Client Info : "
 msgstr ""
 
-#: includes/abprf_woocommerce.php:292 includes/abprf_woocommerce.php:405
+#: includes/abprf_woocommerce.php:371 includes/abprf_woocommerce.php:498
 msgid "Client Information"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:97
+#: rf_templates/layout/display_cart_item.php:81
 msgid "Client Information : "
 msgstr ""
 
-#: admin/abprf_orders.php:43
+#: admin/abprf_orders.php:39
 msgid "Close Options"
 msgstr ""
 
-#: admin/abprf_configuration.php:483
+#: admin/abprf_configuration.php:447
 msgid "Company Name"
 msgstr ""
 
-#: admin/abprf_documentation.php:274 includes/abprf_layout.php:488
+#: admin/abprf_documentation.php:257 includes/abprf_layout.php:503
 msgid "Completed"
 msgstr ""
 
-#: admin/abprf_configuration.php:136 admin/abprf_configuration.php:193
-#: admin/abprf_post.php:52 includes/abprf_dependencies.php:558
+#: admin/abprf_configuration.php:98 admin/abprf_configuration.php:100
+#: admin/abprf_post.php:51 includes/abprf_dependencies.php:536
 msgid "Configuration"
 msgstr ""
 
-#: admin/abprf_dashboard.php:455
-msgid "Configure deposit system"
-msgstr ""
-
-#: admin/abprf_configuration.php:636
+#: admin/abprf_configuration.php:600
 msgid ""
 "Configure the responsive text scale sizing applied strictly to forms, field "
 "labels, and identifier descriptions."
 msgstr ""
 
-#: includes/abprf_static.php:225 includes/abprf_static.php:231
+#: includes/abprf_static.php:377 includes/abprf_static.php:383
 msgid "Connectivity"
 msgstr ""
 
-#: admin/abprf_configuration.php:249 includes/abprf_static.php:419
+#: admin/abprf_configuration.php:213 includes/abprf_static.php:571
 msgid "Contact Information"
 msgstr ""
 
-#: admin/abprf_configuration.php:498
+#: admin/abprf_configuration.php:462
 msgid "Contact Number"
 msgstr ""
 
-#: admin/abprf_dashboard.php:920
+#: admin/abprf_dashboard.php:222
 msgid "Content Breakdown"
 msgstr ""
 
-#: rf_templates/layout/total_price.php:29
+#: rf_templates/layout/total_price.php:25
 msgid "Continue"
 msgstr ""
 
 #. %1$s: HTML markup for OFF Popup Image Indicator switch, %2$s: HTML markup for ON layout switch, %3$s: Default status Popup Image Indicator layout
-#: admin/abprf_configuration.php:585
+#: admin/abprf_configuration.php:549
 #, php-format
 msgid ""
 "Control navigation pagination tracking assets inside the lightbox modal "
 "container view. Toggle %1$s to hide or %2$s to reveal. (Default: %3$s)"
 msgstr ""
 
-#: admin/abprf_configuration.php:48
+#: includes/abprf_static.php:45
+msgid "Copied !"
+msgstr ""
+
+#: includes/abprf_static.php:45
 msgid "Copy Code"
 msgstr ""
 
-#: admin/abprf_properties.php:790
-msgid "Copy Property Configuration"
+#: admin/abprf_properties.php:250
+msgid "Copy Property"
 msgstr ""
 
-#: admin/abprf_post.php:135 admin/abprf_properties.php:266
+#: admin/abprf_post.php:134 admin/abprf_properties.php:437
 msgid "Copy/Clone : "
 msgstr ""
 
-#: admin/abprf_dashboard.php:692
+#: admin/abprf_dashboard.php:753
 msgid "Could not update status."
 msgstr ""
 
-#: admin/abprf_documentation.php:77
+#: admin/abprf_documentation.php:73
 msgid "Create a Rental Post"
 msgstr ""
 
-#: admin/abprf_documentation.php:226
+#: admin/abprf_documentation.php:193
 msgid "Create Bookings Directly from the Admin Dashboard"
 msgstr ""
 
-#: admin/abprf_documentation.php:68
+#: admin/abprf_documentation.php:64
 msgid "Create Global Lists"
 msgstr ""
 
-#: admin/abprf_configuration.php:250
-msgid "CSS Property"
-msgstr ""
-
-#: includes/abprf_static.php:389
+#: includes/abprf_static.php:541
 msgid "Customer Information"
 msgstr ""
 
-#: includes/abprf_static.php:403
+#: includes/abprf_static.php:555
 msgid "Customer Responsibility"
 msgstr ""
 
-#: includes/abprf_static.php:400
+#: includes/abprf_static.php:552
 msgid ""
 "Customers are responsible for paying all applicable rental charges, taxes, "
 "fees, deposits, and other costs displayed during the booking process. The "
@@ -1185,14 +1146,14 @@ msgid ""
 "selected options."
 msgstr ""
 
-#: includes/abprf_static.php:375
+#: includes/abprf_static.php:527
 msgid ""
 "Customers are responsible for taking reasonable care of rented items. Damage "
 "or loss may result in additional charges according to the rental provider’s "
 "damage and liability policy."
 msgstr ""
 
-#: includes/abprf_static.php:404
+#: includes/abprf_static.php:556
 msgid ""
 "Customers are responsible for using rented properties or equipment properly "
 "and in accordance with the instructions provided by the rental provider. "
@@ -1200,21 +1161,21 @@ msgid ""
 "period."
 msgstr ""
 
-#: includes/abprf_static.php:406
+#: includes/abprf_static.php:558
 msgid ""
 "Customers may be responsible for costs associated with damage, loss, theft, "
 "or misuse of rented items during the rental period. Any applicable charges "
 "will be handled according to the rental provider’s policies."
 msgstr ""
 
-#: includes/abprf_static.php:396
+#: includes/abprf_static.php:548
 msgid ""
 "Customers must follow the pickup and return instructions provided by the "
 "rental provider. Late pickup or return may result in additional charges "
 "according to the provider’s rental policy."
 msgstr ""
 
-#: includes/abprf_static.php:390
+#: includes/abprf_static.php:542
 msgid ""
 "Customers must provide accurate and valid information, including their name, "
 "contact details, billing information, and any other information required to "
@@ -1222,64 +1183,64 @@ msgid ""
 "booking cancellation."
 msgstr ""
 
-#: admin/abprf_documentation.php:298
+#: admin/abprf_documentation.php:286
 msgid ""
 "Customers pick a start and end date/time from the schedule shown on the "
 "rental page before choosing properties and quantities."
 msgstr ""
 
-#: admin/abprf_documentation.php:249
+#: admin/abprf_documentation.php:230
 msgid ""
 "Customers reach it from their account menu or directly at yoursite.com/my-"
 "account/abprf-bookings/. Guests are asked to log in first."
 msgstr ""
 
-#: admin/abprf_configuration.php:269
+#: admin/abprf_configuration.php:233
 msgid ""
 "Customize the display label for the plugin menu item in the admin dashboard "
 "side navigation."
 msgstr ""
 
-#: admin/abprf_documentation.php:166 includes/abprf_layout.php:605
+#: admin/abprf_documentation.php:155 includes/abprf_layout.php:622
 msgid "Daily & Hourly Rate"
 msgstr ""
 
-#: admin/abprf_documentation.php:165
+#: admin/abprf_documentation.php:154
 msgid ""
 "daily price × days × quantity. Best for bicycles, apartments, day hires."
 msgstr ""
 
-#: admin/abprf_documentation.php:165 admin/abprf_properties.php:438
-#: admin/abprf_properties.php:447 admin/abprf_properties.php:467
-#: includes/abprf_layout.php:604
+#: admin/abprf_documentation.php:154 admin/abprf_properties.php:606
+#: admin/abprf_properties.php:615 admin/abprf_properties.php:635
+#: includes/abprf_layout.php:621
 msgid "Daily Rate"
 msgstr ""
 
-#: admin/abprf_documentation.php:268
+#: admin/abprf_documentation.php:250
 msgid "Daily workflow — deliveries & collections"
 msgstr ""
 
-#: includes/abprf_static.php:405
+#: includes/abprf_static.php:557
 msgid "Damage or Loss"
 msgstr ""
 
-#: admin/abprf_admin.php:53 admin/abprf_documentation.php:180
+#: admin/abprf_admin.php:53 admin/abprf_documentation.php:205
 msgid "Dashboard"
 msgstr ""
 
-#: admin/abprf_configuration.php:286
+#: admin/abprf_configuration.php:250
 msgid "Dashboard Menu Icon"
 msgstr ""
 
-#: admin/abprf_form.php:158 admin/abprf_post.php:182
+#: admin/abprf_form.php:154 admin/abprf_post.php:178
 msgid "Date"
 msgstr ""
 
-#: admin/abprf_dates.php:32
+#: admin/abprf_dates.php:35
 msgid "Date Configuration"
 msgstr ""
 
-#: admin/abprf_dates.php:590
+#: admin/abprf_dates.php:589
 msgid "Date Configuration Saved Successfully ! ! "
 msgstr ""
 
@@ -1287,72 +1248,82 @@ msgstr ""
 msgid "Date Format"
 msgstr ""
 
-#: includes/abprf_static.php:182
+#: includes/abprf_static.php:334
 msgid "Date of Birth"
 msgstr ""
 
-#: admin/abprf_configuration.php:225 admin/abprf_documentation.php:257
+#: admin/abprf_dates.php:148
+msgid "Date Type"
+msgstr ""
+
+#: admin/abprf_configuration.php:186 admin/abprf_documentation.php:239
 msgid "Dates"
 msgstr ""
 
-#: includes/abprf_layout.php:641 includes/abprf_layout.php:642
+#: includes/abprf_layout.php:658 includes/abprf_layout.php:659
 msgid "Day"
 msgstr ""
 
-#: admin/abprf_properties.php:123
+#: admin/abprf_properties.php:125
 msgid "Day Threshold"
 msgstr ""
 
-#: admin/abprf_properties.php:90
+#: admin/abprf_properties.php:92
 msgid "Day time Start-End"
 msgstr ""
 
-#: includes/abprf_layout.php:641 includes/abprf_layout.php:642
+#: includes/abprf_layout.php:658 includes/abprf_layout.php:659
 msgid "Days"
 msgstr ""
 
-#: admin/abprf_documentation.php:300
+#: admin/abprf_documentation.php:288
 msgid ""
 "Deactivating the plugin keeps your posts, properties and orders safe — "
 "nothing is deleted, so you can update or reinstall freely."
 msgstr ""
 
 #. %1$s: HTML markup for OFF layout switch, %2$s: HTML markup for ON layout switch, %3$s: Default status Visible Popup layout
-#: admin/abprf_configuration.php:572
+#: admin/abprf_configuration.php:536
 #, php-format
 msgid ""
 "Decide whether clicking on layout thumbnails triggers a full-screen image "
 "lightbox popup. Toggle %1$s to disable or %2$s to enable. (Default: %3$s)"
 msgstr ""
 
-#: admin/abprf_documentation.php:60
+#: admin/abprf_documentation.php:56
 msgid "Decide which features you need."
 msgstr ""
 
-#: admin/abprf_configuration.php:619
+#: admin/abprf_configuration.php:672
+msgid ""
+"Default = Base value. Used for standard spacing across margin, padding, and "
+"gap. Large = 2× Default; Small = ½ Default."
+msgstr ""
+
+#: admin/abprf_configuration.php:583
 msgid "Default Border Radius"
 msgstr ""
 
-#: admin/abprf_configuration.php:612
+#: admin/abprf_configuration.php:576
 msgid "Default Color"
 msgstr ""
 
-#: admin/abprf_configuration.php:627
+#: admin/abprf_configuration.php:591
 msgid "Default Font Size"
 msgstr ""
 
-#: admin/abprf_form.php:84 admin/abprf_form.php:170
+#: admin/abprf_form.php:85 admin/abprf_form.php:166
 msgid "Default Value"
 msgstr ""
 
-#: admin/abprf_configuration.php:606
+#: admin/abprf_configuration.php:570
 msgid ""
 "Define a secondary tone reserved mainly for high-contrast foreground text "
 "typography layers sitting over a Base Color background layout block."
 msgstr ""
 
 #. %s: Permalinks settings page link layout
-#: admin/abprf_configuration.php:332
+#: admin/abprf_configuration.php:296
 #, php-format
 msgid ""
 "Define the custom URL structure for brand archives. Remember to update your "
@@ -1360,7 +1331,7 @@ msgid ""
 msgstr ""
 
 #. %s: Permalinks settings page link layout
-#: admin/abprf_configuration.php:314
+#: admin/abprf_configuration.php:278
 #, php-format
 msgid ""
 "Define the custom URL structure for category archives. Remember to update "
@@ -1368,7 +1339,7 @@ msgid ""
 msgstr ""
 
 #. %s: Permalinks settings page link layout
-#: admin/abprf_configuration.php:350
+#: admin/abprf_configuration.php:314
 #, php-format
 msgid ""
 "Define the custom URL structure for location archives. Remember to update "
@@ -1376,144 +1347,125 @@ msgid ""
 msgstr ""
 
 #. %s: Permalinks settings page link layout
-#: admin/abprf_configuration.php:278
+#: admin/abprf_configuration.php:242
 #, php-format
 msgid ""
 "Define the primary URL slug for rentals. Important: After changing this, you "
 "must flush your permalinks by visiting %s and clicking Save Changes."
 msgstr ""
 
-#: admin/abprf_configuration.php:714
-msgid ""
-"Define the system default color block layout rule reserved for error outputs,"
-" alerts, or pending notices."
+#: includes/abprf_layout.php:504
+msgid "Delay"
 msgstr ""
 
-#: includes/abprf_layout.php:489
-msgid "Delay"
+#: admin/abprf_category.php:169 admin/abprf_location.php:238
+msgid "Delete Successfully !"
 msgstr ""
 
 #: includes/abprf_dependencies.php:56
 msgid "Delete Successfully............."
 msgstr ""
 
-#: includes/abprf_layout.php:101
+#: includes/abprf_layout.php:131
 msgid "Delete This Item"
 msgstr ""
 
-#: admin/abprf_orders.php:331
+#: admin/abprf_orders.php:296
 msgid "Deleted Successfully !"
-msgstr ""
-
-#: admin/abprf_properties.php:857
-msgid "Deleted Successfully............. ! "
 msgstr ""
 
 #: includes/abprf_dependencies.php:55
 msgid "Deleting............."
 msgstr ""
 
-#: includes/abprf_static.php:254
+#: includes/abprf_static.php:406
 msgid "Deluxe Suite"
 msgstr ""
 
-#: admin/abprf_configuration.php:432 admin/abprf_dashboard.php:761
-#: admin/abprf_documentation.php:133 admin/abprf_properties.php:166
-#: includes/abprf_my_account.php:163 includes/abprf_woocommerce.php:271
-#: includes/abprf_woocommerce.php:383
+#: admin/abprf_configuration.php:396 admin/abprf_dashboard.php:821
+#: admin/abprf_documentation.php:125 admin/abprf_properties.php:337
+#: includes/abprf_my_account.php:166 includes/abprf_woocommerce.php:350
+#: includes/abprf_woocommerce.php:476
 msgid "Deposit"
 msgstr ""
 
-#: admin/abprf_orders.php:140
+#: admin/abprf_orders.php:123
 msgid "Deposit "
 msgstr ""
 
 #. %s: deposit amount
-#: admin/abprf_dashboard.php:202
+#: admin/abprf_dashboard.php:367
 #, php-format
 msgid "Deposit %s"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:60
-#: rf_templates/layout/total_price.php:47
+#: rf_templates/layout/display_cart_item.php:48
+#: rf_templates/layout/total_price.php:42
 msgid "Deposit : "
 msgstr ""
 
 #. %s = deposit label'
-#: includes/abprf_layout.php:971
+#: includes/abprf_layout.php:1006
 #, php-format
 msgctxt "deposit label"
 msgid "• Deposit: %s Fixed"
 msgstr ""
 
 #. %s = deposit label'
-#: includes/abprf_layout.php:977
+#: includes/abprf_layout.php:1012
 #, php-format
 msgctxt "deposit label"
 msgid "• Deposit: %s of Total Price"
 msgstr ""
 
 #. %s = deposit label'
-#: includes/abprf_layout.php:983
+#: includes/abprf_layout.php:1018
 #, php-format
 msgctxt "deposit label"
 msgid "• Deposit: %s Per Item"
 msgstr ""
 
-#: admin/abprf_dashboard.php:455
-msgid "Deposit Settings"
-msgstr ""
-
-#: admin/abprf_properties.php:420
+#: admin/abprf_properties.php:588
 msgid "Deposit Type"
 msgstr ""
 
-#: admin/abprf_properties.php:421
+#: admin/abprf_properties.php:589
 msgid "Deposit Value"
 msgstr ""
 
-#: admin/abprf_additional.php:83 admin/abprf_brand.php:31
-#: admin/abprf_brand.php:90 admin/abprf_brand.php:159 admin/abprf_brand.php:200
-#: admin/abprf_category.php:48 admin/abprf_category.php:112
-#: admin/abprf_category.php:113 admin/abprf_resource.php:281
+#: admin/abprf_additional.php:84 admin/abprf_brand.php:69
+#: admin/abprf_brand.php:110 admin/abprf_brand.php:179
+#: admin/abprf_brand.php:221 admin/abprf_category.php:53
+#: admin/abprf_category.php:207 admin/abprf_category.php:208
+#: admin/abprf_faq.php:118
 msgid "Description"
 msgstr ""
 
-#: admin/abprf_configuration.php:721
-msgid ""
-"Determine the fallback structural base background color applied to global "
-"layout wrapper segment panels."
-msgstr ""
-
-#: includes/abprf_static.php:204
+#: includes/abprf_static.php:356
 msgid "Diesel"
 msgstr ""
 
-#: includes/abprf_static.php:271
+#: includes/abprf_static.php:423
 msgid "Dimensions"
 msgstr ""
 
-#: includes/abprf_static.php:251 includes/abprf_static.php:260
+#: includes/abprf_static.php:403 includes/abprf_static.php:412
 msgid "Dining"
 msgstr ""
 
-#: admin/abprf_configuration.php:50
-msgid "Dismiss"
-msgstr ""
-
-#: admin/abprf_documentation.php:289
+#: admin/abprf_documentation.php:277
 msgid "displays rental images in a gallery or slider."
 msgstr ""
 
-#: includes/abprf_static.php:228
+#: includes/abprf_static.php:380
 msgid "DJ Control"
 msgstr ""
 
-#: includes/abprf_static.php:328
+#: includes/abprf_static.php:480
 msgid "DJI"
 msgstr ""
 
-#: admin/abprf_admin.php:61 admin/abprf_documentation.php:181
+#: admin/abprf_admin.php:60 admin/abprf_documentation.php:210
 msgid "Documentation"
 msgstr ""
 
@@ -1523,31 +1475,31 @@ msgstr ""
 msgid "Documentation — How to Use %s"
 msgstr ""
 
-#: admin/abprf_documentation.php:216
+#: admin/abprf_documentation.php:185
 msgid "Documents & Automation"
 msgstr ""
 
-#: admin/abprf_dashboard.php:909 admin/abprf_post.php:36
+#: admin/abprf_dashboard.php:211 admin/abprf_post.php:36
 msgid "Draft"
 msgstr ""
 
-#: includes/abprf_static.php:300
+#: includes/abprf_static.php:452
 msgid "Drone"
 msgstr ""
 
-#: includes/abprf_layout.php:839 includes/abprf_layout.php:855
+#: includes/abprf_layout.php:876 includes/abprf_layout.php:892
 msgid "Drop-Off Date"
 msgstr ""
 
-#: includes/abprf_layout.php:778
+#: includes/abprf_layout.php:815
 msgid "Drop-Off Month"
 msgstr ""
 
-#: rf_templates/layout/search_form.php:70
+#: rf_templates/layout/search_form.php:72
 msgid "Drop-off Time"
 msgstr ""
 
-#: admin/abprf_dashboard.php:266 admin/abprf_dashboard.php:410
+#: admin/abprf_dashboard.php:417 admin/abprf_dashboard.php:556
 msgid "Due today"
 msgstr ""
 
@@ -1559,82 +1511,78 @@ msgstr ""
 msgid "Dummy data removed successfully!"
 msgstr ""
 
-#: admin/abprf_dashboard.php:867
+#: admin/abprf_dashboard.php:196
 msgid "Dummy Import"
 msgstr ""
 
-#: includes/abprf_static.php:235 includes/abprf_static.php:263
+#: includes/abprf_static.php:387 includes/abprf_static.php:415
 msgid "Durability"
 msgstr ""
 
-#: includes/abprf_my_account.php:133 includes/abprf_woocommerce.php:258
-#: includes/abprf_woocommerce.php:369
+#: includes/abprf_my_account.php:136 includes/abprf_woocommerce.php:337
+#: includes/abprf_woocommerce.php:462
 msgid "Duration"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:30
+#: rf_templates/layout/display_cart_item.php:22
 msgid "Duration : "
 msgstr ""
 
-#: admin/abprf_configuration.php:506 admin/abprf_form.php:152
-#: includes/abprf_static.php:179
+#: admin/abprf_configuration.php:470 admin/abprf_form.php:148
+#: includes/abprf_static.php:331
 msgid "E-Mail"
 msgstr ""
 
-#: includes/abprf_layout.php:1224
+#: includes/abprf_layout.php:1259
 msgid "E-Mail :"
 msgstr ""
 
-#: admin/abprf_location.php:159
-msgid "e.g. 10"
-msgstr ""
-
-#: admin/abprf_configuration.php:502
+#: admin/abprf_configuration.php:466
 msgid "e.g., +1 (234) 567-8901"
 msgstr ""
 
-#: admin/abprf_configuration.php:494
+#: admin/abprf_configuration.php:458
 msgid "e.g., 450 Greene St, New York, NY 10003, USA"
 msgstr ""
 
-#: admin/abprf_configuration.php:487
+#: admin/abprf_configuration.php:451
 msgid "e.g., Rental Forge Ltd."
 msgstr ""
 
-#: admin/abprf_documentation.php:243
+#: admin/abprf_documentation.php:222
 msgid ""
 "Each row shows the order and date, the rent period, the booked property info,"
 " the client information, the prices, the rent status, the payment method and "
 "the billing details. From the Action column you can cancel an item."
 msgstr ""
 
-#: admin/abprf_documentation.php:198
+#: admin/abprf_documentation.php:173
 msgid "Early Bird Pricing & Discount"
 msgstr ""
 
-#: admin/abprf_brand.php:109 admin/abprf_category.php:68
-#: admin/abprf_feature.php:63 admin/abprf_location.php:88
-#: admin/abprf_post.php:140 admin/abprf_properties.php:265
+#: admin/abprf_brand.php:129 admin/abprf_category.php:73
+#: admin/abprf_feature.php:82 admin/abprf_location.php:88
+#: admin/abprf_post.php:139 admin/abprf_properties.php:436
 msgid "Edit : "
 msgstr ""
 
-#: includes/abprf_dependencies.php:332
+#: includes/abprf_dependencies.php:352
 msgid "Edit Post"
 msgstr ""
 
-#: includes/abprf_layout.php:94
+#: includes/abprf_layout.php:124
 msgid "Edit This Item"
 msgstr ""
 
-#: includes/abprf_static.php:202
+#: includes/abprf_static.php:354
 msgid "Electric"
 msgstr ""
 
-#: admin/abprf_dashboard.php:435
+#: admin/abprf_dashboard.php:91
 msgid "Enable & disable features"
 msgstr ""
 
-#: includes/abprf_static.php:92
+#: includes/abprf_static.php:240
 msgid ""
 "Enable this switch to apply the global FAQ to this post. If you want to add "
 "custom FAQs specifically for this post, turn the switch OFF and add your "
@@ -1642,7 +1590,7 @@ msgid ""
 " which you can then edit or delete based on your needs."
 msgstr ""
 
-#: includes/abprf_static.php:87
+#: includes/abprf_static.php:235
 msgid ""
 "Enable this switch to apply the global Term & Condition to this post. If you "
 "want to add custom Term & Condition specifically for this post, turn the "
@@ -1651,65 +1599,65 @@ msgid ""
 "or delete based on your needs."
 msgstr ""
 
-#: includes/abprf_dependencies.php:267
+#: includes/abprf_dependencies.php:272
 msgid "End Date  Loading............."
 msgstr ""
 
-#: includes/abprf_static.php:232
+#: includes/abprf_static.php:384
 msgid "Energy-efficient high-output systems"
 msgstr ""
 
-#: admin/abprf_configuration.php:684
+#: admin/abprf_configuration.php:648
 msgid ""
 "Enter the lowest micro-metadata element typographical scale sizing target "
 "for nested H6 headers."
 msgstr ""
 
-#: admin/abprf_configuration.php:484
+#: admin/abprf_configuration.php:448
 msgid ""
 "Enter the official commercial or business name used for invoice branding."
 msgstr ""
 
-#: admin/abprf_configuration.php:668
+#: admin/abprf_configuration.php:632
 msgid ""
 "Enter the typographical scale size target for contextual metadata tracking "
 "level H4 header assets."
 msgstr ""
 
-#: admin/abprf_configuration.php:676
+#: admin/abprf_configuration.php:640
 msgid ""
 "Enter the typographical scale size target for inner card grid elements level "
 "H5 header assets."
 msgstr ""
 
-#: admin/abprf_configuration.php:660
+#: admin/abprf_configuration.php:624
 msgid ""
 "Enter the typographical scale size target for inner panel modular level H3 "
 "header assets."
 msgstr ""
 
-#: admin/abprf_configuration.php:652
+#: admin/abprf_configuration.php:616
 msgid ""
 "Enter the typographical scale size target for subsection level H2 header "
 "assets."
 msgstr ""
 
-#: admin/abprf_configuration.php:644
+#: admin/abprf_configuration.php:608
 msgid ""
 "Enter the typographical scale size target for the primary page-level H1 "
 "header assets."
 msgstr ""
 
-#: includes/abprf_static.php:283
+#: includes/abprf_static.php:435
 msgid "Equipment Type"
 msgstr ""
 
-#: admin/abprf_configuration.php:613
+#: admin/abprf_configuration.php:577
 msgid ""
 "Establish the primary body text typography canvas hexadecimal hex color code."
 msgstr ""
 
-#: admin/abprf_documentation.php:247
+#: admin/abprf_documentation.php:228
 msgid ""
 "Every booking card shows the rental title, order ID and date, the rent "
 "period with its status badge (Waiting, In Rent, Completed, Delay…), the "
@@ -1718,272 +1666,267 @@ msgid ""
 " Additional, Deposit, Total), the payment method and the order status."
 msgstr ""
 
-#: admin/abprf_documentation.php:178
+#: admin/abprf_documentation.php:208
 msgid ""
 "every customer booking with rent period, property info, prices, status, "
 "payment and billing details. You can cancel an item from here."
 msgstr ""
 
-#: admin/abprf_documentation.php:173
+#: admin/abprf_documentation.php:202
 msgid "Every menu explained"
 msgstr ""
 
-#: admin/abprf_documentation.php:146
+#: admin/abprf_documentation.php:139
 msgid ""
 "Every rentable thing has two levels: the listing customers browse, and the "
 "physical units they take home."
 msgstr ""
 
-#: admin/abprf_documentation.php:192
+#: admin/abprf_documentation.php:169
 msgid ""
 "Everything in the free plugin is included in RentalForge Pro, plus these "
 "advanced features:"
 msgstr ""
 
-#: admin/abprf_additional.php:135 admin/abprf_additional.php:140
-#: admin/abprf_additional.php:145 admin/abprf_properties.php:486
-#: admin/abprf_properties.php:489 admin/abprf_properties.php:492
-#: admin/abprf_properties.php:495 admin/abprf_properties.php:533
-#: admin/abprf_properties.php:536 admin/abprf_properties.php:552
-#: admin/abprf_properties.php:555 admin/abprf_properties.php:573
-#: admin/abprf_properties.php:576 admin/abprf_properties.php:592
-#: admin/abprf_properties.php:595 admin/abprf_properties.php:613
-#: admin/abprf_properties.php:616
+#: admin/abprf_additional.php:131 admin/abprf_additional.php:136
+#: admin/abprf_additional.php:141 admin/abprf_properties.php:654
+#: admin/abprf_properties.php:657 admin/abprf_properties.php:660
+#: admin/abprf_properties.php:663 admin/abprf_properties.php:701
+#: admin/abprf_properties.php:704 admin/abprf_properties.php:720
+#: admin/abprf_properties.php:723 admin/abprf_properties.php:741
+#: admin/abprf_properties.php:744 admin/abprf_properties.php:760
+#: admin/abprf_properties.php:763 admin/abprf_properties.php:781
+#: admin/abprf_properties.php:784
 msgid "EX: 15"
 msgstr ""
 
-#: admin/abprf_properties.php:325
+#: admin/abprf_properties.php:496
 msgid "EX: Bike"
 msgstr ""
 
-#: admin/abprf_additional.php:158 admin/abprf_post.php:271
-#: admin/abprf_properties.php:363
+#: admin/abprf_additional.php:154 admin/abprf_post.php:275
+#: admin/abprf_properties.php:531
 msgid "EX: Description"
 msgstr ""
 
-#: admin/abprf_feature.php:83
+#: admin/abprf_feature.php:102
 msgid "EX: Feature Title"
 msgstr ""
 
-#: admin/abprf_feature.php:88
+#: admin/abprf_feature.php:107
 msgid "EX: Feature Value"
 msgstr ""
 
-#: admin/abprf_additional.php:130
+#: admin/abprf_additional.php:126
 msgid "EX: Water Bottle"
 msgstr ""
 
-#: admin/abprf_resource.php:278
+#: admin/abprf_faq.php:115
 msgid "EX: What is the check-in time?"
 msgstr ""
 
-#: includes/abprf_static.php:276
+#: includes/abprf_static.php:428
 msgid "Expandable Capacity"
 msgstr ""
 
-#: includes/abprf_static.php:266
+#: includes/abprf_static.php:418
 msgid "Expandable smart packing space"
 msgstr ""
 
-#: includes/abprf_static.php:253
+#: includes/abprf_static.php:405
 msgid "Experience"
 msgstr ""
 
-#: admin/abprf_documentation.php:217
+#: rf_templates/layout/gallery.php:23
+msgid "Explore the Gallery"
+msgstr ""
+
+#: admin/abprf_documentation.php:186
 msgid "Export Orders to PDF & CSV"
 msgstr ""
 
-#: includes/abprf_static.php:238
+#: includes/abprf_static.php:390
 msgid "Extended flight time with fast charging"
 msgstr ""
 
-#: includes/abprf_static.php:252
+#: admin/abprf_configuration.php:195 admin/abprf_post.php:193
+msgid "F.A.Q"
+msgstr ""
+
+#: includes/abprf_static.php:404
 msgid "Facilities"
 msgstr ""
 
-#: admin/abprf_dashboard.php:1162
+#: includes/abprf_static.php:142
 msgid "Failed to create page."
 msgstr ""
 
-#: admin/abprf_location.php:270
-msgid "Failed to resolve location context."
-msgstr ""
-
-#: admin/abprf_configuration.php:460
+#: admin/abprf_configuration.php:424
 msgid "FAQ"
 msgstr ""
 
-#: admin/abprf_documentation.php:137
+#: admin/abprf_documentation.php:129
 msgid "FAQ / Terms & Conditions"
 msgstr ""
 
-#: admin/abprf_resource.php:369
-msgid "FAQ ImportedSuccessfully ..... !! "
-msgstr ""
-
-#: admin/abprf_resource.php:277
+#: admin/abprf_faq.php:114
 msgid "FAQ Title"
 msgstr ""
 
-#: admin/abprf_resource.php:84
+#: admin/abprf_faq.php:39
 msgid "FAQs Configuration"
 msgstr ""
 
-#: admin/abprf_resource.php:342
+#: admin/abprf_faq.php:142
 msgid "FAQs Configuration Saved Successfully..... !! "
 msgstr ""
 
-#: includes/abprf_static.php:221
+#: includes/abprf_static.php:373
 msgid "Fast AI-based tracking focus system"
 msgstr ""
 
-#: admin/abprf_configuration.php:245
+#: admin/abprf_configuration.php:209
 msgid "Feature"
 msgstr ""
 
-#: admin/abprf_properties.php:636
+#: admin/abprf_properties.php:804
 msgid "Feature Configuration"
 msgstr ""
 
-#: admin/abprf_feature.php:171
-msgid "Feature Deleted Successfully!"
+#: admin/abprf_feature.php:162
+msgid "Feature Deleted Successfully.... !"
 msgstr ""
 
-#: admin/abprf_feature.php:190
-msgid "Feature Ready to Edit...... !"
+#: admin/abprf_feature.php:17
+msgid "Feature Lists"
 msgstr ""
 
-#: admin/abprf_feature.php:148
+#: admin/abprf_feature.php:150
 msgid "Feature Saved Successfully..........!!"
 msgstr ""
 
-#: admin/abprf_configuration.php:439 admin/abprf_documentation.php:260
+#: admin/abprf_configuration.php:403 admin/abprf_documentation.php:242
 msgid "Features"
 msgstr ""
 
-#: includes/abprf_static.php:292
+#: includes/abprf_static.php:444
 msgid "FIFA/Olympic Standard"
 msgstr ""
 
-#: includes/abprf_dependencies.php:347
+#: includes/abprf_dependencies.php:367
 msgid "Filter Post List"
 msgstr ""
 
-#: includes/abprf_static.php:260
+#: includes/abprf_static.php:412
 msgid "Fine Dining Included"
 msgstr ""
 
-#: includes/abprf_static.php:177
+#: includes/abprf_static.php:329
 msgid "First Name"
 msgstr ""
 
-#: admin/abprf_dashboard.php:848
-msgid "First Post Added"
-msgstr ""
-
-#: admin/abprf_dashboard.php:895 admin/abprf_dashboard.php:901
+#: admin/abprf_dashboard.php:185
 msgid "Fix"
 msgstr ""
 
-#: admin/abprf_properties.php:510
+#: admin/abprf_properties.php:678
 msgid "Fixed Amount"
 msgstr ""
 
-#: admin/abprf_properties.php:512
+#: admin/abprf_properties.php:680
 msgid "Fixed Amount per Quantity"
 msgstr ""
 
-#: includes/abprf_static.php:236
+#: includes/abprf_static.php:388
 msgid "Flight Stability"
 msgstr ""
 
-#: includes/abprf_static.php:240 includes/abprf_static.php:245
+#: includes/abprf_static.php:392 includes/abprf_static.php:397
 msgid "Flight Time"
 msgstr ""
 
-#: admin/abprf_configuration.php:643
+#: admin/abprf_configuration.php:607
 msgid "Font Size H1"
 msgstr ""
 
-#: admin/abprf_configuration.php:651
+#: admin/abprf_configuration.php:615
 msgid "Font Size H2"
 msgstr ""
 
-#: admin/abprf_configuration.php:659
+#: admin/abprf_configuration.php:623
 msgid "Font Size H3"
 msgstr ""
 
-#: admin/abprf_configuration.php:667
+#: admin/abprf_configuration.php:631
 msgid "Font Size H4"
 msgstr ""
 
-#: admin/abprf_configuration.php:675
+#: admin/abprf_configuration.php:639
 msgid "Font Size H5"
 msgstr ""
 
-#: admin/abprf_configuration.php:683
+#: admin/abprf_configuration.php:647
 msgid "Font Size H6"
 msgstr ""
 
-#: admin/abprf_form.php:77
+#: admin/abprf_form.php:78
 msgid "Form Title"
 msgstr ""
 
-#: admin/abprf_form.php:79
+#: admin/abprf_form.php:80
 msgid "Form Type"
 msgstr ""
 
-#: admin/abprf_dashboard.php:200 admin/abprf_dashboard.php:202
-#: admin/abprf_dashboard.php:586 admin/abprf_dashboard.php:758
-#: admin/abprf_dashboard.php:759 admin/abprf_dashboard.php:763
-#: admin/abprf_orders.php:218 admin/abprf_orders.php:220
-#: admin/abprf_orders.php:223 admin/abprf_orders.php:225
-#: admin/abprf_orders.php:262 admin/abprf_orders.php:264
-#: admin/abprf_orders.php:267 admin/abprf_orders.php:269
-#: includes/abprf_dependencies.php:274 includes/abprf_layout.php:1161
-#: includes/abprf_layout.php:1181 includes/abprf_my_account.php:158
-#: includes/abprf_my_account.php:165 includes/abprf_woocommerce.php:267
-#: includes/abprf_woocommerce.php:285 includes/abprf_woocommerce.php:286
-#: includes/abprf_woocommerce.php:379 includes/abprf_woocommerce.php:397
-#: includes/abprf_woocommerce.php:399
-#: rf_templates/layout/display_cart_item.php:51
-#: rf_templates/layout/display_cart_item.php:82
-#: rf_templates/layout/display_cart_item.php:83
+#: admin/abprf_dashboard.php:648 admin/abprf_dashboard.php:818
+#: admin/abprf_dashboard.php:819 admin/abprf_dashboard.php:823
+#: includes/abprf_dependencies.php:279 includes/abprf_layout.php:1196
+#: includes/abprf_layout.php:1216 includes/abprf_my_account.php:161
+#: includes/abprf_my_account.php:168 includes/abprf_woocommerce.php:346
+#: includes/abprf_woocommerce.php:364 includes/abprf_woocommerce.php:365
+#: includes/abprf_woocommerce.php:472 includes/abprf_woocommerce.php:490
+#: includes/abprf_woocommerce.php:492
+#: rf_templates/layout/display_cart_item.php:39
+#: rf_templates/layout/display_cart_item.php:70
+#: rf_templates/layout/display_cart_item.php:71
 msgid "FREE"
 msgstr ""
 
-#: includes/abprf_layout.php:1005 includes/abprf_layout.php:1012
-#: rf_templates/layout/additional_services.php:77
-#: rf_templates/list/default.php:65
+#: includes/abprf_layout.php:1040 includes/abprf_layout.php:1047
+#: rf_templates/layout/additional_services.php:79
+#: rf_templates/list/default.php:61 rf_templates/list/minimal.php:41
 msgid "Free"
 msgstr ""
 
-#: includes/abprf_layout.php:1034
+#: includes/abprf_layout.php:1069
 msgid "Free "
 msgstr ""
 
-#: includes/abprf_static.php:257
+#: includes/abprf_static.php:409
 msgid "Free / High Speed"
 msgstr ""
 
-#: rf_templates/layout/faq.php:24
+#: rf_templates/layout/faq.php:25
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: includes/abprf_layout.php:575
+#: includes/abprf_layout.php:592
 msgid "Friday"
 msgstr ""
 
-#: includes/abprf_static.php:202 includes/abprf_static.php:203
-#: includes/abprf_static.php:204 includes/abprf_static.php:205
+#: includes/abprf_static.php:354 includes/abprf_static.php:355
+#: includes/abprf_static.php:356 includes/abprf_static.php:357
 msgid "Fuel Type"
 msgstr ""
 
-#: includes/abprf_static.php:325
+#: includes/abprf_static.php:477
 msgid "Fujifilm"
 msgstr ""
 
-#: admin/abprf_documentation.php:166
+#: admin/abprf_location.php:137
+msgid "Full Address"
+msgstr ""
+
+#: admin/abprf_documentation.php:155
 msgid ""
 "full days at the daily rate plus extra hours at the hourly rate. Best for "
 "cars and premium vehicles."
@@ -1993,76 +1936,80 @@ msgstr ""
 msgid "Full Documentation"
 msgstr ""
 
-#: admin/abprf_documentation.php:286
+#: admin/abprf_documentation.php:274
 msgid ""
 "full rental listing with search, filters and the booking flow. Ideal for "
 "your Booking page."
 msgstr ""
 
-#: includes/abprf_static.php:216
+#: includes/abprf_static.php:368
 msgid "Full-frame / APS-C high resolution sensors"
 msgstr ""
 
-#: admin/abprf_dashboard.php:1150 rf_templates/layout/gallery.php:18
+#: includes/abprf_static.php:130 rf_templates/layout/gallery.php:22
 msgid "Gallery"
 msgstr ""
 
-#: admin/abprf_configuration.php:523
+#: admin/abprf_configuration.php:487
 msgid "Gallery / Masonry"
 msgstr ""
 
-#: admin/abprf_properties.php:661
+#: admin/abprf_properties.php:828
 msgid "Gallery Configuration"
 msgstr ""
 
-#: admin/abprf_dashboard.php:847
+#: admin/abprf_dashboard.php:167
 msgid "Gallery Page"
 msgstr ""
 
-#: includes/abprf_static.php:181
+#: includes/abprf_dependencies.php:72
+msgid "Gallery page creating.....!"
+msgstr ""
+
+#: includes/abprf_static.php:333
 msgid "Gender"
 msgstr ""
 
-#: admin/abprf_post.php:180
+#: admin/abprf_post.php:176
 msgid "General"
 msgstr ""
 
-#: admin/abprf_post.php:209
+#: admin/abprf_post.php:213
 msgid "General Configuration"
 msgstr ""
 
-#: admin/abprf_documentation.php:188
+#: admin/abprf_documentation.php:165
 msgid "Get RentalForge Pro"
 msgstr ""
 
-#: admin/abprf_additional.php:19
+#: admin/abprf_additional.php:20
 msgid "Global Additional services Configuration"
 msgstr ""
 
-#: admin/abprf_form.php:19
+#: admin/abprf_form.php:20
 msgid "Global Client Form Configuration"
 msgstr ""
 
-#: admin/abprf_form.php:246
+#: admin/abprf_form.php:224
 msgid "Global Client Form Imported Successfully ..... !! "
 msgstr ""
 
-#: admin/abprf_admin.php:58 admin/abprf_documentation.php:179
+#: admin/abprf_admin.php:58 admin/abprf_documentation.php:209
 msgid "Global Configuration"
 msgstr ""
 
-#: admin/abprf_documentation.php:59
+#: admin/abprf_documentation.php:55
 msgid "Global Configuration ON/OFF"
 msgstr ""
 
-#: admin/abprf_documentation.php:116
+#: admin/abprf_documentation.php:113
 msgid ""
 "Global Configuration → ON/OFF is the master control panel of the plugin. "
 "Every feature is listed there with a simple switch. Each switch controls a "
 "whole feature area of the site — not just one post."
 msgstr ""
 
-#: admin/abprf_documentation.php:61
+#: admin/abprf_documentation.php:57
 msgid ""
 "Global Configuration → ON/OFF turns features on/off for the whole site "
 "(Brand, Deposit, Features, Additional Services, Client Info, FAQ, Terms, "
@@ -2070,116 +2017,124 @@ msgid ""
 "step."
 msgstr ""
 
-#: admin/abprf_documentation.php:257
+#: admin/abprf_documentation.php:239
 msgid ""
 "global date and time formatting, sale buffer before/after bookings, and how "
 "far ahead customers can book."
 msgstr ""
 
-#: admin/abprf_dates.php:17
+#: admin/abprf_dates.php:18
 msgid "Global Date Configuration"
 msgstr ""
 
-#: admin/abprf_dashboard.php:436
+#: admin/abprf_dashboard.php:92
 msgid "Global Dates"
 msgstr ""
 
-#: admin/abprf_resource.php:196
-msgid "Global FAQ Configuration"
+#: admin/abprf_faq.php:20
+msgid "Global F.A.Q Configuration"
 msgstr ""
 
-#: admin/abprf_resource.php:176
+#: admin/abprf_faq.php:166
+msgid "Global FAQ Imported Successfully ..... !! "
+msgstr ""
+
+#: admin/abprf_tc.php:113
+msgid "Global Term & Conditions  Imported Successfully ..... !! "
+msgstr ""
+
+#: admin/abprf_tc.php:19
 msgid "Global Term & Conditions Configuration"
 msgstr ""
 
-#: admin/abprf_documentation.php:294
+#: admin/abprf_documentation.php:282
 msgid "Good to know"
 msgstr ""
 
-#: includes/abprf_static.php:236
+#: includes/abprf_static.php:388
 msgid "GPS-based stable hovering system"
 msgstr ""
 
-#: admin/abprf_post.php:225
+#: admin/abprf_post.php:229
 msgid "Grid/List Template"
 msgstr ""
 
-#: admin/abprf_post.php:226
+#: admin/abprf_post.php:230
 msgid "Group Template"
 msgstr ""
 
-#: admin/abprf_dashboard.php:247 admin/abprf_dashboard.php:382
-#: admin/abprf_dashboard.php:560
+#: admin/abprf_dashboard.php:398 admin/abprf_dashboard.php:528
+#: admin/abprf_dashboard.php:622
 msgid "Guest"
 msgstr ""
 
-#: includes/abprf_static.php:290
+#: includes/abprf_static.php:442
 msgid "Heavy-Duty Build"
 msgstr ""
 
-#: includes/abprf_static.php:194
+#: includes/abprf_static.php:346
 msgid "Helmet"
 msgstr ""
 
 #. %s: plugin label.
-#: admin/abprf_dashboard.php:59
+#: admin/abprf_dashboard.php:49
 #, php-format
 msgid "Here is what is happening with your %s business today."
 msgstr ""
 
-#: includes/abprf_static.php:281
+#: includes/abprf_static.php:433
 msgid "High durability & impact resistance"
 msgstr ""
 
-#: includes/abprf_static.php:210
+#: includes/abprf_static.php:362
 msgid "High efficiency & smooth driving systems"
 msgstr ""
 
-#: includes/abprf_static.php:291
+#: includes/abprf_static.php:443
 msgid "High Speed Optimized"
 msgstr ""
 
-#: includes/abprf_static.php:226
+#: includes/abprf_static.php:378
 msgid "High-power bass boosted speakers"
 msgstr ""
 
-#: admin/abprf_documentation.php:260
+#: admin/abprf_documentation.php:242
 msgid ""
 "highlight badges shown on the rental page (e.g. GPS Included, Full Insurance,"
 " Free Helmet)."
 msgstr ""
 
-#: includes/abprf_static.php:331
+#: includes/abprf_static.php:483
 msgid "Hilton Worldwide"
 msgstr ""
 
-#: includes/abprf_layout.php:640
+#: includes/abprf_layout.php:657
 msgid "Hour"
 msgstr ""
 
-#: admin/abprf_properties.php:103
+#: admin/abprf_properties.php:105
 msgid "Hour Threshold"
 msgstr ""
 
-#: admin/abprf_documentation.php:164
+#: admin/abprf_documentation.php:153
 msgid ""
 "hourly price × hours × quantity. Best for bikes, tools, hourly equipment."
 msgstr ""
 
-#: admin/abprf_documentation.php:164 admin/abprf_properties.php:429
-#: admin/abprf_properties.php:448 includes/abprf_layout.php:603
+#: admin/abprf_documentation.php:153 admin/abprf_properties.php:597
+#: admin/abprf_properties.php:616 includes/abprf_layout.php:620
 msgid "Hourly Rate"
 msgstr ""
 
-#: includes/abprf_layout.php:640
+#: includes/abprf_layout.php:657
 msgid "Hours"
 msgstr ""
 
-#: admin/abprf_documentation.php:163
+#: admin/abprf_documentation.php:152
 msgid "How are rent rules charged?"
 msgstr ""
 
-#: includes/abprf_static.php:342
+#: includes/abprf_static.php:494
 msgid "How do I book a rental?"
 msgstr ""
 
@@ -2187,24 +2142,24 @@ msgstr ""
 msgid "https://abp-team.com"
 msgstr ""
 
-#: admin/abprf_brand.php:28 admin/abprf_feature.php:26
+#: admin/abprf_brand.php:66 admin/abprf_feature.php:39
 msgid "Icon"
 msgstr ""
 
-#: admin/abprf_additional.php:77
+#: admin/abprf_additional.php:78
 msgid "Icon / Image"
 msgstr ""
 
-#: admin/abprf_brand.php:89 admin/abprf_category.php:47
+#: admin/abprf_brand.php:109 admin/abprf_category.php:52
 #: admin/abprf_location.php:57
 msgid "ID"
 msgstr ""
 
-#: admin/abprf_post.php:122
+#: admin/abprf_post.php:121
 msgid "ID : "
 msgstr ""
 
-#: admin/abprf_configuration.php:447
+#: admin/abprf_configuration.php:411
 msgid ""
 "If you do not want to use Additional services, simply turn this switch OFF. "
 "This will completely disable the Additional services feature across the "
@@ -2212,14 +2167,14 @@ msgid ""
 "re-enable it at any time by turning the switch back ON."
 msgstr ""
 
-#: admin/abprf_configuration.php:468
+#: admin/abprf_configuration.php:432
 msgid ""
 "If you do not want to use Category , simply turn this switch OFF. Once "
 "disabled, Category Title field and related Category options will be "
 "completely removed from the site."
 msgstr ""
 
-#: admin/abprf_configuration.php:433
+#: admin/abprf_configuration.php:397
 msgid ""
 "If you do not want to use Deposit Feature simply turn this switch OFF. This "
 "will completely disable the Deposit feature across the entire website, "
@@ -2227,7 +2182,7 @@ msgid ""
 "any time by turning the switch back ON."
 msgstr ""
 
-#: admin/abprf_configuration.php:440
+#: admin/abprf_configuration.php:404
 msgid ""
 "If you do not want to use Features, simply turn this switch OFF. This will "
 "completely disable the Features across the entire website, including all "
@@ -2235,7 +2190,7 @@ msgid ""
 "turning the switch back ON."
 msgstr ""
 
-#: admin/abprf_configuration.php:405
+#: admin/abprf_configuration.php:369
 msgid ""
 "If you do not want to use Post Description simply turn this switch OFF. This "
 "will completely disable the Post Description across the entire website, "
@@ -2243,7 +2198,7 @@ msgid ""
 "any time by turning the switch back ON."
 msgstr ""
 
-#: admin/abprf_configuration.php:398
+#: admin/abprf_configuration.php:362
 msgid ""
 "If you do not want to use Post Icon simply turn this switch OFF. This will "
 "completely disable the Post Icon across the entire website, including all "
@@ -2251,7 +2206,7 @@ msgid ""
 "turning the switch back ON."
 msgstr ""
 
-#: admin/abprf_configuration.php:426
+#: admin/abprf_configuration.php:390
 msgid ""
 "If you do not want to use Property Description simply turn this switch OFF. "
 "This will completely disable the Property Description across the entire "
@@ -2259,21 +2214,21 @@ msgid ""
 "enable it at any time by turning the switch back ON."
 msgstr ""
 
-#: admin/abprf_configuration.php:419
+#: admin/abprf_configuration.php:383
 msgid ""
 "If you do not want to use the Brand Feature, simply turn this switch OFF. "
 "Once disabled, the Brand Feature field and related Brand Feature options "
 "will be completely removed from the site."
 msgstr ""
 
-#: admin/abprf_configuration.php:461
+#: admin/abprf_configuration.php:425
 msgid ""
 "If you do not want to use the FAQs Feature, simply turn this switch OFF. "
 "Once disabled, the FAQ Feature field and related FAQ Feature options will be "
 "completely removed from the site."
 msgstr ""
 
-#: admin/abprf_configuration.php:384
+#: admin/abprf_configuration.php:348
 msgid ""
 "If you do not want to use the Post SKU ID feature, simply turn this switch "
 "OFF. Once disabled, the Post SKU field and related SKU options will be "
@@ -2281,64 +2236,64 @@ msgid ""
 "generated for posts."
 msgstr ""
 
-#: admin/abprf_configuration.php:391
+#: admin/abprf_configuration.php:355
 msgid ""
 "If you do not want to use the Post Sub Title , simply turn this switch OFF. "
 "Once disabled, the Post Sub Title field and related  options will be "
 "completely removed from the site."
 msgstr ""
 
-#: admin/abprf_configuration.php:454
+#: admin/abprf_configuration.php:418
 msgid ""
 "If you do not want to use the Term & Conditions Feature, simply turn this "
 "switch OFF. Once disabled, the Term & Conditions Feature field and related "
 "Term & Conditions Feature options will be completely removed from the site."
 msgstr ""
 
-#: includes/abprf_static.php:420
+#: includes/abprf_static.php:572
 msgid ""
 "If you have any questions regarding these terms and conditions, rental "
 "bookings, payments, cancellations, or other rental-related matters, please "
 "contact the rental provider directly."
 msgstr ""
 
-#: includes/abprf_static.php:379
+#: includes/abprf_static.php:531
 msgid ""
 "If you need help with your rental, booking, payment, pickup, return, or "
 "other rental-related issues, please contact the rental provider using the "
 "contact information provided on the website."
 msgstr ""
 
-#: admin/abprf_post.php:84 includes/abprf_layout.php:413
+#: admin/abprf_post.php:83 includes/abprf_layout.php:428
 msgid "Image"
 msgstr ""
 
-#: admin/abprf_configuration.php:539
+#: admin/abprf_configuration.php:503
 msgid "Image Indicator?"
 msgstr ""
 
-#: admin/abprf_properties.php:159
+#: admin/abprf_properties.php:330
 msgid "Image/icon"
 msgstr ""
 
-#: admin/abprf_configuration.php:528
+#: admin/abprf_configuration.php:492
 msgid "Images Per Row"
 msgstr ""
 
-#: admin/abprf_additional.php:54
+#: admin/abprf_additional.php:55
 msgid "Import Additional Service"
 msgstr ""
 
-#: admin/abprf_form.php:54
+#: admin/abprf_form.php:55
 msgid "Import Global Client Form"
 msgstr ""
 
-#: admin/abprf_resource.php:105
+#: admin/abprf_faq.php:59
 msgid "Import Global FAQ"
 msgstr ""
 
-#: admin/abprf_resource.php:152
-msgid "Import Global Term & Conditions"
+#: admin/abprf_tc.php:57
+msgid "Import Global TCs"
 msgstr ""
 
 #: includes/abprf_dependencies.php:50
@@ -2349,221 +2304,196 @@ msgstr ""
 msgid "Importing........"
 msgstr ""
 
-#: includes/abprf_static.php:412
+#: includes/abprf_static.php:564
 msgid ""
 "In exceptional circumstances, the rental provider may be unable to provide "
 "the originally selected item or property. Where necessary, the provider may "
 "offer an alternative item or arrangement subject to availability."
 msgstr ""
 
-#: admin/abprf_documentation.php:273 includes/abprf_layout.php:487
+#: admin/abprf_documentation.php:256 includes/abprf_layout.php:502
 msgid "In Rent"
 msgstr ""
 
-#: admin/abprf_configuration.php:553
+#: admin/abprf_configuration.php:517
 msgid "Indicator Position"
 msgstr ""
 
-#: includes/abprf_static.php:255
+#: includes/abprf_static.php:407
 msgid "Infinity Pool"
 msgstr ""
 
-#: includes/abprf_static.php:280
+#: includes/abprf_static.php:432
 msgid "Injury protection & ergonomic design"
 msgstr ""
 
-#: includes/abprf_static.php:234
+#: includes/abprf_static.php:386
 msgid "Input"
 msgstr ""
 
-#: admin/abprf_configuration.php:507
+#: admin/abprf_configuration.php:471
 msgid ""
 "Input the standard commercial email address reserved for direct customer "
 "support correspondence."
 msgstr ""
 
-#: includes/abprf_dependencies.php:343
+#: includes/abprf_dependencies.php:363
 msgid "Insert  Post"
 msgstr ""
 
-#: admin/abprf_documentation.php:254
+#: admin/abprf_documentation.php:236
 msgid "Inside Global Configuration"
 msgstr ""
 
-#: admin/abprf_dashboard.php:898
-msgid "Install & Activate"
-msgstr ""
-
-#: admin/abprf_configuration.php:32
+#: includes/abprf_static.php:18
 msgid "Install & Active Now"
 msgstr ""
 
-#: admin/abprf_additional.php:170 admin/abprf_additional.php:215
-#: admin/abprf_brand.php:215 admin/abprf_brand.php:290
-#: admin/abprf_brand.php:318 admin/abprf_category.php:148
-#: admin/abprf_category.php:193 admin/abprf_category.php:233
-#: admin/abprf_dashboard.php:1130 admin/abprf_dates.php:581
 #: admin/abprf_dummy_import.php:18 admin/abprf_dummy_import.php:39
-#: admin/abprf_feature.php:100 admin/abprf_feature.php:156
-#: admin/abprf_feature.php:179 admin/abprf_form.php:227
-#: admin/abprf_form.php:238 admin/abprf_location.php:205
-#: admin/abprf_location.php:221 admin/abprf_location.php:293
-#: admin/abprf_orders.php:287 admin/abprf_orders.php:306
-#: admin/abprf_post.php:457 admin/abprf_post.php:479 admin/abprf_post.php:504
-#: admin/abprf_post.php:534 admin/abprf_properties.php:674
-#: admin/abprf_properties.php:772 admin/abprf_properties.php:822
-#: admin/abprf_properties.php:838 admin/abprf_resource.php:306
-#: admin/abprf_resource.php:338 admin/abprf_resource.php:349
-#: admin/abprf_resource.php:362
+#: admin/abprf_orders.php:252 admin/abprf_orders.php:271
+#: admin/abprf_post.php:504 admin/abprf_post.php:526 admin/abprf_post.php:551
+#: admin/abprf_post.php:581
 msgid "Insufficient permissions."
 msgstr ""
 
-#: includes/abprf_static.php:220
+#: includes/abprf_static.php:372
 msgid "Interchangeable professional lenses"
 msgstr ""
 
-#: includes/abprf_static.php:251
+#: includes/abprf_static.php:403
 msgid "International gourmet food experience"
 msgstr ""
 
-#: admin/abprf_dashboard.php:608
+#: admin/abprf_dashboard.php:670
 msgid "Invalid booking."
 msgstr ""
 
-#: admin/abprf_brand.php:294 admin/abprf_brand.php:322
+#: admin/abprf_brand.php:283
 msgid "Invalid Brand ID ..... !!"
 msgstr ""
 
-#: admin/abprf_category.php:197
+#: admin/abprf_category.php:143
 msgid "Invalid Category ID."
 msgstr ""
 
-#: admin/abprf_post.php:461 admin/abprf_post.php:497 admin/abprf_post.php:527
+#: admin/abprf_location.php:209
+msgid "Invalid Location ID."
+msgstr ""
+
+#: admin/abprf_post.php:508 admin/abprf_post.php:544 admin/abprf_post.php:574
 msgid "Invalid Post ID ..... !! "
 msgstr ""
 
-#: admin/abprf_dashboard.php:653
+#: admin/abprf_dashboard.php:714
 msgid "Invalid request."
 msgstr ""
 
-#: admin/abprf_configuration.php:57 admin/abprf_dashboard.php:603
-#: admin/abprf_dashboard.php:648 admin/abprf_dashboard.php:1069
+#: admin/abprf_dashboard.php:665 admin/abprf_dashboard.php:709
+#: includes/abprf_function.php:13 includes/abprf_function.php:18
 msgid "Invalid security token or Insufficient permissions."
 msgstr ""
 
-#: admin/abprf_additional.php:167 admin/abprf_additional.php:212
-#: admin/abprf_brand.php:212 admin/abprf_brand.php:287
-#: admin/abprf_brand.php:315 admin/abprf_category.php:145
-#: admin/abprf_category.php:190 admin/abprf_category.php:230
-#: admin/abprf_dashboard.php:1127 admin/abprf_dates.php:578
 #: admin/abprf_dummy_import.php:15 admin/abprf_dummy_import.php:36
-#: admin/abprf_feature.php:97 admin/abprf_feature.php:153
-#: admin/abprf_feature.php:176 admin/abprf_form.php:224
-#: admin/abprf_form.php:235 admin/abprf_location.php:202
-#: admin/abprf_location.php:218 admin/abprf_location.php:290
-#: admin/abprf_orders.php:284 admin/abprf_orders.php:303
-#: admin/abprf_post.php:454 admin/abprf_post.php:476 admin/abprf_post.php:501
-#: admin/abprf_post.php:531 admin/abprf_properties.php:671
-#: admin/abprf_properties.php:769 admin/abprf_properties.php:819
-#: admin/abprf_properties.php:835 admin/abprf_resource.php:303
-#: admin/abprf_resource.php:335 admin/abprf_resource.php:346
-#: admin/abprf_resource.php:359
+#: admin/abprf_orders.php:249 admin/abprf_orders.php:268
+#: admin/abprf_post.php:501 admin/abprf_post.php:523 admin/abprf_post.php:548
+#: admin/abprf_post.php:578
 msgid "Invalid security token."
 msgstr ""
 
-#: admin/abprf_documentation.php:209
+#: admin/abprf_documentation.php:180
 msgid "Inventory & Operations"
 msgstr ""
 
-#: includes/abprf_static.php:270
+#: includes/abprf_static.php:422
 msgid "IPX6 Rated"
 msgstr ""
 
-#: includes/abprf_static.php:366
+#: includes/abprf_static.php:518
 msgid "Is a security deposit required?"
 msgstr ""
 
-#: admin/abprf_documentation.php:273
+#: admin/abprf_documentation.php:256
 msgid "item is out with the customer."
 msgstr ""
 
-#: admin/abprf_documentation.php:274
+#: admin/abprf_documentation.php:257
 msgid "item returned and checked in."
 msgstr ""
 
-#: admin/abprf_dashboard.php:83
+#: admin/abprf_dashboard.php:68
 msgid "Items Rented"
 msgstr ""
 
-#: admin/abprf_configuration.php:268 admin/abprf_feature.php:27
+#: admin/abprf_configuration.php:232 admin/abprf_feature.php:40
 msgid "Label"
 msgstr ""
 
-#: admin/abprf_configuration.php:635
+#: admin/abprf_configuration.php:599
 msgid "Label Font Size"
 msgstr ""
 
-#: admin/abprf_dashboard.php:488
+#: admin/abprf_dashboard.php:261
 msgid "Last 10 Orders"
 msgstr ""
 
-#: includes/abprf_static.php:178
+#: includes/abprf_static.php:330
 msgid "Last Name"
 msgstr ""
 
-#: includes/abprf_static.php:409
+#: includes/abprf_static.php:561
 msgid "Late Return"
 msgstr ""
 
-#: admin/abprf_location.php:145
+#: admin/abprf_location.php:146
 msgid "Latitude (Optional)"
 msgstr ""
 
-#: includes/abprf_static.php:230
+#: includes/abprf_static.php:382
 msgid "LED RGB"
 msgstr ""
 
-#: admin/abprf_configuration.php:561
+#: admin/abprf_configuration.php:525
 msgid "Left"
 msgstr ""
 
-#: includes/abprf_static.php:220
+#: includes/abprf_static.php:372
 msgid "Lens System"
 msgstr ""
 
-#: includes/abprf_static.php:243
+#: includes/abprf_static.php:395
 msgid "Level 5"
 msgstr ""
 
-#: includes/abprf_static.php:229 includes/abprf_static.php:230
+#: includes/abprf_static.php:381 includes/abprf_static.php:382
 msgid "Lighting"
 msgstr ""
 
-#: includes/abprf_static.php:264
+#: includes/abprf_static.php:416
 msgid "Lightweight and easy carry design"
 msgstr ""
 
-#: includes/abprf_static.php:413
+#: includes/abprf_static.php:565
 msgid "Limitation of Liability"
 msgstr ""
 
-#: admin/abprf_configuration.php:42
+#: includes/abprf_static.php:40
 msgid "Limited Time Offer - 50% OFF!"
 msgstr ""
 
-#: admin/abprf_documentation.php:176
+#: admin/abprf_documentation.php:206
 msgid "List"
+msgstr ""
+
+#: admin/abprf_brand.php:19 admin/abprf_category.php:19
+#: admin/abprf_location.php:19
+msgid "Lists"
 msgstr ""
 
 #: admin/abprf_documentation.php:20
 msgid "Live Demo"
 msgstr ""
 
-#: admin/abprf_dashboard.php:513
-msgid "Load More"
-msgstr ""
-
-#: includes/abprf_ajax.php:49
+#: includes/abprf_ajax.php:47
 msgid "Loaded Successfully.....! "
 msgstr ""
 
@@ -2575,317 +2505,306 @@ msgstr ""
 msgid "Loading........"
 msgstr ""
 
-#: includes/abprf_dependencies.php:275
+#: includes/abprf_dependencies.php:280
 msgid "Loading..............!"
 msgstr ""
 
-#: admin/abprf_configuration.php:343 admin/abprf_documentation.php:258
-#: includes/abprf_function.php:90 includes/abprf_layout.php:733
-#: includes/abprf_layout.php:1423 includes/abprf_layout.php:1425
-#: includes/abprf_my_account.php:138 includes/abprf_static.php:249
-#: includes/abprf_woocommerce.php:260
+#: admin/abprf_configuration.php:307 admin/abprf_documentation.php:240
+#: includes/abprf_function.php:135 includes/abprf_layout.php:770
+#: includes/abprf_layout.php:1457 includes/abprf_layout.php:1459
+#: includes/abprf_my_account.php:141 includes/abprf_static.php:401
+#: includes/abprf_woocommerce.php:339
 msgid "Location"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:35
-#: rf_templates/layout/location.php:32
+#: rf_templates/layout/display_cart_item.php:24
+#: rf_templates/layout/location.php:29
 msgid "Location : "
 msgstr ""
 
-#: admin/abprf_location.php:326
-msgid "Location Deleted Successfully !"
-msgstr ""
-
-#: admin/abprf_location.php:214
+#: admin/abprf_location.php:163
 msgid "Location Form Loaded Successfully .....! "
 msgstr ""
 
-#: admin/abprf_location.php:59 admin/abprf_location.php:136
+#: admin/abprf_location.php:59
 msgid "Location Full Address"
 msgstr ""
 
-#: admin/abprf_configuration.php:340
+#: admin/abprf_configuration.php:304
 msgid "Location Label"
 msgstr ""
 
-#: admin/abprf_location.php:120
-msgid "Location Name"
+#: admin/abprf_location.php:175
+msgid "Location Name cannot be blank !"
 msgstr ""
 
-#: admin/abprf_location.php:251
-msgid "Location Name cannot be blank!"
-msgstr ""
-
-#: admin/abprf_location.php:277
-msgid "Location Saved Successfully !"
-msgstr ""
-
-#: admin/abprf_configuration.php:347
+#: admin/abprf_configuration.php:311
 msgid "Location Slug"
-msgstr ""
-
-#: admin/abprf_location.php:128
-msgid "Location Slug (Optional)"
 msgstr ""
 
 #: admin/abprf_location.php:58
 msgid "Location Title"
 msgstr ""
 
-#: admin/abprf_documentation.php:210
+#: admin/abprf_documentation.php:181
 msgid "Location-wise Stock Management"
 msgstr ""
 
-#: admin/abprf_dashboard.php:445
+#: admin/abprf_dashboard.php:101
 msgid "Locations"
 msgstr ""
 
-#: includes/abprf_static.php:222
+#: includes/abprf_static.php:374
 msgid "Long-lasting rechargeable battery system"
 msgstr ""
 
-#: admin/abprf_location.php:149
+#: admin/abprf_location.php:150
 msgid "Longitude (Optional)"
 msgstr ""
 
-#: includes/abprf_static.php:311
+#: includes/abprf_static.php:463
 msgid "Los Angeles"
 msgstr ""
 
-#: includes/abprf_static.php:250
+#: includes/abprf_static.php:402
 msgid "Luxury Level"
 msgstr ""
 
-#: includes/abprf_static.php:261
+#: includes/abprf_static.php:413
 msgid "Luxury Spa & Sauna"
 msgstr ""
 
-#: admin/abprf_dashboard.php:439
+#: admin/abprf_dashboard.php:95
 msgid "Manage additional services"
 msgstr ""
 
-#: admin/abprf_dashboard.php:442
+#: admin/abprf_dashboard.php:98
 msgid "Manage client form fields"
 msgstr ""
 
-#: admin/abprf_dashboard.php:436
+#: admin/abprf_dashboard.php:92
 msgid "Manage global dates"
 msgstr ""
 
 #. %1$s: HTML markup for OFF layout switch, %2$s: HTML markup for ON layout switch, %3$s: Default status indicator layout
-#: admin/abprf_configuration.php:542
+#: admin/abprf_configuration.php:506
 #, php-format
 msgid ""
 "Manage pagination dot indicators on the slide viewport canvas. Toggle %1$s "
 "to hide or %2$s to display. (Default: %3$s)"
 msgstr ""
 
-#: admin/abprf_dashboard.php:451
+#: admin/abprf_dashboard.php:107
 msgid "Manage rental brands"
 msgstr ""
 
-#: admin/abprf_dashboard.php:448
+#: admin/abprf_dashboard.php:104
 msgid "Manage rental categories"
 msgstr ""
 
-#: admin/abprf_dashboard.php:445
+#: admin/abprf_dashboard.php:101
 msgid "Manage rental locations"
 msgstr ""
 
-#: admin/abprf_dashboard.php:281 admin/abprf_dashboard.php:590
-#: admin/abprf_orders.php:233
+#: admin/abprf_configuration.php:671
+msgid "Margin/Pagging/Gap"
+msgstr ""
+
+#: admin/abprf_dashboard.php:432 admin/abprf_dashboard.php:652
+#: admin/abprf_orders.php:206
 msgid "Mark Delivered"
 msgstr ""
 
-#: admin/abprf_dashboard.php:422 admin/abprf_dashboard.php:592
-#: admin/abprf_orders.php:235
+#: admin/abprf_dashboard.php:568 admin/abprf_dashboard.php:654
+#: admin/abprf_orders.php:208
 msgid "Mark Received"
 msgstr ""
 
-#: includes/abprf_static.php:330
+#: includes/abprf_static.php:482
 msgid "Marriott International"
 msgstr ""
 
-#: includes/abprf_static.php:274 includes/abprf_static.php:286
+#: includes/abprf_static.php:426 includes/abprf_static.php:438
 msgid "Material"
 msgstr ""
 
-#: admin/abprf_properties.php:440 admin/abprf_properties.php:450
+#: admin/abprf_properties.php:608 admin/abprf_properties.php:618
 msgid "Max Days"
 msgstr ""
 
-#: admin/abprf_properties.php:431
+#: admin/abprf_properties.php:599
 msgid "Max Hours"
 msgstr ""
 
-#: includes/abprf_static.php:284
+#: includes/abprf_static.php:436
 msgid "Max Load"
 msgstr ""
 
-#: admin/abprf_properties.php:459 admin/abprf_properties.php:469
+#: admin/abprf_properties.php:627 admin/abprf_properties.php:637
 msgid "Max Months"
 msgstr ""
 
-#: includes/abprf_static.php:244
+#: includes/abprf_static.php:396
 msgid "Max Payload"
 msgstr ""
 
-#: admin/abprf_properties.php:414
+#: admin/abprf_properties.php:582
 msgid "Max Qty"
 msgstr ""
 
-#: admin/abprf_additional.php:81
+#: admin/abprf_additional.php:82
 msgid "Max qty"
 msgstr ""
 
-#: includes/abprf_static.php:246
+#: includes/abprf_static.php:398
 msgid "Max Speed"
 msgstr ""
 
 #. 1: The maximum number, 2: The unit text (e.g., "Hours").
-#: includes/abprf_layout.php:939
+#: includes/abprf_layout.php:974
 #, php-format
 msgid "Max. %1$s %2$s"
 msgstr ""
 
-#: includes/abprf_static.php:256
+#: includes/abprf_static.php:408
 msgid "Meals"
 msgstr ""
 
-#: includes/abprf_static.php:318
+#: includes/abprf_static.php:470
 msgid "Mercedes-Benz"
 msgstr ""
 
-#: includes/abprf_static.php:207 includes/abprf_static.php:208
-#: includes/abprf_static.php:209
+#: includes/abprf_static.php:359 includes/abprf_static.php:360
+#: includes/abprf_static.php:361
 msgid "Mileage"
 msgstr ""
 
-#: admin/abprf_properties.php:439 admin/abprf_properties.php:449
+#: admin/abprf_properties.php:607 admin/abprf_properties.php:617
 msgid "Min Days "
 msgstr ""
 
-#: admin/abprf_properties.php:430
+#: admin/abprf_properties.php:598
 msgid "Min Hours "
 msgstr ""
 
-#: admin/abprf_properties.php:458 admin/abprf_properties.php:468
+#: admin/abprf_properties.php:626 admin/abprf_properties.php:636
 msgid "Min Months "
 msgstr ""
 
-#: admin/abprf_properties.php:413
+#: admin/abprf_properties.php:581
 msgid "Min Qty"
 msgstr ""
 
-#: rf_templates/list/default.php:64
+#: rf_templates/list/default.php:60 rf_templates/list/minimal.php:40
 msgid "Min Rent :"
 msgstr ""
 
 #. 1: The minimum number, 2: The unit text (e.g., "Hours").
-#: includes/abprf_layout.php:924
+#: includes/abprf_layout.php:959
 #, php-format
 msgid "Min. %1$s %2$s"
 msgstr ""
 
-#: includes/abprf_layout.php:571
+#: includes/abprf_layout.php:588
 msgid "Monday"
 msgstr ""
 
-#: includes/abprf_layout.php:643 includes/abprf_layout.php:644
+#: includes/abprf_layout.php:660 includes/abprf_layout.php:661
 msgid "Month"
 msgstr ""
 
-#: includes/abprf_layout.php:769 includes/abprf_layout.php:790
+#: includes/abprf_layout.php:806 includes/abprf_layout.php:827
 msgid "Month Configuration not complete"
 msgstr ""
 
-#: admin/abprf_properties.php:113
+#: admin/abprf_properties.php:115
 msgid "Month Cut-Off Date"
 msgstr ""
 
-#: includes/abprf_layout.php:607
+#: includes/abprf_layout.php:624
 msgid "Monthly & Daily Rate"
 msgstr ""
 
-#: admin/abprf_documentation.php:167
+#: admin/abprf_documentation.php:156
 msgid "Monthly / Monthly & Daily Rate"
 msgstr ""
 
-#: admin/abprf_properties.php:457 admin/abprf_properties.php:466
-#: includes/abprf_layout.php:606
+#: admin/abprf_properties.php:625 admin/abprf_properties.php:634
+#: includes/abprf_layout.php:623
 msgid "Monthly Rate"
 msgstr ""
 
-#: includes/abprf_layout.php:643 includes/abprf_layout.php:644
+#: includes/abprf_layout.php:660 includes/abprf_layout.php:661
 msgid "Months"
 msgstr ""
 
-#: admin/abprf_orders.php:42 admin/abprf_orders.php:43
-#: admin/abprf_orders.php:45
+#: admin/abprf_orders.php:38 admin/abprf_orders.php:39
+#: admin/abprf_orders.php:41
 msgid "More Options"
 msgstr ""
 
-#: includes/abprf_layout.php:108
+#: includes/abprf_layout.php:138
 msgid "Move This Item"
 msgstr ""
 
-#: admin/abprf_post.php:142
+#: admin/abprf_post.php:141
 msgid "Move to Trash : "
 msgstr ""
 
-#: includes/abprf_static.php:279
+#: includes/abprf_static.php:431
 msgid "Multi-sport Use"
 msgstr ""
 
-#: includes/abprf_static.php:283
+#: includes/abprf_static.php:435
 msgid "Multi-Use"
 msgstr ""
 
-#: includes/abprf_static.php:196
+#: includes/abprf_static.php:348
 msgid "Multiple color available"
 msgstr ""
 
-#: includes/abprf_static.php:197
+#: includes/abprf_static.php:349
 msgid "Multiple Size available"
 msgstr ""
 
-#: admin/abprf_documentation.php:245
+#: admin/abprf_documentation.php:226
 msgid "My Account bookings (customer frontend)"
 msgstr ""
 
 #: includes/abprf_my_account.php:28 includes/abprf_my_account.php:32
-#: includes/abprf_my_account.php:57
+#: includes/abprf_my_account.php:55
 msgid "My Bookings"
 msgstr ""
 
-#: admin/abprf_additional.php:78 admin/abprf_brand.php:149
-#: admin/abprf_brand.php:190 admin/abprf_category.php:96
-#: admin/abprf_category.php:97 admin/abprf_form.php:136
-#: admin/abprf_location.php:121 includes/abprf_woocommerce.php:264
+#: admin/abprf_additional.php:79 admin/abprf_brand.php:169
+#: admin/abprf_brand.php:211 admin/abprf_category.php:191
+#: admin/abprf_category.php:192 admin/abprf_form.php:132
+#: admin/abprf_location.php:121 admin/abprf_location.php:122
+#: includes/abprf_woocommerce.php:343
 msgid "Name"
 msgstr ""
 
-#: includes/abprf_layout.php:1221
+#: includes/abprf_layout.php:1256
 msgid "Name :"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:56
+#: rf_templates/layout/display_cart_item.php:44
 msgid "Name : "
 msgstr ""
 
-#: includes/abprf_static.php:212
+#: includes/abprf_static.php:364
 msgid "Navigation"
 msgstr ""
 
-#: admin/abprf_documentation.php:33
+#: admin/abprf_documentation.php:27
 msgid "NEED MORE POWER?"
 msgstr ""
 
-#: admin/abprf_resource.php:262
+#: admin/abprf_faq.php:99
 msgid "NEW"
 msgstr ""
 
-#: admin/abprf_documentation.php:103
+#: admin/abprf_documentation.php:99
 msgid ""
 "New to the plugin? Import the built-in demo data from the Dashboard’s System "
 "Status section to explore everything safely. When live, every purchase "
@@ -2893,7 +2812,7 @@ msgid ""
 "sections run your daily handovers and returns."
 msgstr ""
 
-#: includes/abprf_static.php:309
+#: includes/abprf_static.php:461
 msgid "New York City"
 msgstr ""
 
@@ -2901,43 +2820,47 @@ msgstr ""
 msgid "Next Page"
 msgstr ""
 
-#: includes/abprf_static.php:334
+#: includes/abprf_static.php:486
 msgid "Nike"
 msgstr ""
 
-#: includes/abprf_static.php:323
+#: includes/abprf_static.php:475
 msgid "Nikon"
 msgstr ""
 
-#: admin/abprf_additional.php:152
+#: admin/abprf_additional.php:148
 msgid "No"
 msgstr ""
 
-#: admin/abprf_dashboard.php:707
+#: admin/abprf_dashboard.php:767
 msgid "No bookings for this period yet."
 msgstr ""
 
-#: includes/abprf_static.php:102
+#: includes/abprf_static.php:250
 msgid "No Brand Found ! Please add Brand to use Brand feature"
 msgstr ""
 
-#: includes/abprf_static.php:101
+#: includes/abprf_static.php:249
 msgid "No Category Found ! Please add Category to use Category feature"
 msgstr ""
 
-#: admin/abprf_dashboard.php:321
+#: admin/abprf_dashboard.php:469
 msgid "No collections pending."
 msgstr ""
 
-#: includes/abprf_static.php:96
+#: includes/abprf_static.php:244
 msgid "No Dates Found !"
 msgstr ""
 
-#: admin/abprf_dashboard.php:144 admin/abprf_dashboard.php:216
+#: admin/abprf_dashboard.php:446
 msgid "No deliveries scheduled for today."
 msgstr ""
 
-#: includes/abprf_static.php:104
+#: admin/abprf_dashboard.php:314
+msgid "No deliveries scheduled."
+msgstr ""
+
+#: includes/abprf_static.php:252
 msgid "No Feature Found ! Please add Feature to use Feature"
 msgstr ""
 
@@ -2945,12 +2868,12 @@ msgstr ""
 msgid "No Item selected !"
 msgstr ""
 
-#: admin/abprf_dashboard.php:249 admin/abprf_dashboard.php:384
-#: admin/abprf_dashboard.php:562
+#: admin/abprf_dashboard.php:400 admin/abprf_dashboard.php:530
+#: admin/abprf_dashboard.php:624
 msgid "No items"
 msgstr ""
 
-#: includes/abprf_static.php:103
+#: includes/abprf_static.php:251
 msgid "No Location Found ! Please add Location to use Location feature"
 msgstr ""
 
@@ -2958,131 +2881,127 @@ msgstr ""
 msgid "No More Item Found !"
 msgstr ""
 
-#: admin/abprf_dashboard.php:524
+#: admin/abprf_dashboard.php:592
 msgid "No orders found."
 msgstr ""
 
-#: includes/abprf_static.php:98 includes/abprf_static.php:99
+#: includes/abprf_static.php:246 includes/abprf_static.php:247
 msgid "No Post Found !"
 msgstr ""
 
-#: includes/abprf_static.php:100
+#: includes/abprf_static.php:248
 msgid "No Property Found !"
 msgstr ""
 
-#: rf_templates/layout/total_price.php:28
+#: rf_templates/layout/total_price.php:24
 msgid "No property Selected ! Please Select property"
 msgstr ""
 
-#: includes/abprf_static.php:97
+#: includes/abprf_static.php:245
 msgid "No Results Found !"
 msgstr ""
 
-#: admin/abprf_resource.php:47
+#: admin/abprf_post.php:352
 msgid "None"
 msgstr ""
 
-#: rf_templates/layout/additional_services.php:82
-msgid "Nor-Returnable"
-msgstr ""
-
-#: admin/abprf_dashboard.php:818
-msgid "Not active"
-msgstr ""
-
-#: rf_templates/layout/additional_services.php:69
+#: rf_templates/layout/additional_services.php:71
 msgid "Not Available !"
 msgstr ""
 
-#: includes/abprf_static.php:15
+#: admin/abprf_dashboard.php:161
+msgid "Not Installed"
+msgstr ""
+
+#: includes/abprf_static.php:163
 msgid ""
 "Note : Enable or disable store locations on the frontend using this switch. "
 "If multiple locations are selected, property stock will be managed "
 "separately for each location."
 msgstr ""
 
-#: includes/abprf_static.php:30
+#: includes/abprf_static.php:178
 msgid ""
 "Note : If you want to change the Time Format, simply choose a different "
 "format. The default Time Format is: "
 msgstr ""
 
-#: includes/abprf_static.php:14
+#: includes/abprf_static.php:162
 msgid ""
 "Note : This switch indicate Post/Property Category . You can also show or "
 "hide it on the frontend by turning the switch On or Off."
 msgstr ""
 
-#: includes/abprf_static.php:29
+#: includes/abprf_static.php:177
 msgid ""
 "Note:  If you want to change the Date  Format, simply choose a different "
 "format. The default date is: "
 msgstr ""
 
-#: includes/abprf_static.php:58
+#: includes/abprf_static.php:206
 msgid ""
 "Note: Add a brand name to enable the property sub-tile. Leave this blank if "
 "you dont want to show any brand information for this item."
 msgstr ""
 
-#: includes/abprf_static.php:10
+#: includes/abprf_static.php:158
 msgid ""
 "Note: Add a Sub-title to enable the Post sub-tile. Leave this blank if you "
 "dont want to show any Sub-title information for this Post."
 msgstr ""
 
-#: includes/abprf_static.php:76
+#: includes/abprf_static.php:224
 msgid ""
 "Note: Add extra services for products/equipment with your property—import or "
 "set per Post (also usable globally); stock applies per Post, empty quantity "
 "= unlimited, empty max qty = no limit, empty/Zero price = free."
 msgstr ""
 
-#: includes/abprf_static.php:59
+#: includes/abprf_static.php:207
 msgid ""
 "Note: Add short description about this Post . Leave this blank if you dont "
 "want to show any Post description for this item."
 msgstr ""
 
-#: includes/abprf_static.php:61
+#: includes/abprf_static.php:209
 msgid ""
 "Note: Add short description about this property. Leave this blank if you "
 "dont want to show any property description for this item."
 msgstr ""
 
-#: includes/abprf_static.php:22
+#: includes/abprf_static.php:170
 msgid ""
 "Note: Add the GPS coordinates of this location (optional). These are used "
 "for distance-based and polygon-based \"Near Me\" searches on the frontend. "
 msgstr ""
 
-#: includes/abprf_static.php:18
+#: includes/abprf_static.php:166
 msgid ""
 "Note: Category description is optional — you can add details to better "
 "explain this category. "
 msgstr ""
 
-#: includes/abprf_static.php:17
+#: includes/abprf_static.php:165
 msgid ""
 "Note: Category slug is optional — leave it blank to auto-generate from the "
 "name. "
 msgstr ""
 
-#: includes/abprf_static.php:44
+#: includes/abprf_static.php:192
 msgid ""
 "Note: Day-wise operation time will apply only if the date does not fall "
 "within any Special On Date range. If the time field is left empty in Special "
 "On Dates, then the day-wise operation time will be applied for that date."
 msgstr ""
 
-#: includes/abprf_static.php:24
+#: includes/abprf_static.php:172
 msgid ""
 "Note: Define a custom service area (geo-fence) for this location (optional). "
 "Enter one \"lat,lng\" coordinate pair per line, at least 3 points. Points "
 "inside the polygon match this location for nearby searches. "
 msgstr ""
 
-#: includes/abprf_static.php:41
+#: includes/abprf_static.php:189
 msgid ""
 "Note: Enable this checkbox to configure special on/off date and time "
 "settings. This option is optional. If you set a date/time in the special "
@@ -3090,7 +3009,7 @@ msgid ""
 "date range or on weekends."
 msgstr ""
 
-#: includes/abprf_static.php:55
+#: includes/abprf_static.php:203
 msgid ""
 "Note: Enter the daily rental rate to enable daily booking for this property. "
 " You can also set minimum and maximum rental days for customers. The minimum "
@@ -3099,7 +3018,7 @@ msgid ""
 "disabled."
 msgstr ""
 
-#: includes/abprf_static.php:54
+#: includes/abprf_static.php:202
 msgid ""
 "Note: Enter the hourly rental rate to enable hourly booking for this "
 "property. You can also set minimum and maximum rental hours for customers. "
@@ -3107,7 +3026,7 @@ msgid ""
 "slots if left empty."
 msgstr ""
 
-#: includes/abprf_static.php:56
+#: includes/abprf_static.php:204
 msgid ""
 "Note: Enter the monthly rental rate to enable monthly booking for this "
 "property. This rate will apply only for the Monthly rent rule. You can also "
@@ -3115,218 +3034,218 @@ msgid ""
 "the maximum depends on available booking months."
 msgstr ""
 
-#: includes/abprf_static.php:32
+#: includes/abprf_static.php:180
 msgid ""
 "Note: Enter the time in minutes to close  rent after current time. If not "
 "specified, it will default to 0 (e.g. 1 hour equals 60 minutes)."
 msgstr ""
 
-#: includes/abprf_static.php:31
+#: includes/abprf_static.php:179
 msgid ""
 "Note: Enter the time in minutes to close  rent before current time. If not "
 "specified, it will default to 0 (e.g. 1 hour equals 60 minutes)."
 msgstr ""
 
-#: includes/abprf_static.php:26
+#: includes/abprf_static.php:174
 msgid ""
 "Note: Feature slug is optional — leave it blank to auto-generate from the "
 "name. "
 msgstr ""
 
-#: includes/abprf_static.php:12
+#: includes/abprf_static.php:160
 msgid ""
 "Note: Here you can add an SKU for this post. You can also show or hide it on "
 "the frontend by turning the switch On or Off."
 msgstr ""
 
-#: includes/abprf_static.php:13
+#: includes/abprf_static.php:161
 msgid "Note: Here You can change your details page template."
 msgstr ""
 
-#: includes/abprf_static.php:51
+#: includes/abprf_static.php:199
 msgid ""
 "Note: Here You can set an image, icon, or emoji for each property directly"
 msgstr ""
 
-#: includes/abprf_static.php:42
+#: includes/abprf_static.php:190
 msgid ""
 "Note: If you add any date and time in Special On Dates, it will always "
 "remain active—even if that date falls within an off date range or on "
 "weekends."
 msgstr ""
 
-#: includes/abprf_static.php:46
+#: includes/abprf_static.php:194
 msgid ""
 "Note: If you have off days between two dates which can add here.(optional)"
 msgstr ""
 
-#: includes/abprf_static.php:75
+#: includes/abprf_static.php:223
 msgid ""
 "Note: If you want sale/rent additional product/equipment with regular "
 "property then active this button and add additional service. Additional item "
 "not depends on  operation time."
 msgstr ""
 
-#: includes/abprf_static.php:64
+#: includes/abprf_static.php:212
 msgid ""
 "Note: If you want to add an image gallery for this property, you can upload "
 "images below. These images will be merged with all properties under the same "
 "category. You may leave this section empty if you do not want to add images. "
 msgstr ""
 
-#: includes/abprf_static.php:72
+#: includes/abprf_static.php:220
 msgid ""
 "Note: If you want to add any new tax class , Please go to WooCommerce ->"
 "configuration->Tax Area"
 msgstr ""
 
-#: includes/abprf_static.php:63
+#: includes/abprf_static.php:211
 msgid ""
 "Note: If you want to add feature for this property, you can add Here. These "
 "feature will be show with this properties . You may leave this section empty "
 "if you do not want to show frontend. "
 msgstr ""
 
-#: includes/abprf_static.php:80
+#: includes/abprf_static.php:228
 msgid ""
 "Note: If you want to get Client information then active this button and add "
 "form/import global form or use global form as a client form"
 msgstr ""
 
-#: includes/abprf_static.php:77
+#: includes/abprf_static.php:225
 msgid ""
 "Note: Keep this switch ON to apply the global additional settings.Switch it "
 "OFF if you want to set special additional rules for this property.additional "
 "configuration options will open when turned OFF. "
 msgstr ""
 
-#: includes/abprf_static.php:81
+#: includes/abprf_static.php:229
 msgid ""
 "Note: Keep this switch ON to apply the global Client Form settings.Switch it "
 "OFF if you want to set special  Client Form rules for this property. Client "
 "Form configuration options will open when turned OFF. "
 msgstr ""
 
-#: includes/abprf_static.php:34
+#: includes/abprf_static.php:182
 msgid ""
 "Note: Keep this switch ON to apply the global date settings.Switch it OFF if "
 "you want to set special date rules for this property.Date configuration "
 "options will open when turned OFF. "
 msgstr ""
 
-#: includes/abprf_static.php:33
+#: includes/abprf_static.php:181
 msgid ""
 "Note: Kindly provide the number of days in advance for booking. By default, "
 "the advance booking period is set to 28 days.(optional) "
 msgstr ""
 
-#: includes/abprf_static.php:21
+#: includes/abprf_static.php:169
 msgid ""
 "Note: Location Address is optional — you can add details to better explain "
 "this Location Full  Address. "
 msgstr ""
 
-#: includes/abprf_static.php:20
+#: includes/abprf_static.php:168
 msgid ""
 "Note: Location slug is optional — leave it blank to auto-generate from the "
 "name. "
 msgstr ""
 
-#: includes/abprf_static.php:40
+#: includes/abprf_static.php:188
 msgid ""
 "Note: Please add your periodically after days. if  your property rent "
 "operation day everyday this will be one(1).(optional)"
 msgstr ""
 
-#: includes/abprf_static.php:36
+#: includes/abprf_static.php:184
 msgid ""
 "Note: Please add your property operational Specific Date lists and Operation "
 "time length(optional). If operation time empty that means it will be default "
 "operation time."
 msgstr ""
 
-#: includes/abprf_static.php:37
+#: includes/abprf_static.php:185
 msgid ""
 "Note: Please add your property rent  Operation time length(optional). If "
 "operation time empty that means it will be 24 hours(optional)"
 msgstr ""
 
-#: includes/abprf_static.php:38
+#: includes/abprf_static.php:186
 msgid ""
 "Note: Please add your property rent Launching Date otherwise it will be "
 "start today "
 msgstr ""
 
-#: includes/abprf_static.php:39
+#: includes/abprf_static.php:187
 msgid ""
 "Note: Please add your property rent Terminate  Date otherwise it will be "
 "Continuously running periodically"
 msgstr ""
 
-#: includes/abprf_static.php:45
+#: includes/abprf_static.php:193
 msgid "Note: please add your specific Operation off dates.(optional)"
 msgstr ""
 
-#: includes/abprf_static.php:16
+#: includes/abprf_static.php:164
 msgid "Note: Please enter a category name — the field cannot be empty. "
 msgstr ""
 
-#: includes/abprf_static.php:25
+#: includes/abprf_static.php:173
 msgid "Note: Please enter a Feature Label — the field cannot be empty. "
 msgstr ""
 
-#: includes/abprf_static.php:27
+#: includes/abprf_static.php:175
 msgid "Note: Please enter a Feature Value  — the field cannot be empty. "
 msgstr ""
 
-#: includes/abprf_static.php:19
+#: includes/abprf_static.php:167
 msgid "Note: Please enter a Location name — the field cannot be empty. "
 msgstr ""
 
-#: includes/abprf_static.php:35
+#: includes/abprf_static.php:183
 msgid ""
 "Note: Please Select your property operational date type. Default operational "
 "date will be Periodic"
 msgstr ""
 
-#: includes/abprf_static.php:43
+#: includes/abprf_static.php:191
 msgid "Note: Please select your weekend.Default all days open(optional)"
 msgstr ""
 
-#: includes/abprf_static.php:60
+#: includes/abprf_static.php:208
 msgid ""
 "Note: Select related items to display on the details page. Leave this option "
 "empty or disabled if you do not want to show related items."
 msgstr ""
 
-#: includes/abprf_static.php:62
+#: includes/abprf_static.php:210
 msgid ""
 "Note: Select the Property Date & Time Rule that matches this post. If an "
 "incorrect rule is chosen, the system will automatically update and apply the "
 "post Date & Time Rule to the property upon publishing."
 msgstr ""
 
-#: includes/abprf_static.php:52
+#: includes/abprf_static.php:200
 msgid ""
 "Note: Set a custom icon or emoji for this post. The selected icon/emoji will "
 "be displayed alongside the post title wherever the title appears across the "
 "website, helping it stand out and improve visual recognition."
 msgstr ""
 
-#: includes/abprf_static.php:47
+#: includes/abprf_static.php:195
 msgid ""
 "Note: Set a global date configuration for your property rentals that can be "
 "reused across all posts, with options to import and customize anytime."
 msgstr ""
 
-#: includes/abprf_static.php:23
+#: includes/abprf_static.php:171
 msgid ""
 "Note: Set a service radius in kilometers (optional). When a visitor searches "
 "near a point, locations whose coordinates fall inside this distance are "
 "matched. "
 msgstr ""
 
-#: includes/abprf_static.php:53
+#: includes/abprf_static.php:201
 msgid ""
 "Note: Set the total stock quantity available for rent. This field is "
 "required to save the property. You can also set reserve, minimum, and "
@@ -3335,14 +3254,14 @@ msgid ""
 "quantity will follow the available stock if left empty."
 msgstr ""
 
-#: includes/abprf_static.php:70
+#: includes/abprf_static.php:218
 msgid ""
 "Note: The items displayed are filtered by your selected Rent Time Rules. "
 "Properties not matching these rules are still available via the main "
 "Property List."
 msgstr ""
 
-#: includes/abprf_static.php:57
+#: includes/abprf_static.php:205
 msgid ""
 "Note: There are three(3) types of deposit options: Fixed Amount (a set "
 "deposit regardless of quantity), Percentage of Total Price (calculated based "
@@ -3350,34 +3269,34 @@ msgid ""
 "item rented)."
 msgstr ""
 
-#: includes/abprf_static.php:82
+#: includes/abprf_static.php:230
 msgid ""
 "Note: This is a flexibility global form system. Once you design the "
 "structure here, it serves as a global form. You can effortlessly import this "
 "form into any property or use this setting at any property,"
 msgstr ""
 
-#: includes/abprf_static.php:11
+#: includes/abprf_static.php:159
 msgid ""
 "Note: This switch indicate property rent close/continue . You can  rent "
 "close/continue  by this switch. By default rent will be  continue"
 msgstr ""
 
-#: includes/abprf_static.php:69
+#: includes/abprf_static.php:217
 msgid ""
 "Note: You can define how many days will be counted as one full month here. "
 "By default, it is set to 30 days. Adjust this value to control when a "
 "booking duration should be considered as a full month."
 msgstr ""
 
-#: includes/abprf_static.php:67
+#: includes/abprf_static.php:215
 msgid ""
 "Note: You can define how many hours will be counted as one full day here. By "
 "default, it is set to 24 hours. Adjust this value to control when a booking "
 "duration should be considered as a full day."
 msgstr ""
 
-#: includes/abprf_static.php:66
+#: includes/abprf_static.php:214
 msgid ""
 "Note: You can define the start and end time of a rental day here. By default,"
 " a rental day runs from 10:00 AM to 10:00 AM the next day. The first time "
@@ -3386,7 +3305,7 @@ msgid ""
 "exceed 24 hours."
 msgstr ""
 
-#: includes/abprf_static.php:65
+#: includes/abprf_static.php:213
 msgid ""
 "Note: You can define the time slot interval for frontend time selection here."
 " This controls how frequently time options will appear for users. By default,"
@@ -3394,112 +3313,98 @@ msgid ""
 "intervals."
 msgstr ""
 
-#: includes/abprf_static.php:68
+#: includes/abprf_static.php:216
 msgid ""
 "Note: You can set the cutoff date for allowing bookings in the next month. "
 "By default, users can make bookings for the current month up to the 10th. "
 "After this date, next month’s rental slots will become available for booking."
 msgstr ""
 
-#: includes/abprf_static.php:50
+#: includes/abprf_static.php:198
 msgid ""
 "Note: You must enter the property name in the field above. This field is "
 "required — the data will not be saved if the property name is not provided."
 msgstr ""
 
-#: includes/abprf_static.php:49
+#: includes/abprf_static.php:197
 msgid ""
 "Note: You must select the Post under which this property belongs here. "
 "Selecting a Post is required — the data will not be saved if no Post is "
 "selected."
 msgstr ""
 
-#: includes/abprf_static.php:73
+#: includes/abprf_static.php:221
 msgid ""
 "Note: Your Woo-commerce Tax setting already disable. If you want to enable "
 "tax please enable woo-commerce tax."
 msgstr ""
 
-#: admin/abprf_form.php:153
+#: admin/abprf_form.php:149
 msgid "Number"
 msgstr ""
 
-#: admin/abprf_dates.php:168
-msgid "Number of advance booking date"
-msgstr ""
-
-#: admin/abprf_dashboard.php:853
-msgid "Number of Posts"
-msgstr ""
-
-#: admin/abprf_dashboard.php:860
-msgid "Number of Properties"
-msgstr ""
-
-#: includes/abprf_static.php:247
+#: includes/abprf_static.php:399
 msgid "Obstacle Avoidance"
 msgstr ""
 
-#: includes/abprf_static.php:262
+#: includes/abprf_static.php:414
 msgid "Ocean Front"
 msgstr ""
 
-#: includes/abprf_dependencies.php:193 includes/abprf_layout.php:229
+#: includes/abprf_dependencies.php:196 includes/abprf_layout.php:244
 msgid "OFF"
 msgstr ""
 
-#: admin/abprf_dates.php:311
+#: admin/abprf_dates.php:321
 msgid "Off Date Range(optional)"
 msgstr ""
 
-#: includes/abprf_layout.php:584
+#: includes/abprf_layout.php:601
 msgid "Off Dates Range"
 msgstr ""
 
-#: admin/abprf_configuration.php:61
+#: includes/abprf_static.php:47
+msgid "Offer Dismiss"
+msgstr ""
+
+#: includes/abprf_static.php:55
 msgid "Offer dismissed."
 msgstr ""
 
-#: includes/abprf_woocommerce.php:344
+#: includes/abprf_woocommerce.php:437
 msgid "Oh ! We are Sorry, Something Wrong. please Try another Time."
 msgstr ""
 
-#: includes/abprf_woocommerce.php:338
+#: includes/abprf_woocommerce.php:430
 msgid ""
 "Oh ! We are Sorry, Your Selected Item Already Booked by another . please Try "
 "another Item."
 msgstr ""
 
-#: includes/abprf_static.php:247
+#: includes/abprf_static.php:399
 msgid "Omnidirectional"
 msgstr ""
 
-#: includes/abprf_dependencies.php:194 includes/abprf_layout.php:222
+#: includes/abprf_dependencies.php:197 includes/abprf_layout.php:237
 msgid "ON"
 msgstr ""
 
-#: admin/abprf_configuration.php:224
+#: admin/abprf_configuration.php:185
 msgid "ON/OFF"
 msgstr ""
 
-#: admin/abprf_dashboard.php:435
+#: admin/abprf_dashboard.php:91
 msgid "ON/OFF Configuration"
 msgstr ""
 
-#: admin/abprf_location.php:167
-msgid ""
-"One pair per line:\n"
-"lat,lng"
-msgstr ""
-
-#: admin/abprf_documentation.php:278
+#: admin/abprf_documentation.php:265
 msgid ""
 "One row per order due back: customer, items, rent period, order total, "
 "deposit, and how overdue it is when the time has passed. Press Mark Received "
 "when the item is back in your hands."
 msgstr ""
 
-#: admin/abprf_documentation.php:276
+#: admin/abprf_documentation.php:261
 msgid ""
 "One row per post with everything starting today: booked quantity, available "
 "and reserved stock, plus today’s total rent and deposit. Click a row to see "
@@ -3508,7 +3413,7 @@ msgid ""
 "rent."
 msgstr ""
 
-#: admin/abprf_documentation.php:179
+#: admin/abprf_documentation.php:209
 msgid ""
 "one tab for all global settings and shared reusable lists: general (label, "
 "slug, booked status…), the ON/OFF switches, colors, fonts and CSS, plus "
@@ -3516,69 +3421,61 @@ msgid ""
 "sub-tabs list below)."
 msgstr ""
 
-#: admin/abprf_documentation.php:55 admin/abprf_documentation.php:97
+#: admin/abprf_documentation.php:51 admin/abprf_documentation.php:93
 msgid "Open Dashboard"
 msgstr ""
 
-#: admin/abprf_documentation.php:63 admin/abprf_documentation.php:72
+#: admin/abprf_documentation.php:59 admin/abprf_documentation.php:68
 msgid "Open Global Configuration"
 msgstr ""
 
-#: admin/abprf_documentation.php:105
+#: admin/abprf_documentation.php:101
 msgid "Open Orders"
 msgstr ""
 
-#: admin/abprf_documentation.php:81
+#: admin/abprf_documentation.php:77
 msgid "Open Post Lists"
 msgstr ""
 
-#: admin/abprf_documentation.php:89
+#: admin/abprf_documentation.php:85
 msgid "Open Properties"
 msgstr ""
 
-#: includes/abprf_layout.php:586
+#: includes/abprf_layout.php:603
 msgid "Operation Time day Wise"
 msgstr ""
 
-#: admin/abprf_dates.php:378
+#: admin/abprf_dates.php:392
 msgid "Operation Time day Wise(Optional) "
 msgstr ""
 
-#: admin/abprf_dates.php:103
-msgid "Operation Time(optional)"
-msgstr ""
-
-#: admin/abprf_dates.php:143
-msgid "Operational Date Type"
-msgstr ""
-
-#: admin/abprf_documentation.php:261
+#: admin/abprf_documentation.php:243
 msgid "optional add-ons with their own prices (helmet, insurance, delivery)."
 msgstr ""
 
-#: includes/abprf_static.php:195
+#: includes/abprf_static.php:347
 msgid ""
 "Optional baggage support is available as a paid service to help carry your "
 "essentials with ease."
 msgstr ""
 
-#: admin/abprf_documentation.php:259
+#: admin/abprf_documentation.php:241
 msgid ""
 "optional classifications; they only appear here when switched ON in "
 "Configuration."
 msgstr ""
 
-#: admin/abprf_dashboard.php:495 admin/abprf_dashboard.php:509
+#: admin/abprf_dashboard.php:274 admin/abprf_dashboard.php:583
 msgid "order"
 msgid_plural "orders"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/abprf_layout.php:1300
+#: includes/abprf_layout.php:1334
 msgid "Order Date"
 msgstr ""
 
-#: includes/abprf_layout.php:1334
+#: includes/abprf_layout.php:1368
 msgid "Order Date Between"
 msgstr ""
 
@@ -3586,23 +3483,27 @@ msgstr ""
 msgid "Order Filter"
 msgstr ""
 
-#: includes/abprf_layout.php:1379 includes/abprf_layout.php:1380
+#: admin/abprf_dashboard.php:257
+msgid "Order History"
+msgstr ""
+
+#: includes/abprf_layout.php:1413 includes/abprf_layout.php:1414
 msgid "Order ID"
 msgstr ""
 
-#: admin/abprf_orders.php:119
+#: admin/abprf_orders.php:113
 msgid "Order ID/ Date"
 msgstr ""
 
-#: admin/abprf_documentation.php:237
+#: admin/abprf_documentation.php:215
 msgid "Order List & My Account bookings"
 msgstr ""
 
-#: admin/abprf_documentation.php:240
+#: admin/abprf_documentation.php:219
 msgid "Order List (admin → Orders)"
 msgstr ""
 
-#: admin/abprf_orders.php:299
+#: admin/abprf_orders.php:264
 msgid "Order Loaded Successfully !"
 msgstr ""
 
@@ -3610,27 +3511,27 @@ msgstr ""
 msgid "Order Loading........ !"
 msgstr ""
 
-#: admin/abprf_documentation.php:272
+#: admin/abprf_documentation.php:255
 msgid "order paid, item not handed over yet."
 msgstr ""
 
-#: admin/abprf_admin.php:56 admin/abprf_dashboard.php:70
-#: admin/abprf_documentation.php:178
+#: admin/abprf_admin.php:56 admin/abprf_dashboard.php:56
+#: admin/abprf_documentation.php:208
 msgid "Orders"
 msgstr ""
 
-#: admin/abprf_dashboard.php:269 admin/abprf_dashboard.php:405
-#: admin/abprf_orders.php:185
+#: admin/abprf_dashboard.php:420 admin/abprf_dashboard.php:551
+#: admin/abprf_orders.php:163
 msgid "Overdue"
 msgstr ""
 
 #. %s: overdue duration.
-#: admin/abprf_dashboard.php:403 admin/abprf_orders.php:185
+#: admin/abprf_dashboard.php:549 admin/abprf_orders.php:163
 #, php-format
 msgid "Overdue by %s"
 msgstr ""
 
-#: admin/abprf_dashboard.php:1170
+#: includes/abprf_static.php:150
 msgid "Page already exists."
 msgstr ""
 
@@ -3638,227 +3539,237 @@ msgstr ""
 msgid "Page Creating ........!"
 msgstr ""
 
-#: admin/abprf_documentation.php:204
+#: admin/abprf_documentation.php:177
 msgid "Partial Payment (deposit now, balance later)"
 msgstr ""
 
-#: includes/abprf_static.php:299
+#: includes/abprf_static.php:451
 msgid "Party Equipment"
 msgstr ""
 
-#: admin/abprf_orders.php:144 includes/abprf_my_account.php:141
+#: admin/abprf_orders.php:126
+msgid "Payment & Status"
+msgstr ""
+
+#: includes/abprf_my_account.php:144
 msgid "Payment Method"
 msgstr ""
 
-#: admin/abprf_documentation.php:203
+#: admin/abprf_documentation.php:176
 msgid "Payments"
 msgstr ""
 
-#: admin/abprf_documentation.php:35
+#: admin/abprf_documentation.php:29
 msgid ""
 "PDF invoices, CSV order export, automatic order emails, discounts & seasonal "
 "pricing, partial payments, and an advanced deposit system."
 msgstr ""
 
-#: includes/abprf_layout.php:485
+#: includes/abprf_layout.php:500
 msgid "Pending"
 msgstr ""
 
-#: admin/abprf_properties.php:511
+#: admin/abprf_properties.php:679
 msgid "Percentage(%) of Total Price"
 msgstr ""
 
-#: includes/abprf_static.php:210 includes/abprf_static.php:278
-#: includes/abprf_static.php:288
+#: includes/abprf_static.php:362 includes/abprf_static.php:430
+#: includes/abprf_static.php:440
 msgid "Performance"
 msgstr ""
 
-#: admin/abprf_dates.php:202
+#: admin/abprf_dates.php:210
 msgid "Periodic after"
 msgstr ""
 
-#: admin/abprf_dates.php:153
+#: admin/abprf_dates.php:158
 msgid "Periodic Dates"
 msgstr ""
 
-#: admin/abprf_post.php:138
+#: admin/abprf_post.php:137
 msgid "Permanent Remove : "
 msgstr ""
 
-#: includes/abprf_static.php:416
+#: includes/abprf_static.php:568
 msgid ""
 "Personal information collected during the rental process will be used to "
 "process bookings, provide rental services, communicate with customers, and "
 "improve the service in accordance with the applicable privacy policy."
 msgstr ""
 
-#: includes/abprf_static.php:205
+#: includes/abprf_static.php:357
 msgid "Petrol"
 msgstr ""
 
-#: includes/abprf_static.php:180
+#: includes/abprf_static.php:332
 msgid "Phone"
 msgstr ""
 
-#: includes/abprf_layout.php:1227
+#: includes/abprf_layout.php:1262
 msgid "Phone :"
 msgstr ""
 
-#: admin/abprf_dashboard.php:810
+#: admin/abprf_dashboard.php:148
 msgid "PHP"
 msgstr ""
 
-#: admin/abprf_configuration.php:700
-msgid ""
-"Pick a default foreground color shade for interactive typography labels "
-"inside button boundaries."
-msgstr ""
-
-#: admin/abprf_configuration.php:599
+#: admin/abprf_configuration.php:563
 msgid ""
 "Pick the primary corporate core signature theme color for accents, links, "
 "and buttons."
 msgstr ""
 
-#: includes/abprf_static.php:395
+#: includes/abprf_static.php:547
 msgid "Pickup and Return"
 msgstr ""
 
-#: includes/abprf_layout.php:804 includes/abprf_layout.php:820
+#: includes/abprf_layout.php:841 includes/abprf_layout.php:857
 msgid "Pickup Date"
 msgstr ""
 
-#: includes/abprf_layout.php:757
+#: includes/abprf_layout.php:794
 msgid "Pickup Month"
 msgstr ""
 
-#: rf_templates/layout/search_form.php:55
+#: rf_templates/layout/search_form.php:57
 msgid "Pickup Time"
 msgstr ""
 
-#: includes/abprf_static.php:326
+#: includes/abprf_static.php:478
 msgid "Pioneer DJ"
 msgstr ""
 
-#: includes/abprf_my_account.php:61
+#: includes/abprf_static.php:258
 msgid "Please login to see your bookings."
 msgstr ""
 
-#: includes/abprf_static.php:109
+#: includes/abprf_static.php:259
 msgid "Please Login your account to Download/View ticket !"
 msgstr ""
 
-#: admin/abprf_configuration.php:1029 admin/abprf_post.php:224
-#: admin/abprf_properties.php:294 admin/abprf_resource.php:44
-#: admin/abprf_resource.php:55 includes/abprf_dependencies.php:269
-#: includes/abprf_layout.php:332
+#: admin/abprf_category.php:91 admin/abprf_configuration.php:981
+#: admin/abprf_post.php:228 admin/abprf_post.php:349 admin/abprf_post.php:360
+#: admin/abprf_properties.php:465 includes/abprf_dependencies.php:274
+#: includes/abprf_layout.php:347
 msgid "Please Select"
 msgstr ""
 
-#: admin/abprf_brand.php:128
+#: includes/abprf_woocommerce.php:97
+msgid "Please select at least one item."
+msgstr ""
+
+#: admin/abprf_brand.php:148
 msgid "Please Select Brand"
 msgstr ""
 
-#: admin/abprf_properties.php:509
+#: admin/abprf_properties.php:677
 msgid "Please Select Deposit Type"
 msgstr ""
 
-#: includes/abprf_layout.php:841
+#: includes/abprf_layout.php:878
 msgid "Please Select Drop-Off  Date"
 msgstr ""
 
-#: includes/abprf_layout.php:806
+#: includes/abprf_layout.php:843
 msgid "Please Select Pickup Date"
 msgstr ""
 
-#: includes/abprf_dependencies.php:271
+#: includes/abprf_dependencies.php:276
 msgid "Please Select rent End Date"
 msgstr ""
 
-#: includes/abprf_dependencies.php:273
+#: includes/abprf_dependencies.php:278
 msgid "Please Select rent End Time"
 msgstr ""
 
-#: includes/abprf_dependencies.php:270
+#: includes/abprf_dependencies.php:275
 msgid "Please Select rent Start Date"
 msgstr ""
 
-#: includes/abprf_dependencies.php:272
+#: includes/abprf_dependencies.php:277
 msgid "Please Select rent Start Time"
 msgstr ""
 
-#: admin/abprf_dashboard.php:802
+#: includes/abprf_woocommerce.php:35
+msgid "Please select valid rental dates/time."
+msgstr ""
+
+#: admin/abprf_dashboard.php:146
 msgid "Plugin"
 msgstr ""
 
-#: includes/abprf_static.php:267
+#: includes/abprf_static.php:419
 msgid "Polycarbonate / premium fabric construction"
 msgstr ""
 
-#: admin/abprf_location.php:166
-msgid "Polygon Coordinates (Optional)"
-msgstr ""
-
-#: includes/abprf_static.php:255 includes/abprf_static.php:259
+#: includes/abprf_static.php:407 includes/abprf_static.php:411
 msgid "Pool"
 msgstr ""
 
-#: admin/abprf_documentation.php:131
+#: admin/abprf_documentation.php:123
 msgid "Popular switches you may want to change:"
 msgstr ""
 
-#: admin/abprf_configuration.php:582
+#: admin/abprf_configuration.php:546
 msgid "Popup Image Indicator"
 msgstr ""
 
-#: includes/abprf_static.php:264
+#: includes/abprf_static.php:416
 msgid "Portability"
 msgstr ""
 
-#: admin/abprf_dashboard.php:616 admin/abprf_post.php:85
-#: includes/abprf_dependencies.php:328
+#: admin/abprf_dashboard.php:678 admin/abprf_post.php:84
+#: includes/abprf_dependencies.php:348
 msgid "Post"
 msgstr ""
 
-#: admin/abprf_configuration.php:404
+#: admin/abprf_configuration.php:368
 msgid "Post Description"
 msgstr ""
 
-#: admin/abprf_configuration.php:397 admin/abprf_post.php:260
+#: admin/abprf_configuration.php:361 admin/abprf_post.php:254
 msgid "Post Icon"
 msgstr ""
 
-#: admin/abprf_properties.php:214
+#: admin/abprf_properties.php:385
 msgid "Post Id : "
 msgstr ""
 
-#: includes/abprf_dependencies.php:339 includes/abprf_dependencies.php:340
+#: includes/abprf_dependencies.php:359 includes/abprf_dependencies.php:360
 msgid "Post Image"
 msgstr ""
 
-#: admin/abprf_properties.php:162
+#: admin/abprf_properties.php:333
 msgid "Post Information"
 msgstr ""
 
-#: includes/abprf_dependencies.php:327
+#: includes/abprf_dependencies.php:347
 msgid "Post Item:"
 msgstr ""
 
-#: includes/abprf_dependencies.php:325 includes/abprf_dependencies.php:326
-#: includes/abprf_dependencies.php:345
+#: includes/abprf_dependencies.php:345 includes/abprf_dependencies.php:346
+#: includes/abprf_dependencies.php:365
 msgid "Post List"
 msgstr ""
 
-#: includes/abprf_ajax.php:58
+#: includes/abprf_ajax.php:66
 msgid "Post List Loaded Successfully.....! "
 msgstr ""
 
-#: admin/abprf_post.php:543
+#: admin/abprf_post.php:589
 msgid "Post List Loaded successfully...... !! "
 msgstr ""
 
 #: includes/abprf_dependencies.php:58
 msgid "Post List Loading............."
+msgstr ""
+
+#: admin/abprf_dashboard.php:165
+msgid "Post List Page"
+msgstr ""
+
+#: includes/abprf_dependencies.php:70
+msgid "Post List page creating.....!"
 msgstr ""
 
 #: admin/abprf_admin.php:54
@@ -3869,15 +3780,15 @@ msgstr ""
 msgid "Post move to Trashing.........!"
 msgstr ""
 
-#: admin/abprf_post.php:495
+#: admin/abprf_post.php:542
 msgid "Post moved to trash successfully...... !! "
 msgstr ""
 
-#: includes/abprf_dependencies.php:337
+#: includes/abprf_dependencies.php:357
 msgid "Post Not Found"
 msgstr ""
 
-#: includes/abprf_dependencies.php:338
+#: includes/abprf_dependencies.php:358
 msgid "Post Not found in Trash"
 msgstr ""
 
@@ -3885,7 +3796,7 @@ msgstr ""
 msgid "Post Permanent Deleting.........!"
 msgstr ""
 
-#: admin/abprf_post.php:472
+#: admin/abprf_post.php:519
 msgid "Post permanently removed. ..... !! "
 msgstr ""
 
@@ -3893,31 +3804,31 @@ msgstr ""
 msgid "Post Restoring.........!"
 msgstr ""
 
-#: admin/abprf_post.php:270
+#: admin/abprf_post.php:274
 msgid "Post Short Description"
 msgstr ""
 
-#: admin/abprf_configuration.php:383 admin/abprf_post.php:240
+#: admin/abprf_configuration.php:347 admin/abprf_post.php:244
 msgid "Post SKU"
 msgstr ""
 
-#: admin/abprf_configuration.php:390 admin/abprf_post.php:251
+#: admin/abprf_configuration.php:354 admin/abprf_post.php:265
 msgid "Post Sub Title"
 msgstr ""
 
-#: includes/abprf_static.php:232
+#: includes/abprf_static.php:384
 msgid "Power Efficiency"
 msgstr ""
 
-#: includes/abprf_static.php:282
+#: includes/abprf_static.php:434
 msgid "Precision"
 msgstr ""
 
-#: admin/abprf_documentation.php:228
+#: admin/abprf_documentation.php:195
 msgid "Premium Support"
 msgstr ""
 
-#: admin/abprf_documentation.php:79
+#: admin/abprf_documentation.php:75
 msgid ""
 "Press the + button, then add a title, image and description, pick a rent "
 "rule (hourly, daily, multi-day, monthly), set the schedule, category, "
@@ -3929,62 +3840,62 @@ msgstr ""
 msgid "Previous Page"
 msgstr ""
 
-#: admin/abprf_additional.php:80 admin/abprf_properties.php:164
+#: admin/abprf_additional.php:81 admin/abprf_properties.php:335
 msgid "Price"
 msgstr ""
 
-#: admin/abprf_documentation.php:162
+#: admin/abprf_documentation.php:150
 msgid ""
 "Prices, quantities, reserved stock and min/max per order are set per "
 "property, separately for every rent rule (hourly price, daily price…). The "
 "rental post itself holds no price — it only decides which rent rule applies."
 msgstr ""
 
-#: admin/abprf_documentation.php:196
+#: admin/abprf_documentation.php:171
 msgid "Pricing & Discounts"
 msgstr ""
 
-#: admin/abprf_properties.php:379
-msgid "Pricing and Quantity Configuration"
+#: admin/abprf_properties.php:547
+msgid "Pricing and Quantity"
 msgstr ""
 
-#: admin/abprf_documentation.php:229
+#: admin/abprf_documentation.php:196
 msgid "Priority Updates & New Features"
 msgstr ""
 
-#: includes/abprf_static.php:415
+#: includes/abprf_static.php:567
 msgid "Privacy Policy"
 msgstr ""
 
-#: admin/abprf_dashboard.php:910 admin/abprf_post.php:35
+#: admin/abprf_dashboard.php:212 admin/abprf_post.php:35
 msgid "Private"
 msgstr ""
 
-#: includes/abprf_static.php:259
+#: includes/abprf_static.php:411
 msgid "Private Infinity Pool"
 msgstr ""
 
-#: includes/abprf_static.php:288
+#: includes/abprf_static.php:440
 msgid "Pro-Grade Grip"
 msgstr ""
 
-#: includes/abprf_static.php:228
+#: includes/abprf_static.php:380
 msgid "Professional mixers & controllers support"
 msgstr ""
 
-#: admin/abprf_documentation.php:218
+#: admin/abprf_documentation.php:187
 msgid "Professional PDF Invoice Generation"
 msgstr ""
 
-#: includes/abprf_static.php:278
+#: includes/abprf_static.php:430
 msgid "Professional-grade sports efficiency"
 msgstr ""
 
-#: admin/abprf_admin.php:55 admin/abprf_documentation.php:177
+#: admin/abprf_admin.php:55 admin/abprf_documentation.php:207
 msgid "Properties"
 msgstr ""
 
-#: admin/abprf_post.php:181
+#: admin/abprf_post.php:177
 msgid "Properties and Price"
 msgstr ""
 
@@ -3992,213 +3903,213 @@ msgstr ""
 msgid "Properties and Price Configuration"
 msgstr ""
 
-#: admin/abprf_admin.php:67 admin/abprf_dashboard.php:1146
-#: admin/abprf_post.php:87 admin/abprf_properties.php:160
+#: admin/abprf_admin.php:63 admin/abprf_post.php:86
+#: admin/abprf_properties.php:331 includes/abprf_static.php:126
 msgid "Property"
 msgstr ""
 
-#: admin/abprf_documentation.php:156
+#: admin/abprf_documentation.php:145
 msgid "Property (the unit)"
 msgstr ""
 
-#: includes/abprf_static.php:407
+#: includes/abprf_static.php:559
 msgid "Property and Equipment Usage"
 msgstr ""
 
-#: admin/abprf_properties.php:348
+#: admin/abprf_properties.php:519
 msgid "Property Brand"
 msgstr ""
 
-#: admin/abprf_configuration.php:425
+#: admin/abprf_properties.php:306 admin/abprf_properties.php:308
+msgid "Property Deleted Successfully............. ! "
+msgstr ""
+
+#: admin/abprf_configuration.php:389
 msgid "Property Description"
 msgstr ""
 
-#: admin/abprf_properties.php:815
+#: admin/abprf_properties.php:274
 msgid "Property Form Loaded Successfully .....! "
 msgstr ""
 
-#: admin/abprf_properties.php:332
+#: admin/abprf_properties.php:503
 msgid "Property Icon/Image"
 msgstr ""
 
-#: admin/abprf_properties.php:197
+#: admin/abprf_properties.php:368
 msgid "Property Id : "
 msgstr ""
 
-#: admin/abprf_orders.php:130
+#: admin/abprf_orders.php:118
 msgid "Property Info"
 msgstr ""
 
-#: includes/abprf_woocommerce.php:262 includes/abprf_woocommerce.php:373
+#: includes/abprf_woocommerce.php:341 includes/abprf_woocommerce.php:466
 msgid "Property Information"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:41
+#: rf_templates/layout/display_cart_item.php:29
 msgid "Property Information : "
 msgstr ""
 
-#: includes/abprf_ajax.php:155
+#: includes/abprf_ajax.php:161
 msgid "Property List already Loaded !"
 msgstr ""
 
-#: admin/abprf_properties.php:831
+#: admin/abprf_properties.php:284
 msgid "Property List Loaded successfully...... !! "
 msgstr ""
 
-#: includes/abprf_dependencies.php:57 includes/abprf_dependencies.php:268
+#: includes/abprf_dependencies.php:57 includes/abprf_dependencies.php:273
 msgid "Property List Loading............."
 msgstr ""
 
-#: admin/abprf_dashboard.php:846
+#: admin/abprf_dashboard.php:166
 msgid "Property List Page"
 msgstr ""
 
-#: admin/abprf_properties.php:324 includes/abprf_woocommerce.php:376
+#: includes/abprf_dependencies.php:71
+msgid "Property List page creating.....!"
+msgstr ""
+
+#: admin/abprf_properties.php:495 includes/abprf_woocommerce.php:469
 msgid "Property Name"
 msgstr ""
 
-#: admin/abprf_properties.php:760
+#: admin/abprf_properties.php:232
 msgid ""
 "Property name , Rent rule  Can not be Blank . Property not Saved ..... !! "
 msgstr ""
 
-#: includes/abprf_static.php:112
+#: includes/abprf_static.php:262
 msgid "Property not found or  rent close shortly"
 msgstr ""
 
-#: rf_templates/layout/total_price.php:36
+#: rf_templates/layout/total_price.php:31
 msgid "Property Rent : "
 msgstr ""
 
-#: admin/abprf_dates.php:183
-msgid "Property Rent From (Optional)"
-msgstr ""
-
-#: admin/abprf_dates.php:187
-msgid "Property Rent To (Optional)"
-msgstr ""
-
-#: admin/abprf_post.php:525
+#: admin/abprf_post.php:572
 msgid "Property restored successfully...... !! "
 msgstr ""
 
-#: admin/abprf_properties.php:756
+#: admin/abprf_properties.php:220
 msgid "Property Saved Successfully.... !! "
 msgstr ""
 
-#: admin/abprf_properties.php:752
+#: admin/abprf_properties.php:216
 msgid "Property Updated Successfully...... !! "
 msgstr ""
 
-#: admin/abprf_configuration.php:323
+#: admin/abprf_configuration.php:287
 msgid ""
 "Provide a custom singular or plural naming convention for your equipment and "
 "rental brands."
 msgstr ""
 
-#: admin/abprf_configuration.php:305
+#: admin/abprf_configuration.php:269
 msgid ""
 "Provide a custom singular or plural naming convention for your equipment and "
 "rental categories."
 msgstr ""
 
-#: admin/abprf_configuration.php:341
+#: admin/abprf_configuration.php:305
 msgid ""
 "Provide a custom singular or plural naming convention for your equipment and "
 "rental locations."
 msgstr ""
 
-#: admin/abprf_configuration.php:492
+#: admin/abprf_configuration.php:456
 msgid ""
 "Provide the full corporate physical location or street address to appear on "
 "booking logs."
 msgstr ""
 
-#: admin/abprf_documentation.php:94
+#: admin/abprf_documentation.php:90
 msgid "Publish the booking and listing pages."
 msgstr ""
 
-#: admin/abprf_dashboard.php:908 admin/abprf_post.php:34
+#: admin/abprf_dashboard.php:210 admin/abprf_post.php:34
 msgid "Published"
 msgstr ""
 
-#: includes/abprf_static.php:336
+#: includes/abprf_static.php:488
 msgid "Puma"
 msgstr ""
 
-#: admin/abprf_additional.php:79 includes/abprf_woocommerce.php:265
-#: includes/abprf_woocommerce.php:377
+#: admin/abprf_additional.php:80 includes/abprf_woocommerce.php:344
+#: includes/abprf_woocommerce.php:470
 msgid "Quantity"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:57
+#: rf_templates/layout/display_cart_item.php:45
 msgid "Quantity : "
 msgstr ""
 
-#: admin/abprf_dashboard.php:461
+#: admin/abprf_dashboard.php:112
 msgid "Quick Actions"
 msgstr ""
 
-#: admin/abprf_documentation.php:44
+#: admin/abprf_documentation.php:40
 msgid "Quick Start — Follow these steps in order"
 msgstr ""
 
-#: admin/abprf_form.php:156
+#: admin/abprf_form.php:152
 msgid "Radio"
 msgstr ""
 
-#: includes/abprf_static.php:239 includes/abprf_static.php:241
+#: includes/abprf_static.php:391 includes/abprf_static.php:393
 msgid "Range"
 msgstr ""
 
-#: admin/abprf_dashboard.php:893
+#: admin/abprf_dashboard.php:183
 msgid "Ready"
 msgstr ""
 
-#: admin/abprf_dashboard.php:486
-msgid "Recent Orders"
+#: rf_templates/layout/related_item.php:20
+msgid "Related Item"
 msgstr ""
 
-#: rf_templates/layout/related_item.php:17
-msgid "Related"
-msgstr ""
-
-#: admin/abprf_configuration.php:411 admin/abprf_post.php:279
+#: admin/abprf_configuration.php:375 admin/abprf_post.php:187
 msgid "Related Post"
 msgstr ""
 
-#: admin/abprf_dashboard.php:874
-msgid "Remove Dummy Data"
+#: admin/abprf_post.php:319
+msgid "Related Post Configuration"
 msgstr ""
 
-#: includes/abprf_layout.php:394 includes/abprf_layout.php:460
+#: admin/abprf_post.php:324
+msgid "Related Posts"
+msgstr ""
+
+#: admin/abprf_dashboard.php:198
+msgid "Remove"
+msgstr ""
+
+#: includes/abprf_layout.php:409 includes/abprf_layout.php:475
 msgid "Remove Icon"
 msgstr ""
 
-#: includes/abprf_layout.php:464
+#: includes/abprf_layout.php:479
 msgid "Remove Image"
 msgstr ""
 
-#: includes/abprf_dependencies.php:341
+#: includes/abprf_dependencies.php:361
 msgid "Remove Post Image"
 msgstr ""
 
-#: admin/abprf_dashboard.php:758 includes/abprf_my_account.php:158
-#: includes/abprf_woocommerce.php:268 includes/abprf_woocommerce.php:380
+#: admin/abprf_dashboard.php:818 includes/abprf_my_account.php:161
+#: includes/abprf_woocommerce.php:347 includes/abprf_woocommerce.php:473
 msgid "Rent"
 msgstr ""
 
-#: admin/abprf_orders.php:135
-msgid "Rent "
-msgstr ""
-
 #. %s: rent amount
-#: admin/abprf_dashboard.php:200
+#: admin/abprf_dashboard.php:365
 #, php-format
 msgid "Rent %s"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:58
+#: rf_templates/layout/display_cart_item.php:46
 msgid "Rent : "
 msgstr ""
 
@@ -4206,23 +4117,23 @@ msgstr ""
 msgid "Rent Active"
 msgstr ""
 
-#: admin/abprf_orders.php:193
+#: admin/abprf_orders.php:171
 msgid "Rent Cancel"
 msgstr ""
 
-#: admin/abprf_post.php:215 admin/abprf_properties.php:310
+#: admin/abprf_post.php:219 admin/abprf_properties.php:481
 msgid "Rent continue?"
 msgstr ""
 
-#: admin/abprf_properties.php:72
+#: admin/abprf_properties.php:74
 msgid "Rent Date & Time Rule"
 msgstr ""
 
-#: admin/abprf_configuration.php:360
+#: admin/abprf_configuration.php:324
 msgid "Rent Date Time Rule"
 msgstr ""
 
-#: admin/abprf_configuration.php:361
+#: admin/abprf_configuration.php:325
 msgid ""
 "Rent Date Time Rules allow you to control rental booking availability based "
 "on specific date and time conditions. Select one or more rules to apply "
@@ -4234,109 +4145,121 @@ msgstr ""
 msgid "Rent De-active"
 msgstr ""
 
-#: includes/abprf_woocommerce.php:257 includes/abprf_woocommerce.php:368
+#: includes/abprf_woocommerce.php:336 includes/abprf_woocommerce.php:461
 msgid "Rent End"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:26
+#: rf_templates/layout/display_cart_item.php:21
 msgid "Rent End : "
 msgstr ""
 
-#: includes/abprf_ajax.php:180
+#: includes/abprf_ajax.php:185
 msgid "Rent End Date Loaded successfully."
 msgstr ""
 
-#: admin/abprf_post.php:123 admin/abprf_properties.php:199
-#: admin/abprf_properties.php:215
+#: admin/abprf_dates.php:188
+msgid "Rent From (Optional)"
+msgstr ""
+
+#: admin/abprf_post.php:122 admin/abprf_properties.php:370
+#: admin/abprf_properties.php:386
 msgid "Rent Off"
 msgstr ""
 
-#: admin/abprf_post.php:123 admin/abprf_properties.php:199
-#: admin/abprf_properties.php:215
+#: admin/abprf_post.php:122 admin/abprf_properties.php:370
+#: admin/abprf_properties.php:386
 msgid "Rent On"
 msgstr ""
 
-#: admin/abprf_post.php:86
+#: admin/abprf_post.php:85
 msgid "Rent Rule"
 msgstr ""
 
-#: includes/abprf_woocommerce.php:256 includes/abprf_woocommerce.php:367
+#: includes/abprf_woocommerce.php:335 includes/abprf_woocommerce.php:460
 msgid "Rent Start"
 msgstr ""
 
-#: rf_templates/layout/display_cart_item.php:22
+#: rf_templates/layout/display_cart_item.php:20
 msgid "Rent Start : "
 msgstr ""
 
-#: admin/abprf_orders.php:125 includes/abprf_my_account.php:127
+#: admin/abprf_orders.php:114 includes/abprf_my_account.php:127
 msgid "Rent Time"
 msgstr ""
 
-#: includes/abprf_static.php:391
+#: admin/abprf_dates.php:196
+msgid "Rent To (Optional)"
+msgstr ""
+
+#: includes/abprf_static.php:543
 msgid "Rental Availability"
 msgstr ""
 
-#: includes/abprf_static.php:387
+#: includes/abprf_static.php:539
 msgid "Rental Booking"
 msgstr ""
 
-#: includes/abprf_static.php:399
+#: includes/abprf_static.php:551
 msgid "Rental Charges and Payments"
 msgstr ""
 
-#: includes/abprf_static.php:351
+#: includes/abprf_static.php:503
 msgid ""
 "Rental dates can be changed if the provider allows date modifications and "
 "the selected property or equipment is available for the new rental period."
 msgstr ""
 
 #. 1: minimum number, 2: time unit (e.g. hours)
-#: includes/abprf_layout.php:916
+#: includes/abprf_layout.php:951
 #, php-format
 msgid "Rental is available for %1$s %2$s Only"
 msgstr ""
 
 #. %s is the user role or restriction text .
-#: includes/abprf_layout.php:949
+#: includes/abprf_layout.php:984
 #, php-format
 msgid "Rental is available for %s  only"
 msgstr ""
 
-#: includes/abprf_static.php:371
+#: includes/abprf_static.php:523
 msgid ""
 "Rental items are subject to availability for the selected dates and duration."
 " If an item is unavailable, you may need to select another date, location, "
 "or available rental item."
 msgstr ""
 
-#: admin/abprf_documentation.php:287
+#: admin/abprf_documentation.php:275
 msgid "rental listing without the booking wrapper. Ideal for your List page."
 msgstr ""
 
-#: includes/abprf_static.php:393
+#: includes/abprf_static.php:545
 msgid "Rental Period"
 msgstr ""
 
-#: admin/abprf_documentation.php:150
+#: admin/abprf_documentation.php:141
 msgid "Rental Post (the listing)"
 msgstr ""
 
-#: admin/abprf_documentation.php:143
+#: admin/abprf_documentation.php:136
 msgid "Rental Post vs Property — made clear"
 msgstr ""
 
-#: admin/abprf_configuration.php:271 includes/abprf_function.php:80
+#: includes/abprf_woocommerce.php:78
+msgid "Rental price is not valid."
+msgstr ""
+
+#: admin/abprf_configuration.php:235 includes/abprf_function.php:125
 msgid "RentalForge"
 msgstr ""
 
-#: admin/abprf_documentation.php:246
+#: admin/abprf_documentation.php:227
 msgid ""
 "RentalForge adds a dedicated \"My Bookings\" tab to the WooCommerce My "
 "Account page, right after Orders. Each logged-in customer sees only their "
 "own bookings, shown with the same responsive rental design as the site."
 msgstr ""
 
-#: admin/abprf_configuration.php:297
+#: admin/abprf_configuration.php:261
 msgid "RentalForge Icon"
 msgstr ""
 
@@ -4347,169 +4270,173 @@ msgid ""
 "dashboard."
 msgstr ""
 
-#: includes/abprf_static.php:107
+#: includes/abprf_static.php:255
 msgid ""
 "RentalForge is entirely dependent on the WooCommerce plugin. Please install "
 "and activate the WooCommerce plugin otherwise the plugin will not work. "
 "Installing this tool may take some time"
 msgstr ""
 
-#: admin/abprf_documentation.php:186
+#: admin/abprf_documentation.php:163
 msgid "RentalForge Pro — advanced features"
 msgstr ""
 
 #. %d: rented count.
-#: admin/abprf_dashboard.php:626
+#: admin/abprf_dashboard.php:688
 msgid "Rented %d"
 msgstr ""
 
-#: includes/abprf_static.php:408
+#: includes/abprf_static.php:560
 msgid ""
 "Rented properties and equipment must only be used for their intended purpose "
 "and in accordance with applicable rules, safety requirements, and "
 "instructions provided by the rental provider."
 msgstr ""
 
-#: admin/abprf_documentation.php:262
+#: admin/abprf_documentation.php:244
 msgid "renter fields collected at checkout (name, address, phone, email…)."
 msgstr ""
 
-#: admin/abprf_form.php:85
+#: admin/abprf_form.php:86
 msgid "Required"
 msgstr ""
 
-#: admin/abprf_documentation.php:220
+#: admin/abprf_documentation.php:189
 msgid "Resend Booking Emails with PDF Attachments"
 msgstr ""
 
 #. %d: reserved count
-#: admin/abprf_dashboard.php:198 admin/abprf_dashboard.php:633
+#: admin/abprf_dashboard.php:363 admin/abprf_dashboard.php:695
 msgid "Reserve %d"
 msgstr ""
 
-#: admin/abprf_properties.php:412
+#: admin/abprf_properties.php:580
 msgid "Reserve Qty"
 msgstr ""
 
-#: includes/abprf_static.php:217 includes/abprf_static.php:218
-#: includes/abprf_static.php:219
+#: includes/abprf_static.php:369 includes/abprf_static.php:370
+#: includes/abprf_static.php:371
 msgid "Resolution"
 msgstr ""
 
-#: includes/abprf_static.php:301
+#: includes/abprf_static.php:453
 msgid "Resort"
 msgstr ""
 
-#: admin/abprf_configuration.php:234 admin/abprf_documentation.php:263
-#: admin/abprf_post.php:190
+#: admin/abprf_documentation.php:245
 msgid "Resources"
 msgstr ""
 
-#: admin/abprf_post.php:137
+#: admin/abprf_post.php:136
 msgid "Restore : "
 msgstr ""
 
-#: includes/abprf_layout.php:1184
-#: rf_templates/layout/additional_services.php:80
+#: includes/abprf_layout.php:1219
+#: rf_templates/layout/additional_services.php:82
 msgid "Returnable"
 msgstr ""
 
-#: admin/abprf_additional.php:82
+#: admin/abprf_additional.php:83
 msgid "Returnable or Not"
 msgstr ""
 
-#: includes/abprf_static.php:410
+#: includes/abprf_static.php:562
 msgid ""
 "Returning a rental item after the agreed rental period may result in "
 "additional rental charges or late fees. The applicable charges will depend "
 "on the rental provider’s configuration and policies."
 msgstr ""
 
-#: admin/abprf_documentation.php:263
+#: admin/abprf_documentation.php:245
 msgid "reusable FAQ and Terms & Conditions blocks."
 msgstr ""
 
-#: admin/abprf_documentation.php:258
+#: admin/abprf_documentation.php:240
 msgid "reusable pickup/area list used by every post and order filter."
 msgstr ""
 
-#: admin/abprf_documentation.php:180
+#: admin/abprf_documentation.php:205
 msgid ""
 "revenue and rental KPIs, today’s deliveries and collections, recent orders, "
 "and a System Status health check with quick tools: install WooCommerce, "
 "create pages, and import or add demo data."
 msgstr ""
 
-#: includes/abprf_static.php:229
+#: includes/abprf_static.php:381
 msgid "RGB LED & stage lighting systems"
 msgstr ""
 
-#: admin/abprf_configuration.php:559
+#: admin/abprf_configuration.php:523
 msgid "Right"
 msgstr ""
 
-#: includes/abprf_static.php:254
+#: includes/abprf_static.php:406
 msgid "Room Type"
 msgstr ""
 
-#: includes/abprf_static.php:211 includes/abprf_static.php:280
+#: includes/abprf_static.php:363 includes/abprf_static.php:432
 msgid "Safety"
 msgstr ""
 
-#: admin/abprf_documentation.php:167
+#: admin/abprf_documentation.php:156
 msgid "same idea for long-term hires, priced per month."
 msgstr ""
 
-#: includes/abprf_static.php:333
+#: includes/abprf_static.php:485
 msgid "Samsonite International"
 msgstr ""
 
-#: includes/abprf_static.php:313
+#: includes/abprf_static.php:465
 msgid "San Francisco"
 msgstr ""
 
-#: includes/abprf_layout.php:576
+#: includes/abprf_layout.php:593
 msgid "Saturday"
 msgstr ""
 
-#: admin/abprf_category.php:119 admin/abprf_configuration.php:193
+#: admin/abprf_brand.php:59 admin/abprf_category.php:185
+#: admin/abprf_configuration.php:100 admin/abprf_location.php:114
 msgid "Save"
 msgstr ""
 
-#: admin/abprf_brand.php:42 admin/abprf_brand.php:180
+#: includes/abprf_layout.php:146
+msgid "save"
+msgstr ""
+
+#: admin/abprf_brand.php:201
 msgid "Save Brand"
 msgstr ""
 
-#: admin/abprf_dates.php:23
+#: admin/abprf_dates.php:19
 msgid "Save Date Configuration"
 msgstr ""
 
-#: admin/abprf_resource.php:250
+#: admin/abprf_faq.php:21
 msgid "Save FAQs Configuration"
 msgstr ""
 
-#: admin/abprf_feature.php:39 admin/abprf_feature.php:212
+#: admin/abprf_feature.php:32
 msgid "Save Feature"
 msgstr ""
 
-#: admin/abprf_additional.php:102
-msgid "Save Global Additional services Configuration"
+#: admin/abprf_additional.php:21
+msgid "Save Global Additional services"
 msgstr ""
 
-#: admin/abprf_form.php:104
-msgid "Save Global Client Form Configuration"
+#: admin/abprf_form.php:21
+msgid "Save Global Client Form"
 msgstr ""
 
-#: admin/abprf_location.php:174
-msgid "Save Location"
+#: admin/abprf_properties.php:240
+msgid "Save Property"
 msgstr ""
 
-#: admin/abprf_properties.php:780
-msgid "Save Property Configuration"
-msgstr ""
-
-#: admin/abprf_resource.php:184
+#: admin/abprf_tc.php:20
 msgid "Save Term & Conditions Configuration"
+msgstr ""
+
+#: admin/abprf_category.php:128 admin/abprf_location.php:198
+msgid "Saved Successfully !"
 msgstr ""
 
 #: includes/abprf_dependencies.php:48
@@ -4520,15 +4447,15 @@ msgstr ""
 msgid "Saving.............!"
 msgstr ""
 
-#: includes/abprf_static.php:253
+#: includes/abprf_static.php:405
 msgid "Scenic views & premium relaxation environment"
 msgstr ""
 
-#: admin/abprf_orders.php:38
+#: admin/abprf_orders.php:36
 msgid "Search"
 msgstr ""
 
-#: includes/abprf_layout.php:142
+#: includes/abprf_layout.php:65
 msgid "Search  icon"
 msgstr ""
 
@@ -4536,61 +4463,61 @@ msgstr ""
 msgid "Search  Post"
 msgstr ""
 
-#: admin/abprf_properties.php:640
+#: includes/abprf_layout.php:694
+msgid "Search ...."
+msgstr ""
+
+#: admin/abprf_properties.php:807
 msgid "Search feature ...."
 msgstr ""
 
-#: includes/abprf_dependencies.php:336
+#: includes/abprf_dependencies.php:356
 msgid "Search Post"
 msgstr ""
 
-#: admin/abprf_post.php:285
-msgid "Search Related Post ...."
-msgstr ""
-
-#: admin/abprf_documentation.php:197
+#: admin/abprf_documentation.php:172
 msgid "Seasonal Pricing & Discount Rules"
 msgstr ""
 
-#: admin/abprf_configuration.php:720
-msgid "Section Background Color"
-msgstr ""
-
-#: includes/abprf_static.php:265 includes/abprf_static.php:275
+#: includes/abprf_static.php:417 includes/abprf_static.php:427
 msgid "Security"
 msgstr ""
 
-#: includes/abprf_static.php:401
+#: includes/abprf_woocommerce.php:27
+msgid "Security check failed. Please try again."
+msgstr ""
+
+#: includes/abprf_static.php:553
 msgid "Security Deposit"
 msgstr ""
 
-#: includes/abprf_static.php:272
+#: includes/abprf_static.php:424
 msgid "Security Lock"
 msgstr ""
 
-#: admin/abprf_form.php:154
+#: admin/abprf_form.php:150
 msgid "Select"
 msgstr ""
 
-#: includes/abprf_layout.php:1074
+#: includes/abprf_layout.php:1109
 msgid "Select "
 msgstr ""
 
-#: admin/abprf_configuration.php:298
+#: admin/abprf_configuration.php:262
 msgid ""
 "Select a global FontAwesome vector icon to act as the primary visual brand "
 "identity throughout the plugin panels."
 msgstr ""
 
-#: includes/abprf_layout.php:780
+#: includes/abprf_layout.php:817
 msgid "Select Drop-Off Month"
 msgstr ""
 
-#: includes/abprf_layout.php:759
+#: includes/abprf_layout.php:796
 msgid "Select Pickup Month"
 msgstr ""
 
-#: admin/abprf_properties.php:292
+#: admin/abprf_properties.php:463
 msgid "Select Post"
 msgstr ""
 
@@ -4598,86 +4525,95 @@ msgstr ""
 msgid "Select Rental Period"
 msgstr ""
 
-#: admin/abprf_configuration.php:517
+#: admin/abprf_configuration.php:481
 msgid ""
 "Select the preferred frontend presentation layout style for display item "
 "multimedia asset sheets."
 msgstr ""
 
-#: admin/abprf_configuration.php:260
+#: admin/abprf_configuration.php:224
 msgid ""
 "Select the specific order statuses that will automatically trigger inventory "
 "deduction or reserve a seat."
 msgstr ""
 
-#: includes/abprf_static.php:216
+#: includes/abprf_woocommerce.php:63
+msgid "Selected property is not valid."
+msgstr ""
+
+#: includes/abprf_woocommerce.php:89
+msgid "Selected quantity is not available for the chosen dates."
+msgstr ""
+
+#: includes/abprf_woocommerce.php:48
+msgid "Selected rental date/time is not available."
+msgstr ""
+
+#: includes/abprf_woocommerce.php:73
+msgid "Selected rental duration is not valid."
+msgstr ""
+
+#: includes/abprf_woocommerce.php:418
+msgid "Selected rental duration/price is not valid. Please try again."
+msgstr ""
+
+#: includes/abprf_static.php:368
 msgid "Sensor Quality"
 msgstr ""
 
-#: includes/abprf_static.php:258
+#: includes/abprf_static.php:410
 msgid "Service"
 msgstr ""
 
-#: admin/abprf_location.php:158
-msgid "Service Radius (km)"
-msgstr ""
-
-#: includes/abprf_ajax.php:19 includes/abprf_ajax.php:65
-#: includes/abprf_ajax.php:160
+#: includes/abprf_ajax.php:73 includes/abprf_ajax.php:166
 msgid "Session expired. Please refresh the page."
 msgstr ""
 
-#: admin/abprf_configuration.php:628
+#: admin/abprf_configuration.php:592
 msgid ""
 "Set the default baseline layout font scale size applied to normal paragraph "
 "blocks across UI views."
 msgstr ""
 
-#: admin/abprf_configuration.php:707
-msgid ""
-"Set the default fill backdrop hexadecimal color value for transactional "
-"action trigger containers."
-msgstr ""
-
-#: admin/abprf_documentation.php:26
+#: admin/abprf_documentation.php:35
 msgid "Set up and start renting in ~15 minutes."
 msgstr ""
 
-#: admin/abprf_configuration.php:279 admin/abprf_configuration.php:315
-#: admin/abprf_configuration.php:333 admin/abprf_configuration.php:351
+#: admin/abprf_configuration.php:243 admin/abprf_configuration.php:279
+#: admin/abprf_configuration.php:297 admin/abprf_configuration.php:315
 msgid "Settings → Permalinks"
 msgstr ""
 
-#: admin/abprf_resource.php:46
+#: admin/abprf_post.php:351
 msgid "Shipping only"
 msgstr ""
 
-#: includes/abprf_static.php:263
+#: includes/abprf_static.php:415
 msgid "Shock-resistant strong build quality"
 msgstr ""
 
-#: includes/abprf_static.php:197
+#: includes/abprf_static.php:349
 msgid "Shoes"
 msgstr ""
 
-#: admin/abprf_properties.php:362
+#: admin/abprf_properties.php:530
 msgid "Short Description"
 msgstr ""
 
-#: admin/abprf_post.php:88
+#: admin/abprf_post.php:87
 msgid "Shortcode"
 msgstr ""
 
-#: admin/abprf_category.php:49 admin/abprf_location.php:60
+#: admin/abprf_category.php:54 admin/abprf_location.php:60
 msgid "Shortcode Post"
 msgstr ""
 
-#: admin/abprf_brand.php:91 admin/abprf_category.php:50
+#: admin/abprf_brand.php:111 admin/abprf_category.php:55
 #: admin/abprf_location.php:61
 msgid "Shortcode Property"
 msgstr ""
 
-#: admin/abprf_documentation.php:283
+#: admin/abprf_documentation.php:271
 msgid "Shortcodes you can place anywhere"
 msgstr ""
 
@@ -4685,164 +4621,164 @@ msgstr ""
 msgid "Showing Item"
 msgstr ""
 
-#: admin/abprf_documentation.php:288
+#: admin/abprf_documentation.php:276
 msgid ""
 "shows individual properties with galleries. Ideal for your Property page."
 msgstr ""
 
-#: admin/abprf_brand.php:87 admin/abprf_category.php:45
-#: admin/abprf_location.php:56 admin/abprf_post.php:83
-#: admin/abprf_properties.php:158
+#: admin/abprf_brand.php:107 admin/abprf_category.php:50
+#: admin/abprf_location.php:56 admin/abprf_post.php:82
+#: admin/abprf_properties.php:329
 msgid "SI"
 msgstr ""
 
-#: includes/abprf_static.php:285
+#: includes/abprf_static.php:437
 msgid "Size"
 msgstr ""
 
-#: includes/abprf_static.php:287
+#: includes/abprf_static.php:439
 msgid "Skill Level"
 msgstr ""
 
-#: admin/abprf_post.php:237
+#: admin/abprf_post.php:241
 msgid "SKU"
 msgstr ""
 
-#: admin/abprf_configuration.php:248
+#: admin/abprf_configuration.php:212
 msgid "Slider"
 msgstr ""
 
-#: admin/abprf_configuration.php:516
+#: admin/abprf_configuration.php:480
 msgid "Slider Theme"
 msgstr ""
 
-#: admin/abprf_brand.php:154 admin/abprf_brand.php:195
-#: admin/abprf_category.php:105 admin/abprf_configuration.php:275
-#: admin/abprf_location.php:129
+#: admin/abprf_brand.php:174 admin/abprf_brand.php:216
+#: admin/abprf_category.php:200 admin/abprf_configuration.php:239
+#: admin/abprf_location.php:130
 msgid "Slug"
 msgstr ""
 
-#: admin/abprf_category.php:104
+#: admin/abprf_category.php:199 admin/abprf_location.php:129
 msgid "Slug (Optional)"
 msgstr ""
 
-#: includes/abprf_static.php:212
+#: admin/abprf_configuration.php:663
+msgid "Small Font Size"
+msgstr ""
+
+#: includes/abprf_static.php:364
 msgid "Smart GPS & route optimization"
 msgstr ""
 
-#: includes/abprf_static.php:237
+#: includes/abprf_static.php:389
 msgid "Smart tracking & auto flight modes"
 msgstr ""
 
-#: includes/abprf_static.php:277
+#: includes/abprf_static.php:429
 msgid "Smart Tracking GPS"
 msgstr ""
 
-#: admin/abprf_orders.php:333
+#: admin/abprf_orders.php:298
 msgid "Something Error Occurred !"
 msgstr ""
 
-#: admin/abprf_dashboard.php:1172
+#: includes/abprf_static.php:152
 msgid "Something Wrong...!"
 msgstr ""
 
-#: includes/abprf_static.php:94
+#: includes/abprf_static.php:242
 msgid "Somethings went Wrong ! Please Try again"
 msgstr ""
 
-#: includes/abprf_static.php:324
+#: includes/abprf_static.php:476
 msgid "Sony"
 msgstr ""
 
-#: includes/abprf_static.php:113
+#: includes/abprf_static.php:263
 msgid "Sorry ! We can not find any Order in your criteria."
 msgstr ""
 
-#: includes/abprf_static.php:226 includes/abprf_static.php:227
+#: includes/abprf_static.php:378 includes/abprf_static.php:379
 msgid "Sound"
 msgstr ""
 
-#: includes/abprf_static.php:252
+#: includes/abprf_static.php:404
 msgid "Spa, pool, gym, wellness center"
 msgstr ""
 
-#: includes/abprf_static.php:276
+#: includes/abprf_static.php:428
 msgid "Space"
 msgstr ""
 
-#: includes/abprf_layout.php:585
+#: includes/abprf_layout.php:602
 msgid "Special On Dates"
 msgstr ""
 
-#: admin/abprf_dates.php:345
+#: admin/abprf_dates.php:357
 msgid "Special On Dates (optional)"
 msgstr ""
 
-#: admin/abprf_dates.php:220
+#: admin/abprf_dates.php:226
 msgid "Special On/Off Date Time(optional)"
 msgstr ""
 
-#: admin/abprf_dates.php:148
+#: admin/abprf_dates.php:153
 msgid "Specific Dates"
 msgstr ""
 
-#: admin/abprf_dates.php:435
-msgid "Specific Dates & Operation Times"
+#: admin/abprf_dates.php:450
+msgid "Specific Dates & Times"
 msgstr ""
 
-#: includes/abprf_layout.php:583
+#: includes/abprf_layout.php:600
 msgid "Specific Off Dates"
 msgstr ""
 
-#: admin/abprf_dates.php:278
+#: admin/abprf_dates.php:285
 msgid "Specific Off Dates(optional)"
 msgstr ""
 
-#: admin/abprf_configuration.php:620
+#: admin/abprf_configuration.php:584
 msgid ""
 "Specify a global UI layout component corner sharpness curve boundary "
 "rounding threshold value in raw pixel units."
 msgstr ""
 
-#: admin/abprf_configuration.php:499
+#: admin/abprf_configuration.php:463
 msgid ""
 "Specify the primary telephone or corporate helpline number for client "
 "inquiries."
 msgstr ""
 
-#: admin/abprf_configuration.php:692
+#: admin/abprf_configuration.php:656 admin/abprf_configuration.php:664
 msgid ""
 "Specify the responsive scaling text size applied directly to interactive "
 "call-to-action control items."
 msgstr ""
 
-#: admin/abprf_configuration.php:529
+#: admin/abprf_configuration.php:493
 msgid ""
 "Specify the total number of gallery thumbnails to render in a single "
 "horizontal grid line row layout."
 msgstr ""
 
-#: includes/abprf_static.php:235
+#: includes/abprf_static.php:387
 msgid "Splash Proof (IPX4)"
 msgstr ""
 
-#: includes/abprf_static.php:303
+#: includes/abprf_static.php:455
 msgid "Sport Equipment"
 msgstr ""
 
-#: admin/abprf_resource.php:56
+#: admin/abprf_post.php:361
 msgid "Standard"
 msgstr ""
 
-#: admin/abprf_dashboard.php:773
+#: admin/abprf_dashboard.php:833
 msgid "Start Rent"
 msgstr ""
 
-#: admin/abprf_orders.php:143
-msgid "Status"
-msgstr ""
-
-#: admin/abprf_documentation.php:242
+#: admin/abprf_documentation.php:221
 msgid ""
 "Status tabs above the table instantly switch the list and show a live count: "
 "All Booking, Booking Completed, and each WooCommerce order status "
@@ -4850,121 +4786,125 @@ msgid ""
 msgstr ""
 
 #. %s: new rent status label.
-#: admin/abprf_dashboard.php:696
+#: admin/abprf_dashboard.php:757
 #, php-format
 msgid "Status updated to %s."
 msgstr ""
 
-#: includes/abprf_static.php:286
+#: includes/abprf_static.php:438
 msgid "Steel Alloy"
 msgstr ""
 
-#: admin/abprf_properties.php:168
+#: admin/abprf_properties.php:339
 msgid "Stock"
 msgstr ""
 
-#: includes/abprf_static.php:195
+#: includes/abprf_static.php:347
 msgid "Storage"
 msgstr ""
 
-#: includes/abprf_static.php:266 includes/abprf_static.php:269
+#: includes/abprf_static.php:418 includes/abprf_static.php:421
 msgid "Storage Capacity"
 msgstr ""
 
-#: includes/abprf_static.php:290
+#: includes/abprf_static.php:442
 msgid "Strength"
 msgstr ""
 
-#: includes/abprf_static.php:281
+#: includes/abprf_static.php:433
 msgid "Strength Build"
 msgstr ""
 
-#: admin/abprf_post.php:250
+#: admin/abprf_post.php:264
 msgid "Sub Title"
 msgstr ""
 
-#: includes/abprf_static.php:279
+#: includes/abprf_static.php:431
 msgid "Suitable for multiple sports categories"
 msgstr ""
 
-#: includes/abprf_layout.php:577
+#: includes/abprf_layout.php:594
 msgid "Sunday"
 msgstr ""
 
-#: admin/abprf_configuration.php:510
+#: admin/abprf_configuration.php:474
 msgid "support@example.com"
 msgstr ""
 
-#: admin/abprf_documentation.php:126
+#: admin/abprf_documentation.php:119
 msgid "Switch OFF"
 msgstr ""
 
-#: admin/abprf_documentation.php:120
+#: admin/abprf_documentation.php:115
 msgid "Switch ON (default)"
 msgstr ""
 
-#: admin/abprf_dashboard.php:797
+#: admin/abprf_dashboard.php:173
 msgid "System Status"
 msgstr ""
 
-#: includes/abprf_static.php:248
+#: includes/abprf_static.php:400
 msgid "Takeoff Weight"
 msgstr ""
 
-#: admin/abprf_resource.php:53
+#: admin/abprf_post.php:195
+msgid "Tax"
+msgstr ""
+
+#: admin/abprf_post.php:358
 msgid "Tax Class"
 msgstr ""
 
-#: admin/abprf_resource.php:35
+#: admin/abprf_post.php:341
 msgid "Tax Configuration"
 msgstr ""
 
-#: admin/abprf_resource.php:42
+#: admin/abprf_post.php:347
 msgid "Tax Status"
 msgstr ""
 
-#: admin/abprf_resource.php:45
+#: admin/abprf_post.php:350
 msgid "Taxable"
 msgstr ""
 
-#: admin/abprf_post.php:222
+#: admin/abprf_post.php:226
 msgid "Template"
 msgstr ""
 
-#: admin/abprf_configuration.php:453 admin/abprf_resource.php:131
-#: rf_templates/layout/term_condition.php:20
+#: rf_templates/layout/term_condition.php:25
+msgid "Term & Condition"
+msgstr ""
+
+#: admin/abprf_configuration.php:198 admin/abprf_configuration.php:417
+#: admin/abprf_post.php:190 admin/abprf_tc.php:37
 msgid "Term & Conditions"
 msgstr ""
 
-#: admin/abprf_resource.php:355
-msgid "Term & Conditions  Imported Successfully ..... !! "
+#: admin/abprf_tc.php:103
+msgid "Term & Conditions  Saved Successfully..... !!"
 msgstr ""
 
-#: admin/abprf_resource.php:310
-msgid "Term & Conditions  Saved Successfully..... !! "
-msgstr ""
-
-#: admin/abprf_resource.php:215
+#: admin/abprf_tc.php:81
 msgid "Term & Conditions Content"
 msgstr ""
 
-#: includes/abprf_static.php:320
+#: includes/abprf_static.php:472
 msgid "Tesla"
 msgstr ""
 
-#: admin/abprf_documentation.php:101
+#: admin/abprf_documentation.php:97
 msgid "Test & Go Live"
 msgstr ""
 
-#: admin/abprf_form.php:151
+#: admin/abprf_form.php:147
 msgid "Text"
 msgstr ""
 
-#: admin/abprf_form.php:157
+#: admin/abprf_form.php:153
 msgid "Textarea"
 msgstr ""
 
-#: admin/abprf_documentation.php:151
+#: admin/abprf_documentation.php:142
 msgid ""
 "The bookable item type — e.g. Motor Bike, Car, Bicycle, Drone. It holds the "
 "title, images, description, rent rule, schedule, template, category, "
@@ -4972,14 +4912,14 @@ msgid ""
 "directly."
 msgstr ""
 
-#: admin/abprf_documentation.php:297
+#: admin/abprf_documentation.php:285
 msgid ""
 "The booked order status (Global Configuration → General → Booked Status) "
 "decides when stock is deducted from inventory. Set it to the statuses you "
 "consider “paid”."
 msgstr ""
 
-#: admin/abprf_documentation.php:95
+#: admin/abprf_documentation.php:91
 msgid ""
 "The Dashboard creates Booking ([abprf-booking]), List ([abprf-post]), "
 "Property ([abprf-property]) and Gallery ([abprf-gallery]) pages for you via "
@@ -4987,13 +4927,13 @@ msgid ""
 "everything; you can also insert the shortcodes into any page."
 msgstr ""
 
-#: admin/abprf_documentation.php:271
+#: admin/abprf_documentation.php:254
 msgid ""
 "The Dashboard runs your shop floor. Every booking carries a rent status that "
 "moves forward as the item goes out and comes back:"
 msgstr ""
 
-#: admin/abprf_documentation.php:53
+#: admin/abprf_documentation.php:49
 msgid ""
 "The Dashboard shows your plugin, WordPress, PHP and WooCommerce versions. "
 "Everything green means you can continue. If WooCommerce is missing, install "
@@ -5002,26 +4942,26 @@ msgid ""
 "import demo posts to explore safely."
 msgstr ""
 
-#: admin/abprf_documentation.php:168
+#: admin/abprf_documentation.php:157
 msgid ""
 "The duration is calculated automatically from the customer’s start and end "
 "date/time."
 msgstr ""
 
-#: admin/abprf_documentation.php:121
+#: admin/abprf_documentation.php:116
 msgid ""
 "The feature is active everywhere. You see its menus, its global lists, and "
 "its fields on the rental post page."
 msgstr ""
 
-#: admin/abprf_documentation.php:127
+#: admin/abprf_documentation.php:120
 msgid ""
 "The feature is completely hidden from the whole site — its menus, forms, and "
 "fields disappear. This keeps your admin screen clean and shows only what you "
 "use."
 msgstr ""
 
-#: admin/abprf_documentation.php:70
+#: admin/abprf_documentation.php:66
 msgid ""
 "The Global Configuration tab holds the shared reusable lists — Dates, "
 "Location, and (if enabled) Category, Brand, Feature, Additional Services, "
@@ -5029,7 +4969,7 @@ msgid ""
 "dropdowns when creating a rental post."
 msgstr ""
 
-#: admin/abprf_documentation.php:157
+#: admin/abprf_documentation.php:146
 msgid ""
 "The individual unit that goes out the door — e.g. Ducati Panigale V4, BMC, "
 "Bugatti Chiron. Each property has its own stock quantity, reserved quantity, "
@@ -5037,17 +4977,17 @@ msgid ""
 "Paid orders reduce this stock automatically."
 msgstr ""
 
-#: admin/abprf_documentation.php:248
+#: admin/abprf_documentation.php:229
 msgid ""
 "The list is paginated, and with the Pro plugin + ABP PDF Tools an extra "
 "Download PDF button is shown on each booking."
 msgstr ""
 
-#: admin/abprf_documentation.php:113
+#: admin/abprf_documentation.php:110
 msgid "The ON/OFF tab — what it is and why it matters"
 msgstr ""
 
-#: admin/abprf_documentation.php:241
+#: admin/abprf_documentation.php:220
 msgid ""
 "The Orders tab lists every booking placed on your site. Use the Order Filter "
 "to narrow it down — by post, booking date or date range, order date or range,"
@@ -5055,57 +4995,57 @@ msgid ""
 "Search to apply, or More Options to reveal the extra fields."
 msgstr ""
 
-#: includes/abprf_static.php:105
+#: includes/abprf_static.php:253
 msgid ""
 "The property is not available for the selected date and time. Please choose "
 "a different schedule."
 msgstr ""
 
-#: includes/abprf_static.php:394
+#: includes/abprf_static.php:546
 msgid ""
 "The rental period begins and ends according to the dates and times specified "
 "during the booking process. Customers are responsible for returning or "
 "completing the rental within the agreed rental period."
 msgstr ""
 
-#: includes/abprf_static.php:414
+#: includes/abprf_static.php:566
 msgid ""
 "The rental provider shall not be held responsible for delays, service "
 "interruptions, equipment failure, property issues, natural events, or other "
 "circumstances beyond reasonable control."
 msgstr ""
 
-#: includes/abprf_static.php:418
+#: includes/abprf_static.php:570
 msgid ""
 "These terms and conditions may be updated from time to time without prior "
 "notice. Continued use of the rental service after changes are published "
 "indicates acceptance of the revised terms and conditions."
 msgstr ""
 
-#: admin/abprf_dashboard.php:663
+#: admin/abprf_dashboard.php:724
 msgid "This booking is canceled."
 msgstr ""
 
-#: admin/abprf_documentation.php:27
+#: admin/abprf_documentation.php:36
 msgid ""
 "This guide walks you through the plugin step by step: what every menu does, "
 "in which order to set things up, how rental posts and properties work, and "
 "how daily deliveries and collections run your shop."
 msgstr ""
 
-#: admin/abprf_documentation.php:181
+#: admin/abprf_documentation.php:210
 msgid "this guide."
 msgstr ""
 
-#: includes/abprf_static.php:95
+#: includes/abprf_static.php:243
 msgid "This Property rent close shortly. please try another Property."
 msgstr ""
 
-#: includes/abprf_layout.php:574
+#: includes/abprf_layout.php:591
 msgid "Thursday"
 msgstr ""
 
-#: includes/abprf_static.php:196
+#: includes/abprf_static.php:348
 msgid "Tie"
 msgstr ""
 
@@ -5113,154 +5053,162 @@ msgstr ""
 msgid "Time Format"
 msgstr ""
 
-#: admin/abprf_dates.php:110
+#: admin/abprf_dates.php:113
 msgid "Time Slot length in Min"
 msgstr ""
 
-#: admin/abprf_documentation.php:138
+#: admin/abprf_dates.php:102
+msgid "Time(optional)"
+msgstr ""
+
+#: admin/abprf_documentation.php:130
 msgid "Tip:"
 msgstr ""
 
-#: admin/abprf_dashboard.php:306
+#: rf_templates/layout/term_condition.php:24
+msgid "To be Continue"
+msgstr ""
+
+#: admin/abprf_dashboard.php:260
 msgid "Today's Collections"
 msgstr ""
 
-#: admin/abprf_dashboard.php:128
-msgid "Today's Deliveries"
-msgstr ""
-
-#: admin/abprf_dashboard.php:489
+#: admin/abprf_dashboard.php:262
 msgid "Today's Orders"
 msgstr ""
 
-#: admin/abprf_documentation.php:277
+#: admin/abprf_documentation.php:264
 msgid "Today’s Collections"
 msgstr ""
 
-#: admin/abprf_documentation.php:275
+#: admin/abprf_documentation.php:260
 msgid "Today’s Deliveries"
 msgstr ""
 
-#: admin/abprf_configuration.php:558
+#: admin/abprf_configuration.php:522
 msgid "Top"
 msgstr ""
 
-#: admin/abprf_dashboard.php:763 includes/abprf_my_account.php:165
+#: admin/abprf_dashboard.php:823 includes/abprf_my_account.php:168
 msgid "Total"
 msgstr ""
 
-#: admin/abprf_orders.php:142
+#: admin/abprf_orders.php:125
 msgid "Total "
 msgstr ""
 
 #. %d: total count.
-#: admin/abprf_dashboard.php:630
+#: admin/abprf_dashboard.php:692
 msgid "Total %d"
 msgstr ""
 
-#: rf_templates/layout/total_price.php:53
+#: rf_templates/layout/total_price.php:48
 msgid "Total : "
 msgstr ""
 
-#: includes/abprf_layout.php:1031
+#: includes/abprf_layout.php:1066
 msgid "Total for "
 msgstr ""
 
-#: admin/abprf_dashboard.php:82
+#: admin/abprf_dashboard.php:67
 msgid "Total Orders"
 msgstr ""
 
-#: admin/abprf_dashboard.php:81
+#: admin/abprf_dashboard.php:66 admin/abprf_dashboard.php:168
 msgid "Total Posts"
+msgstr ""
+
+#: admin/abprf_dashboard.php:169
+msgid "Total Properties"
 msgstr ""
 
 #: rf_templates/layout/rental_duration.php:13
 msgid "Total Rental Duration"
 msgstr ""
 
-#: admin/abprf_dashboard.php:84
+#: admin/abprf_dashboard.php:69
 msgid "Total Revenue"
 msgstr ""
 
-#: admin/abprf_orders.php:261
+#: admin/abprf_orders.php:227
 msgid "Total Summary"
 msgstr ""
 
-#: includes/abprf_static.php:319
+#: includes/abprf_static.php:471
 msgid "Toyota Motor"
 msgstr ""
 
-#: includes/abprf_static.php:289
+#: includes/abprf_static.php:441
 msgid "Tracking"
 msgstr ""
 
-#: includes/abprf_static.php:206
+#: includes/abprf_static.php:358
 msgid "Transmission"
 msgstr ""
 
-#: includes/abprf_static.php:297
+#: includes/abprf_static.php:449
 msgid "Transport"
 msgstr ""
 
-#: admin/abprf_dashboard.php:911 admin/abprf_post.php:37
+#: admin/abprf_dashboard.php:213 admin/abprf_post.php:37
 msgid "Trash"
 msgstr ""
 
-#: admin/abprf_brand.php:110 admin/abprf_category.php:69
-#: admin/abprf_feature.php:64 admin/abprf_location.php:89
-#: admin/abprf_properties.php:267
+#: admin/abprf_brand.php:130 admin/abprf_category.php:74
+#: admin/abprf_feature.php:83 admin/abprf_location.php:89
+#: admin/abprf_properties.php:438
 msgid "Trash : "
 msgstr ""
 
-#: includes/abprf_static.php:302
+#: includes/abprf_static.php:454
 msgid "Travel Equipment"
 msgstr ""
 
-#: admin/abprf_documentation.php:102
+#: admin/abprf_documentation.php:98
 msgid "Try it with demo data, then watch the orders."
 msgstr ""
 
-#: includes/abprf_static.php:272
+#: includes/abprf_static.php:424
 msgid "TSA Approved"
 msgstr ""
 
-#: includes/abprf_static.php:275
+#: includes/abprf_static.php:427
 msgid "TSA Approved Lock"
 msgstr ""
 
-#: includes/abprf_static.php:265
+#: includes/abprf_static.php:417
 msgid "TSA lock & anti-theft protection"
 msgstr ""
 
-#: includes/abprf_layout.php:572
+#: includes/abprf_layout.php:589
 msgid "Tuesday"
 msgstr ""
 
-#: admin/abprf_documentation.php:137
+#: admin/abprf_documentation.php:129
 msgid "turn OFF if you do not need these blocks on the rental page."
 msgstr ""
 
-#: admin/abprf_documentation.php:134
+#: admin/abprf_documentation.php:126
 msgid "turn OFF if you have no extras (helmets, insurance, delivery) to sell."
 msgstr ""
 
-#: admin/abprf_documentation.php:133
+#: admin/abprf_documentation.php:125
 msgid "turn OFF if you never take security deposits."
 msgstr ""
 
-#: admin/abprf_documentation.php:132
+#: admin/abprf_documentation.php:124
 msgid "turn OFF if your items have no brands to show."
 msgstr ""
 
-#: admin/abprf_documentation.php:135
+#: admin/abprf_documentation.php:127
 msgid "turn OFF the fields you do not need to collect at checkout."
 msgstr ""
 
-#: admin/abprf_documentation.php:136
+#: admin/abprf_documentation.php:128
 msgid "turn OFF the ones you do not use to hide their menus and post fields."
 msgstr ""
 
-#: admin/abprf_configuration.php:475
+#: admin/abprf_configuration.php:439
 msgid ""
 "Turn this option off to disable all location-based functionality across your "
 "website. If location management is not required, you can safely disable it. "
@@ -5268,7 +5216,7 @@ msgid ""
 "settings."
 msgstr ""
 
-#: admin/abprf_configuration.php:412
+#: admin/abprf_configuration.php:376
 msgid ""
 "Turn this switch OFF to completely disable the Related Posts feature. Once "
 "disabled, Related Post items will no longer be displayed on any details page "
@@ -5276,7 +5224,11 @@ msgid ""
 "again."
 msgstr ""
 
-#: includes/abprf_static.php:273
+#: admin/abprf_configuration.php:214
+msgid "Typography"
+msgstr ""
+
+#: includes/abprf_static.php:425
 msgid "Ultra Lightweight"
 msgstr ""
 
@@ -5284,262 +5236,250 @@ msgstr ""
 msgid "Unavailable"
 msgstr ""
 
-#: admin/abprf_form.php:78 admin/abprf_form.php:144
+#: admin/abprf_form.php:79 admin/abprf_form.php:140
 msgid "Unique ID"
 msgstr ""
 
-#: includes/abprf_static.php:233
+#: includes/abprf_static.php:385
 msgid "Up to 12 Hours"
 msgstr ""
 
-#: admin/abprf_dashboard.php:272 admin/abprf_dashboard.php:412
+#: admin/abprf_dashboard.php:423 admin/abprf_dashboard.php:558
 msgid "Upcoming"
 msgstr ""
 
-#: admin/abprf_category.php:119
+#: admin/abprf_dashboard.php:259
+msgid "Upcomming Deliveries"
+msgstr ""
+
+#: admin/abprf_brand.php:59 admin/abprf_category.php:185
+#: admin/abprf_location.php:114
 msgid "Update"
 msgstr ""
 
-#: admin/abprf_location.php:174
-msgid "Update Location"
+#: admin/abprf_feature.php:32
+msgid "Update Feature"
 msgstr ""
 
-#: includes/abprf_dependencies.php:333
+#: includes/abprf_dependencies.php:353
 msgid "Update Post"
 msgstr ""
 
-#: admin/abprf_properties.php:786
-msgid "Update Property Configuration"
+#: admin/abprf_properties.php:246
+msgid "Update Property"
 msgstr ""
 
-#: admin/abprf_documentation.php:34
+#: admin/abprf_documentation.php:28
 msgid "Upgrade to RentalForge Pro"
 msgstr ""
 
-#: includes/abprf_dependencies.php:344
+#: includes/abprf_dependencies.php:364
 msgid "Uploaded  Post"
 msgstr ""
 
-#: includes/abprf_static.php:79
+#: includes/abprf_static.php:227
 msgid "Use comma( , ) to separate option."
 msgstr ""
 
-#: admin/abprf_configuration.php:43
+#: includes/abprf_static.php:41
 msgid ""
-"Use coupon code <strong id=\"abprf-pro-offer-code\">ABP50</strong> at "
-"checkout."
+"Use coupon code <strong class=\"abp_color_theme\">ABP50</strong> at checkout."
 msgstr ""
 
-#: admin/abprf_additional.php:51
-msgid "Use Global Additional Service ?"
+#: admin/abprf_additional.php:52
+msgid "Use Global ?"
 msgstr ""
 
-#: admin/abprf_form.php:51
+#: admin/abprf_form.php:52
 msgid "Use Global Client Form ?"
 msgstr ""
 
-#: admin/abprf_dates.php:38
+#: admin/abprf_dates.php:41
 msgid "Use Global Date Configuration?"
 msgstr ""
 
-#: admin/abprf_resource.php:102
+#: admin/abprf_faq.php:56
 msgid "Use Global FAQ ?"
 msgstr ""
 
-#: admin/abprf_resource.php:149
-msgid "Use Global Term & Conditions ?"
+#: admin/abprf_tc.php:54
+msgid "Use Global TCs ?"
 msgstr ""
 
-#: includes/abprf_dependencies.php:342
+#: includes/abprf_dependencies.php:362
 msgid "Use image Post as featured image"
 msgstr ""
 
-#: admin/abprf_dashboard.php:213
+#: admin/abprf_dashboard.php:443
 msgid "Use Mark Delivered when the item is handed over."
 msgstr ""
 
-#: admin/abprf_dashboard.php:430
+#: admin/abprf_dashboard.php:576
 msgid "Use Mark Received when the item is returned."
 msgstr ""
 
-#: includes/abprf_static.php:85
+#: includes/abprf_static.php:233
 msgid ""
 "Use the editor to customize and design your Terms & Conditions as you prefer."
 " The content and formatting you create here will be displayed the same way "
 "on the frontend."
 msgstr ""
 
-#: includes/abprf_static.php:91
+#: includes/abprf_static.php:239
 msgid ""
 "Use this switch to control whether the FAQ is displayed on the frontend. "
 "Turn the switch ON to show the FAQ, and OFF to hide it. By default, this "
 "option is set to ON."
 msgstr ""
 
-#: includes/abprf_static.php:86
+#: includes/abprf_static.php:234
 msgid ""
 "Use this switch to control whether the Term & Condition is displayed on the "
 "frontend. Turn the switch ON to show the Term & Condition, and OFF to hide "
 "it. By default, this option is set to ON."
 msgstr ""
 
-#: includes/abprf_layout.php:1357 includes/abprf_layout.php:1359
+#: includes/abprf_layout.php:1391 includes/abprf_layout.php:1393
 msgid "User Name"
 msgstr ""
 
-#: includes/abprf_static.php:277
+#: includes/abprf_static.php:429
 msgid "Utility"
 msgstr ""
 
-#: admin/abprf_feature.php:28
+#: admin/abprf_feature.php:41
 msgid "Value"
 msgstr ""
 
-#: admin/abprf_form.php:81 admin/abprf_form.php:164
+#: admin/abprf_form.php:82 admin/abprf_form.php:160
 msgid "Value Option"
 msgstr ""
 
-#: admin/abprf_documentation.php:52
+#: admin/abprf_documentation.php:48
 msgid "Verify everything is ready."
 msgstr ""
 
-#: includes/abprf_static.php:262
+#: includes/abprf_static.php:414
 msgid "View"
 msgstr ""
 
-#: admin/abprf_post.php:141
+#: admin/abprf_post.php:140
 msgid "View : "
-msgstr ""
-
-#: admin/abprf_dashboard.php:129 admin/abprf_dashboard.php:307
-msgid "View All"
 msgstr ""
 
 #: rf_templates/layout/pagination.php:13
 msgid "View More"
 msgstr ""
 
-#: includes/abprf_dependencies.php:334 includes/abprf_dependencies.php:335
+#: includes/abprf_dependencies.php:354 includes/abprf_dependencies.php:355
 msgid "View Post"
 msgstr ""
 
-#: admin/abprf_configuration.php:569
+#: admin/abprf_configuration.php:533
 msgid "Visible Popup?"
 msgstr ""
 
-#: admin/abprf_documentation.php:272 includes/abprf_layout.php:486
+#: admin/abprf_documentation.php:255 includes/abprf_layout.php:501
 msgid "Waiting"
 msgstr ""
 
-#: admin/abprf_configuration.php:713
-msgid "Warning Color"
-msgstr ""
-
-#: includes/abprf_static.php:308
+#: includes/abprf_static.php:460
 msgid "Washington, D.C"
 msgstr ""
 
-#: includes/abprf_static.php:270
+#: includes/abprf_static.php:422
 msgid "Waterproof"
 msgstr ""
 
-#: includes/abprf_static.php:274
+#: includes/abprf_static.php:426
 msgid "Waterproof Carbon Fiber"
 msgstr ""
 
-#: admin/abprf_dashboard.php:832
-msgid "WC Email"
-msgstr ""
-
-#: admin/abprf_dashboard.php:826
-msgid "WC Name"
-msgstr ""
-
-#: includes/abprf_static.php:111
+#: includes/abprf_static.php:261
 msgid "We see, this id are not valid !"
 msgstr ""
 
-#: includes/abprf_layout.php:573
+#: includes/abprf_layout.php:590
 msgid "Wednesday"
 msgstr ""
 
-#: includes/abprf_layout.php:582
+#: includes/abprf_layout.php:599
 msgid "Weekend"
 msgstr ""
 
-#: admin/abprf_dates.php:253
+#: admin/abprf_dates.php:257
 msgid "Weekend(optional)"
 msgstr ""
 
-#: includes/abprf_static.php:268 includes/abprf_static.php:273
+#: includes/abprf_static.php:420 includes/abprf_static.php:425
 msgid "Weight"
 msgstr ""
 
 #. %s: current user display name.
-#: admin/abprf_dashboard.php:53
+#: admin/abprf_dashboard.php:43
 #, php-format
 msgid "Welcome back, %s!"
 msgstr ""
 
-#: includes/abprf_static.php:261
+#: includes/abprf_static.php:413
 msgid "Wellness"
 msgstr ""
 
-#: includes/abprf_static.php:374
+#: includes/abprf_static.php:526
 msgid "What happens if the rental item is damaged?"
 msgstr ""
 
-#: includes/abprf_static.php:370
+#: includes/abprf_static.php:522
 msgid "What happens if the rental item is unavailable?"
 msgstr ""
 
-#: includes/abprf_static.php:362
+#: includes/abprf_static.php:514
 msgid "What payment methods are supported?"
 msgstr ""
 
-#: includes/abprf_static.php:354
+#: includes/abprf_static.php:506
 msgid "What rental durations are available?"
 msgstr ""
 
-#: admin/abprf_configuration.php:370
+#: admin/abprf_configuration.php:334
 msgid ""
 "When ON, a booking automatically moves to \"In Rent\" as soon as its rent "
 "start time arrives. When OFF, the admin must press the \"Mark Delivered\" "
 "button manually."
 msgstr ""
 
-#: admin/abprf_configuration.php:377
+#: admin/abprf_configuration.php:341
 msgid ""
 "When ON, an in-rent booking automatically moves to \"Completed\" once its "
 "rent end time passes. When OFF, the admin must press the \"Mark Received\" "
 "button manually."
 msgstr ""
 
-#: admin/abprf_documentation.php:161
+#: admin/abprf_documentation.php:149
 msgid "Where do prices go?"
 msgstr ""
 
-#: includes/abprf_static.php:378
+#: includes/abprf_static.php:530
 msgid "Who should I contact for rental assistance?"
 msgstr ""
 
-#: includes/abprf_static.php:257
+#: includes/abprf_static.php:409
 msgid "WiFi"
 msgstr ""
 
-#: includes/abprf_static.php:358
+#: includes/abprf_static.php:510
 msgid "Will I receive a rental confirmation?"
 msgstr ""
 
-#: includes/abprf_static.php:243
+#: includes/abprf_static.php:395
 msgid "Wind Resistance"
 msgstr ""
 
-#: includes/abprf_static.php:234
+#: includes/abprf_static.php:386
 msgid "Wireless Mic Support"
 msgstr ""
 
-#: admin/abprf_documentation.php:244
+#: admin/abprf_documentation.php:223
 msgid ""
 "With RentalForge Pro active you also get 📄 Download Booking PDF and 📧 Re-"
 "send Mail on every row, plus the Order Lists PDF / Order Lists CSV export "
@@ -5547,7 +5487,7 @@ msgid ""
 "PDF Tools add-on)."
 msgstr ""
 
-#: admin/abprf_dashboard.php:814
+#: admin/abprf_dashboard.php:153 admin/abprf_dashboard.php:161
 msgid "WooCommerce"
 msgstr ""
 
@@ -5555,7 +5495,7 @@ msgstr ""
 msgid "Woocommerce  Installing.........!"
 msgstr ""
 
-#: admin/abprf_dashboard.php:1119
+#: includes/abprf_static.php:106
 msgid "WooCommerce activated successfully!"
 msgstr ""
 
@@ -5567,7 +5507,11 @@ msgstr ""
 msgid "Woocommerce Downloading And Installing.........!"
 msgstr ""
 
-#: admin/abprf_dashboard.php:1111
+#: admin/abprf_dashboard.php:158
+msgid "WooCommerce Email"
+msgstr ""
+
+#: includes/abprf_static.php:98
 msgid "WooCommerce installed and activated successfully!"
 msgstr ""
 
@@ -5575,85 +5519,89 @@ msgstr ""
 msgid "Woocommerce Installed successfully.... !  "
 msgstr ""
 
-#: admin/abprf_dashboard.php:1122
+#: includes/abprf_static.php:109
 msgid "WooCommerce is either not installed or already active."
 msgstr ""
 
-#: admin/abprf_dashboard.php:838
-msgid "WooCommerce Plugin"
+#: includes/abprf_static.php:25
+msgid "WooCommerce is required"
 msgstr ""
 
-#: admin/abprf_dashboard.php:806
+#: admin/abprf_dashboard.php:155
+msgid "WooCommerce Name"
+msgstr ""
+
+#: admin/abprf_dashboard.php:147
 msgid "WordPress"
 msgstr ""
 
-#: admin/abprf_configuration.php:290
+#: admin/abprf_configuration.php:254
 msgid "WordPress Dashicons Library"
 msgstr ""
 
-#: includes/abprf_static.php:327
+#: includes/abprf_static.php:479
 msgid "Yamaha"
 msgstr ""
 
-#: admin/abprf_additional.php:151
+#: admin/abprf_additional.php:147
 msgid "Yes"
 msgstr ""
 
-#: includes/abprf_static.php:359
+#: includes/abprf_static.php:511
 msgid ""
 "Yes, a rental confirmation will be provided after a successful booking and "
 "payment. Your rental details can also be reviewed from your account "
 "dashboard."
 msgstr ""
 
-#: includes/abprf_static.php:347
+#: includes/abprf_static.php:499
 msgid ""
 "Yes, you can cancel your rental according to the cancellation policy "
 "configured by the rental provider. Refund eligibility may vary depending on "
 "the booking conditions."
 msgstr ""
 
-#: includes/abprf_static.php:110
+#: includes/abprf_static.php:260
 msgid "You are not permitted to Download/View this ticket !"
 msgstr ""
 
-#: includes/abprf_static.php:343
+#: includes/abprf_static.php:495
 msgid ""
 "You can book a rental by selecting your preferred property or equipment, "
 "rental duration, available dates, and required options. Complete the "
 "checkout process to confirm your rental."
 msgstr ""
 
-#: admin/abprf_documentation.php:138
+#: admin/abprf_documentation.php:130
 msgid ""
 "You can change the switches at any time. Turning a feature back ON restores "
 "its menus and post fields instantly, so feel free to experiment."
 msgstr ""
 
-#: admin/abprf_documentation.php:299
+#: admin/abprf_documentation.php:287
 msgid ""
 "You can configure global additional services and client forms once, then use "
 "them on any post."
 msgstr ""
 
-#: includes/abprf_static.php:89
+#: includes/abprf_static.php:237
 msgid ""
 "You can set all rental-related FAQs here and use them globally across all "
 "properties. You can also import these FAQs into any individual property and "
 "customize them as needed."
 msgstr ""
 
-#: includes/abprf_static.php:84
+#: includes/abprf_static.php:232
 msgid ""
 "You can set all rental-related Term & Condition here and use them globally "
 "across all properties. You can also import these Term & Condition into any "
 "individual property and customize them as needed."
 msgstr ""
 
-#: includes/abprf_my_account.php:87
+#: includes/abprf_static.php:257
 msgid "You have no bookings yet."
 msgstr ""
 
-#: includes/abprf_static.php:223
+#: includes/abprf_static.php:375
 msgid "Zoom"
 msgstr ""

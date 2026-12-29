@@ -5,6 +5,7 @@
 	if ( ! class_exists( 'ABPRF_Woocommerce' ) ) {
 		class ABPRF_Woocommerce {
 			public function __construct() {
+				add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'add_to_cart_validation' ), 10, 5 );
 				add_filter( 'woocommerce_add_cart_item_data', array( $this, 'add_cart_item_data' ), 90, 3 );
 				add_action( 'woocommerce_before_calculate_totals', array( $this, 'before_calculate_totals' ), 90 );
 				add_filter( 'woocommerce_cart_item_thumbnail', array( $this, 'cart_item_thumbnail' ), 90, 3 );
@@ -16,15 +17,96 @@
 				add_action( 'woocommerce_store_api_checkout_order_processed', array( $this, 'api_checkout_order_processed' ) );
 				add_filter( 'woocommerce_order_status_changed', array( $this, 'order_status_changed' ), 90, 4 );
 			}
+			public function add_to_cart_validation( $passed, $product_id, $quantity = 1, $variation_id = 0, $variations = [] ) {
+				$linked_id = ABPRF_Function::get_post_info( $product_id, 'abprf_link_id', $product_id );
+				$post_id   = is_string( get_post_status( $linked_id ) ) ? $linked_id : $product_id;
+				if ( get_post_type( $post_id ) != ABPRF_Function::get_cpt() ) {
+					return $passed;
+				}
+				if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'abprf_registration_nonce' ) ) {
+					wc_add_notice( __( 'Security check failed. Please try again.', 'abp-rentalforge' ), 'error' );
+					return false;
+				}
+				$start_time = ABPRF_Function::check_post_val( 'start_time' );
+				$end_time   = ABPRF_Function::check_post_val( 'end_time' );
+				$rent_rule  = ABPRF_Function::check_post_val( 'rent_rule' );
+				$location   = ABPRF_Function::check_post_val( 'location' );
+				if ( empty( $start_time ) || empty( $end_time ) || empty( $rent_rule ) ) {
+					wc_add_notice( __( 'Please select valid rental dates/time.', 'abp-rentalforge' ), 'error' );
+					return false;
+				}
+				$date_info  = ABPRF_Function::get_date_time_difference( $start_time, $end_time, $rent_rule );
+				$abprf_infos = [
+					'post_id'    => $post_id,
+					'start_time' => $start_time,
+					'end_time'   => $end_time,
+					'rent_rule'  => $rent_rule,
+					'location'   => $location,
+					'date_info'  => $date_info,
+				];
+				if ( empty( $date_info ) || ! ABPRF_Function::check_date_exit( $abprf_infos ) ) {
+					wc_add_notice( __( 'Selected rental date/time is not available.', 'abp-rentalforge' ), 'error' );
+					return false;
+				}
+				$post_int_array = static fn( $key ) => ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) ? array_map( 'absint', wp_unslash( $_POST[ $key ] ) ) : [];
+				$property_ids   = $post_int_array( 'property_id' );
+				$property_check = ABPRF_Function::check_post_array( 'property_check' );
+				$property_qty   = $post_int_array( 'property_qty' );
+				$has_item       = false;
+				if ( sizeof( $property_check ) > 0 ) {
+					foreach ( $property_check as $key => $check ) {
+						$property_id = $property_ids[ $key ] ?? 0;
+						$qty         = $property_qty[ $key ] ?? 0;
+						if ( ! empty( $check ) && ! empty( $property_id ) && ! empty( $qty ) ) {
+							$property = current( ABPRF_Query::get_property( [ 'property_id' => $property_id, 'post_id' => $post_id ] ) );
+							if ( empty( $property ) ) {
+								wc_add_notice( __( 'Selected property is not valid.', 'abp-rentalforge' ), 'error' );
+								return false;
+							}
+							$abprf_infos['property_id'] = $property_id;
+							$abprf_infos['qty']         = $qty;
+							$price_qty_info = json_decode( $property['price_qty_info'] ?? '', true ) ?: [];
+							$price_qty_info = ( ! empty( $location ) && isset( $price_qty_info[ $location ] ) ) ? $price_qty_info[ $location ] : $price_qty_info;
+							$price_info     = $price_qty_info[ $rent_rule ] ?? [];
+							$duration       = ABPRF_Function::time_duration( $abprf_infos, $price_info );
+							if ( empty( $duration ) ) {
+								wc_add_notice( __( 'Selected rental duration is not valid.', 'abp-rentalforge' ), 'error' );
+								return false;
+							}
+							$price = ABPRF_Function::get_price( $abprf_infos, $property );
+							if ( $price <= 0 ) {
+								wc_add_notice( __( 'Rental price is not valid.', 'abp-rentalforge' ), 'error' );
+								return false;
+							}
+							$sold_qty      = ABPRF_Query::get_sold_qty( $abprf_infos );
+							$total_qty     = $price_info['qty'] ?? 0;
+							$reserve_qty   = $price_info['reserve'] ?? 0;
+							$min_qty       = ( ( $price_info['min_qty'] ?? 0 ) > 0 ) ? $price_info['min_qty'] : 1;
+							$max_qty       = ( ( $price_info['max_qty'] ?? 0 ) > 0 ) ? $price_info['max_qty'] : 0;
+							$available_qty = $total_qty - $reserve_qty - $sold_qty;
+							$available_qty = $max_qty > 0 ? min( $max_qty, $available_qty ) : $available_qty;
+							if ( $qty < $min_qty || $qty > $available_qty ) {
+								wc_add_notice( __( 'Selected quantity is not available for the chosen dates.', 'abp-rentalforge' ), 'error' );
+								return false;
+							}
+							$has_item = true;
+						}
+					}
+				}
+				if ( ! $has_item ) {
+					wc_add_notice( __( 'Please select at least one item.', 'abp-rentalforge' ), 'error' );
+					return false;
+				}
+				return $passed;
+			}
 			public function add_cart_item_data( $cart_item, $product_id ) {
 				$linked_id = ABPRF_Function::get_post_info( $product_id, 'abprf_link_id', $product_id );
 				$post_id   = is_string( get_post_status( $linked_id ) ) ? $linked_id : $product_id;
 				if ( get_post_type( $post_id ) == ABPRF_Function::get_cpt() && (get_post_status($post_id)=='publish' || is_admin())  && isset( $_POST['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'abprf_registration_nonce' ) ) {
-					$post_val                       = fn( $key, $default = '' ) => isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : $default;
-					$start_time                     = $post_val( 'start_time' );
-					$end_time                       = $post_val( 'end_time' );
-					$rent_rule                      = $post_val( 'rent_rule' );
-					$location                       = $post_val( 'location' );
+					$start_time                     = ABPRF_Function::check_post_val( 'start_time' );
+					$end_time                       = ABPRF_Function::check_post_val( 'end_time' );
+					$rent_rule                      = ABPRF_Function::check_post_val( 'rent_rule' );
+					$location                       = ABPRF_Function::check_post_val( 'location' );
 					$date_info                      = ABPRF_Function::get_date_time_difference( $start_time, $end_time, $rent_rule );
 					$abprf_infos['post_id']         = $post_id;
 					$abprf_infos['start_time']      = $start_time;
@@ -54,9 +136,7 @@
 					$cart_item['line_total']        = $total_price;
 					$cart_item['line_subtotal']     = $total_price;
 					$cart_item                      = apply_filters( 'abprf_add_cart_item_data', $cart_item, $post_id );
-					if ( function_exists( 'wc_add_notice' ) && ! is_admin() ) {
-						wc_add_notice( get_the_title( $post_id ) . ' ' . __( 'Add to cart successfully!', 'abp-rentalforge' ), 'success' );
-					}
+
 				}
 
 				//echo '<pre>';print_r( $cart_item);					echo '</pre>';die();
@@ -120,14 +200,13 @@
 				$booking_info = [];
 				if ( isset( $_POST['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'abprf_registration_nonce' ) ) {
 					$post_int_array = fn( $key ) => ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) ? array_map( 'absint', wp_unslash( $_POST[ $key ] ) ) : [];
-					$post_array     = fn( $key ) => ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST[ $key ] ) ) : [];
 					$post_id        = $abprf_infos['post_id'] ?? '';
 					$start_time     = $abprf_infos['start_time'] ?? '';
 					$end_time       = $abprf_infos['end_time'] ?? '';
 					$rent_rule      = $abprf_infos['rent_rule'] ?? '';
 					$date_info      = $abprf_infos['date_info'] ?? [];
 					$property_ids   = $post_int_array( 'property_id' );
-					$property_check = $post_array( 'property_check' );
+					$property_check = ABPRF_Function::check_post_array( 'property_check' );
 					$property_qty   = $post_int_array( 'property_qty' );
 					if ( ! empty( $start_time ) && ! empty( $end_time ) && ! empty( $rent_rule ) && ! empty( $date_info ) && sizeof( $date_info ) > 0 && ! empty( $property_ids ) && ! empty( $property_check ) && ! empty( $property_qty ) && ! empty( $post_id ) ) {
 						if ( sizeof( $property_check ) > 0 ) {
@@ -309,33 +388,47 @@
 				foreach ( $cart_items as $cart_item_key => $cart_item ) {
 					$post_id = $cart_item['post_id'] ?? 0;
 					if ( get_post_type( $post_id ) == ABPRF_Function::get_cpt() ) {
-						$location                  = $cart_item['location'] ?? '';
-						$rent_rule                 = $cart_item['rent_rule'] ?? '';
-						$abprf_infos['post_id']    = $cart_item['post_id'] ?? '';
-						$abprf_infos['rent_rule']  = $rent_rule;
-						$abprf_infos['start_time'] = $cart_item['start_time'] ?? '';
-						$abprf_infos['end_time']   = $cart_item['end_time'] ?? '';
-						$abprf_infos['location']   = $location;
-						$ticket_infos              = $cart_item['ticket_info'] ?? [];
+						$location    = $cart_item['location'] ?? '';
+						$rent_rule   = $cart_item['rent_rule'] ?? '';
+						$start_time  = $cart_item['start_time'] ?? '';
+						$end_time    = $cart_item['end_time'] ?? '';
+						$abprf_infos = [
+							'post_id'    => $post_id,
+							'rent_rule'  => $rent_rule,
+							'start_time' => $start_time,
+							'end_time'   => $end_time,
+							'location'   => $location,
+							'date_info'  => ABPRF_Function::get_date_time_difference( $start_time, $end_time, $rent_rule ),
+						];
+						$ticket_infos = $cart_item['ticket_info'] ?? [];
 						if ( sizeof( $ticket_infos ) > 0 && ABPRF_Function::check_date_exit( $abprf_infos ) ) {
 							foreach ( $ticket_infos as $id => $ticket_info ) {
 								$qty = $ticket_info['qty'] ?? '';
 								if ( ! empty( $qty ) && $qty > 0 ) {
 									$abprf_infos['property_id'] = $id;
-									$sold_qty                   = ABPRF_Query::get_sold_qty( $abprf_infos );
-									$property                   = current( ABPRF_Query::get_property( [ 'property_id' => $id , 'post_id'=>$post_id ] ) );
+									$abprf_infos['qty']         = $qty;
+									$property                   = current( ABPRF_Query::get_property( [ 'property_id' => $id, 'post_id' => $post_id ] ) );
 									$price_qty_info             = json_decode( $property['price_qty_info'] ?? '', true ) ?: [];
 									$price_qty_info             = ( ! empty( $location ) && isset( $price_qty_info[ $location ] ) ) ? $price_qty_info[ $location ] : $price_qty_info;
 									$price_info                 = $price_qty_info[ $rent_rule ] ?? [];
-									$total_qty                  = $price_info['qty'] ?? 0;
-									$reserve_qty                = $price_info['reserve'] ?? 0;
-									$min_qty                    = ( ( $price_info['min_qty'] ?? 0 ) > 0 ) ? $price_info['min_qty'] : 1;
-									$max_qty                    = ( ( $price_info['max_qty'] ?? 0 ) > 0 ) ? $price_info['max_qty'] : 0;
-									$available_qty              = $total_qty - $reserve_qty - $sold_qty;
-									$available_qty              = $max_qty > 0 ? min( $max_qty, $available_qty ) : $available_qty;
+									$duration                   = ABPRF_Function::time_duration( $abprf_infos, $price_info );
+									$price                      = ABPRF_Function::get_price( $abprf_infos, is_array( $property ) ? $property : [], $duration ?: '' );
+									if ( empty( $duration ) || $price <= 0 ) {
+										$woocommerce->cart->remove_cart_item( $cart_item_key );
+										wc_add_notice( __( 'Selected rental duration/price is not valid. Please try again.', 'abp-rentalforge' ), 'error' );
+										break;
+									}
+									$sold_qty      = ABPRF_Query::get_sold_qty( $abprf_infos );
+									$total_qty     = $price_info['qty'] ?? 0;
+									$reserve_qty   = $price_info['reserve'] ?? 0;
+									$min_qty       = ( ( $price_info['min_qty'] ?? 0 ) > 0 ) ? $price_info['min_qty'] : 1;
+									$max_qty       = ( ( $price_info['max_qty'] ?? 0 ) > 0 ) ? $price_info['max_qty'] : 0;
+									$available_qty = $total_qty - $reserve_qty - $sold_qty;
+									$available_qty = $max_qty > 0 ? min( $max_qty, $available_qty ) : $available_qty;
 									if ( $qty < $min_qty || $qty > $available_qty ) {
 										$woocommerce->cart->remove_cart_item( $cart_item_key );
 										wc_add_notice( __( "Oh ! We are Sorry, Your Selected Item Already Booked by another . please Try another Item.", 'abp-rentalforge' ), 'error' );
+										break;
 									}
 								}
 							}

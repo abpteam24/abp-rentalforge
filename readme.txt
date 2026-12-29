@@ -2,8 +2,8 @@
 Contributors: abpteam
 Tags: rental, booking, woocommerce rental, equipment rental, property rental
 Requires at least: 6.2
-Stable tag: 1.1.1
-Tested up to: 7.1
+Stable tag: 1.2.0
+Tested up to: 7.2
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -86,10 +86,14 @@ RentalForge is suitable for almost any rental or booking business, including:
 == Shortcodes ==
 Use the following shortcodes to display rental content anywhere on your website.
 
-[abprf-booking]  — Display rental listings with the complete booking system. Supports List, Grid, and Masonry layouts.
-[abprf-post]   —Display rental posts in List, Grid, or Masonry layouts.
-[abprf-property]  — Display rental properties in List, Grid, or Masonry layouts.
+[abprf-booking]  — Display rental listings with the complete booking system. Supports Grid, Masonry, and Minimal layouts.
+[abprf-post]   — Display rental posts in Grid, Masonry, or Minimal layouts.
+[abprf-property]  — Display rental properties in Grid, Masonry, or Minimal layouts.
 [abprf-gallery]  — Display property or post images in Gallery (Masonry) or Slider layouts.
+
+Use style="minimal" for the new compact Minimal layout, for example:
+[abprf-booking style="minimal"]
+[abprf-post style="minimal"]
 
 === 💰 Flexible Pricing ===
 
@@ -371,38 +375,85 @@ This plugin does not collect or transmit any personal data by itself. Any custom
 
 == Screenshots ==
 
-1. All Posts (Grid with Booking Form)
-2. All Posts (List with Booking Form)
-3. Properties (Grid)
-4. Properties (List)
-5. Slider
-6. Gallery
-7. Post List
-8. Rental Property Manager
-9. Pricing & Availability
-10. Rental Orders Dashboard
-11. Global Date Configuration
-12. Global Additional Configuration
-13. Global Client Form Configuration
-14. Category Configuration
-15. Location Configuration
-16. Brand Configuration
-17. Feature Configuration
-18. RentalForge Configuration
-19. Feature On/Off Configuration
-20. Slider/Gallery Configuration
-21. Post General Configuration
-22. Post Property and price and rule Configuration
-23. Post Date Configuration
-24. Post Additional Configuration
-25. Post Client Form Configuration
-26. Post Tax, FAQ and Term-Condition Configuration
-27. Well come Dashboard View
+1. Admin Dashboard Overview
+2. Booking List Shortcode - Grid View with Booking Form
+3. Booking List Shortcode - List View
+4. Booking List Shortcode - Masonry View
+5. Booking List Shortcode - New Minimal Style
+6. Booking List Shortcode - Single Post Selection View
+7. Booking List Shortcode - Booking Form & Date Selection
+8. Post List Shortcode - Grid View
+9. Post List Shortcode - List View
+10. Post List Shortcode - Masonry View
+11. Post List Shortcode - New Minimal Style
+12. Post List Shortcode - Single Post Grid Template
+13. Post List Shortcode - Single Post Group Template
+14. Rental Details Page - Grid Template Full View
+15. Rental Details Page - Grid Template List View
+16. Rental Details Page - Grid Template Selection View
+17. Rental Details Page - Grid Template Mobile View
+18. Rental Details Page - Group Template Full View
+19. Rental Details Page - Group Template Selection View
+20. Rental Details Page - Group Template Mobile View
+21. Gallery & Slider Shortcode - Gallery Style
+22. Property List Shortcode - Grid View
+23. Property List Shortcode - List View
+24. Dashboard - Today's Collections
+25. Dashboard - Recent Orders
+26. Dashboard - Today's Deliveries & Order List
+27. Admin Rental Post List with Filters & Pagination
+28. Post General Configuration
+29. Post Property & Rent Rule Configuration
+30. Post Date Configuration - Use Global Dates
+31. Post Date Configuration - Recurring Dates
+32. Post Date Configuration - Specific Event Dates
+33. Post Additional Services - Disabled
+34. Post Additional Services - Use Global
+35. Post Additional Services - Custom
+36. Post Client Form - Disabled
+37. Post Client Form - Use Global Form
+38. Post Client Form - Custom Form Builder
+39. Post Terms & Conditions - Custom
+40. Post FAQ - Custom FAQ
+41. Post Related Items Configuration
+42. Admin Property List with Filters & Pagination
+43. Add New Property Popup
+44. Admin Rental Orders with Filters & Status Workflow
+45. Global Rental Configuration
+46. Global Feature On/Off Configuration
+47. Global Date Configuration - Weekends & Special Times
+48. Global Date Configuration - Specific Dates
+49. Global Reusable Additional Services
+50. Global Reusable Client Form
+51. Global Location List
+52. Add Location Popup
+53. Global Category List
+54. Add Category Popup
+55. Global Brand List
+56. Add Brand Popup
+57. Global Feature List
+58. Add Feature Popup
+59. Global Reusable Terms & Conditions
+60. Global Reusable FAQs
+61. Global Slider Configuration
+62. Global Gallery Configuration
+63. Global Typography & CSS Properties
 
 
 == Changelog ==
 
-== Changelog ==
+= 1.2.0 =
+
+* New: Added a new "Minimal" style to the booking list shortcode ([abprf-booking style="minimal"]).
+* New: Added a new "Minimal" style to the post list shortcode ([abprf-post style="minimal"]).
+* Improved: Major frontend design improvements for a cleaner and more polished booking experience.
+* Improved: Major backend/admin design improvements for a more consistent and user-friendly dashboard.
+* Improved: Updated plugin screenshots to match the new design.
+* Fixed: Minor bug fixes and stability improvements.
+* Security: Added server-side validation before add-to-cart and during checkout to prevent invalid rental duration/price from being accepted.
+* Compatibility: Tested up to WordPress 7.2.
+
+Released: December 29, 2026
 
 = 1.1.1 =
 
@@ -518,6 +569,9 @@ Released: July 14, 2026
 
 == Upgrade Notice ==
 
+= 1.2.0 =
+Released: December 29, 2026
+
 = 1.1.1 =
 Released: November 13, 2026
 
@@ -525,10 +579,10 @@ Released: November 13, 2026
 Released: October 31, 2026
 
 = 1.0.9 =
-Rental order status workflow (Waiting → In Rent → Completed) with Mark Delivered / Mark Received, optional Auto Delivery & Auto Return, delivery and return timestamps, automatic deposit release on return, and a new My Bookings tab in My Account.
+Released: October 13, 2026
 
 = 1.0.8 =
-Responsive and design fixes for small screens and touch devices.
+Released: October 02, 2026
 
 = 1.0.7 =
 Released: September 20, 2026

@@ -2,9 +2,10 @@
 (function ($) {
     "use strict";
     $(document).ready(function () {
-        $('div.abprf_area .related_item_area .abprf_grid').slick({
-            dots: false,
-            arrows: true,
+        let target = $('.abprf_area .related_area');
+        target.find('.abp_grid').slick({
+            dots: true,
+            arrows: false,
             prevArrow: '.related_prev',
             nextArrow: '.related_next',
             infinite: true,
@@ -16,34 +17,26 @@
             slidesToScroll: 1,
             responsive: [
                 {
-                    breakpoint: 1000,
-                    settings: {
-                        slidesToShow: 3,
-                        slidesToScroll: 1,
-                        infinite: true,
-                        dots: false,
-                        centerMode: false
-                    }
-                },
-                {
-                    breakpoint: 700,
+                    breakpoint: 900,
                     settings: {
                         slidesToShow: 2,
                         slidesToScroll: 1,
-                        infinite: true,
-                        dots: false,
-                        centerMode: false
                     }
                 },
                 {
-                    breakpoint: 500,
+                    breakpoint: 600,
                     settings: {
                         slidesToShow: 1,
                         slidesToScroll: 1,
-                        centerMode: false
                     }
                 }
             ]
+        });
+        target.find('.related_prev').on('click', function () {
+            target.find('.abp_grid').slick('slickPrev');
+        });
+        target.find('.related_next').on('click', function () {
+            target.find('.abp_grid').slick('slickNext');
         });
     });
 }(jQuery));

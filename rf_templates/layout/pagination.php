@@ -2,7 +2,7 @@
 	if ( ! defined( 'ABSPATH' ) ) {
 		exit; // Exit if accessed directly
 	}
-	add_action( 'abprf_pagination_template', function ( $args = [] ) {
+	add_action( 'abprf_pagination', function ( $args = [] ) {
 		$total    = $args['total'] ?? 0;
 		$page     = $args['page_number'] ?? 1;
 		$per_page = $args['page_item'] ?? $total;
@@ -22,7 +22,7 @@
                         <span><?php esc_html_e( 'Showing Item', 'abp-rentalforge' ); ?></span>
                         <input type="number" class="_form_control_h_min_auto_w_min_auto  validation_number" name="page_item" value="<?php echo esc_attr( $per_page ); ?>" data-min="1" data-max="100"/>
                     </label>
-                    <div class="_group_content">
+                    <div class="_gap_xxs">
 						<?php if ( $total_page > 1 ) { ?>
                             <button class="_btn_tp_xs" type="button" data-page="<?php echo esc_attr( $page - 1 > 0 ? $page - 1 : $total_page ); ?>" title="<?php esc_attr_e( 'Previous Page', 'abp-rentalforge' ); ?>"><span class="fas fa-angle-left"></span></button>
 						<?php }

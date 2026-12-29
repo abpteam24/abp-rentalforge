@@ -11,7 +11,7 @@
 			$style  = $params['style'] ?? 'default';
 			$column = absint( $params['column'] ?? 3 );
 			$column = $column > 0 ? $column : 3;
-			$class      = ( $style === 'grid' && $column > 1 ) ? 'abprf_grid item_' . $column : 'abprf_lists item_' . $column;
+			$class      = ( $style === 'grid' && $column > 1 ) ? 'abp_grid item_' . $column : 'abp_lists item_' . $column;
 			$show_post  = absint( ( $params['show'] ?? 0 ) ?: ( $column * 3 ) );
 			$post_count = 0;
 			$args = [

@@ -2,7 +2,7 @@
 	if ( ! defined( 'ABSPATH' ) ) {
 		exit; // Exit if accessed directly
 	}
-	add_action( 'abprf_additional_template', function ( $post_id, $abprf_infos = [] ) {
+	add_action( 'abprf_additional', function ( $post_id, $abprf_infos = [] ) {
 		if ( ABPRF_Function::on_off( 'additional_info' ) ) {
 			$post_id = absint( $post_id );
 			if ( $post_id <= 0 ) {
@@ -18,9 +18,11 @@
 			if ( $display === 'on' && ! empty( $additional_services ) && is_array( $additional_services ) ) {
 				$ex_count = 0;
 				?>
-                <div class="additional_service_area">
-                    <div class="item_box_1 additional_service">
-                        <h5 class="abp_title"><?php esc_html_e( 'Additional services ( Optional ) : ', 'abp-rentalforge' ); ?></h5>
+                <div class="additional_service_area dash_card">
+                    <div class="card_head">
+                        <h5 class="abp_color_theme"><?php esc_html_e( 'Additional services ( Optional ) : ', 'abp-rentalforge' ); ?></h5>
+                    </div>
+                    <div class="card_body ">
 						<?php foreach ( $additional_services as $id => $service ) {
 							if ( ! is_array( $service ) ) {
 								continue;
@@ -77,9 +79,7 @@
 												esc_html_e( 'Free', 'abp-rentalforge' );
 											}
 											if ( $returnable === 'yes' ) { ?>
-                                                <span class="trash"><?php esc_html_e( 'Returnable', 'abp-rentalforge' ); ?></span>
-											<?php } else { ?>
-                                                <span class="publish"><?php esc_html_e( 'Nor-Returnable', 'abp-rentalforge' ); ?></span>
+                                                <span class=" abp_tag trash"><?php esc_html_e( 'Returnable', 'abp-rentalforge' ); ?></span>
 											<?php } ?>
                                     </h5>
                                     <p class="abp"><?php echo esc_html( $description ); ?></p>

@@ -26,9 +26,9 @@ if (!class_exists('ABPRF_Post')) {
 			$status = $status ?? 'publish';
 			$filter_args['status'] = $status;
 			?>
-            <div class="abprf_posts _section_card">
-                <div class="_fj_between_f_wrap">
-                    <div class="_group_content">
+            <div class="abp_posts dash_card">
+                <div class="card_head">
+                    <div class="_gap_xxs">
                         <input type="hidden" name="select_hidden_post_status" value="<?php echo esc_attr($status); ?>"/>
                         <button type="button" class="_btn_light_purple_xs <?php echo esc_attr($status == 'all' ? 'abp_active' : ''); ?>" data-href="<?php echo esc_url(ABPRF_Function::build_url('posts', ['status' => 'all'])); ?>"><?php esc_html_e('All', 'abp-rentalforge'); ?> ( <?php echo esc_html($total_posts); ?> )</button>
                         <button type="button" class="_btn_light_purple_xs <?php echo esc_attr($status == 'publish' ? 'abp_active' : ''); ?>" data-href="<?php echo esc_url(ABPRF_Function::build_url('posts', ['status' => 'publish'])); ?>"><?php esc_html_e('Published', 'abp-rentalforge'); ?> ( <?php echo esc_html($total_publish); ?> )</button>
@@ -37,10 +37,9 @@ if (!class_exists('ABPRF_Post')) {
                         <button type="button" class="_btn_light_purple_xs <?php echo esc_attr($status == 'trash' ? 'abp_active' : ''); ?>" data-href="<?php echo esc_url(ABPRF_Function::build_url('posts', ['status' => 'trash'])); ?>"><?php esc_html_e('Trash', 'abp-rentalforge'); ?> ( <?php echo esc_html($total_trash); ?> )</button>
                     </div>
 					<?php ABPRF_Layout::filter_post_list('', true); ?>
-                    <a class="_btn_purple_xs" href="<?php echo esc_url(admin_url('post-new.php?post_type=' . ABPRF_Function::get_cpt())); ?>"><?php ABPRF_Static::svg('plus'); ?><?php echo esc_html__('Add New Post', 'abp-rentalforge') . ' ' . esc_html(ABPRF_Function::label()); ?></a>
+                    <a class="_btn_light_theme_xs" href="<?php echo esc_url(admin_url('post-new.php?post_type=' . ABPRF_Function::get_cpt())); ?>"><?php ABPRF_Static::svg('plus'); ?><?php echo esc_html__('Add New', 'abp-rentalforge') . ' ' . esc_html(ABPRF_Function::label()); ?></a>
                 </div>
-                <div class="_divider_xxs"></div>
-                <div class="post_list">
+                <div class="card_body post_list">
 					<?php $this->post_table($filter_args); ?>
                 </div>
             </div>
@@ -163,39 +162,44 @@ if (!class_exists('ABPRF_Post')) {
 				?>
                 <input type="hidden" name="abprf_copy_post" value="<?php echo esc_attr($copy_post_id); ?>"/>
 				<?php
-				$abprf_infos['copy_post_id'] = $copy_post_id;
 				$new_post_id = $copy_post_id;
 			} else {
 				$new_post_id = $post_id;
 			}
-			$abprf_infos = ABPRF_Function::get_all_meta($new_post_id);
+			$post_infos = ABPRF_Function::get_all_meta($new_post_id);
 			wp_nonce_field('abprf_post_nonce', 'abprf_post_nonce');
 			?>
             <div class="abprf_area abprf_admin abp_post_config">
                 <input type="hidden" name="abprf_post_id" value="<?php echo esc_attr($post_id); ?>"/>
-                <div class="abp_panel">
-                    <div class="abp_tabs tab_top">
-                        <div class="_panel_head">
-                            <ul class="abp tab_lists">
-                                <li data-tabs-target="#abprf_general"><span class="fas fa-rainbow"></span><?php esc_html_e('General', 'abp-rentalforge'); ?></li>
-                                <li data-tabs-target="#abprf_equipment_price"><span>🏠</span><?php esc_html_e('Properties and Price', 'abp-rentalforge'); ?></li>
-                                <li data-tabs-target="#abprf_dates"><span>🗓️</span><?php esc_html_e('Date', 'abp-rentalforge'); ?></li>
-								<?php if (ABPRF_Function::on_off('additional_info')) { ?>
-                                    <li data-tabs-target="#abprf_additional_service"><span>💰</span><?php esc_html_e('Additional services', 'abp-rentalforge'); ?></li>
-								<?php } ?>
-								<?php if (ABPRF_Function::on_off('client_info')) { ?>
-                                    <li data-tabs-target="#abprf_client_form"><span>📋</span><?php esc_html_e('Client Form', 'abp-rentalforge'); ?></li>
-								<?php } ?>
-								<?php do_action('abprf_post_tab_menu', $abprf_infos); ?>
-                                <li data-tabs-target="#abprf_resource"><span>📚</span><?php esc_html_e('Resources', 'abp-rentalforge'); ?></li>
-                            </ul>
-                        </div>
-                        <div class="tab_content _panel_body">
-							<?php
-							$this->general_configuration($abprf_infos);
-							do_action('abprf_post_content', $abprf_infos);
-							?>
-                        </div>
+                <div class="abp_tabs tab_left">
+                    <ul class="abp tab_lists">
+                        <li data-tabs-target="#abprf_general"><span class="fas fa-rainbow"></span><?php esc_html_e('General', 'abp-rentalforge'); ?></li>
+                        <li data-tabs-target="#abprf_equipment_price"><span>🏠</span><?php esc_html_e('Properties and Price', 'abp-rentalforge'); ?></li>
+                        <li data-tabs-target="#abprf_dates"><span>🗓️</span><?php esc_html_e('Date', 'abp-rentalforge'); ?></li>
+						<?php if (ABPRF_Function::on_off('additional_info')) { ?>
+                            <li data-tabs-target="#abprf_additional_service"><span>💰</span><?php esc_html_e('Additional services', 'abp-rentalforge'); ?></li>
+						<?php } ?>
+						<?php if (ABPRF_Function::on_off('client_info')) { ?>
+                            <li data-tabs-target="#abprf_client_form"><span>📋</span><?php esc_html_e('Client Form', 'abp-rentalforge'); ?></li>
+						<?php } ?>
+						<?php do_action('abprf_post_tab_menu', $post_infos); ?>
+						<?php if (ABPRF_Function::on_off('related')) { ?>
+                            <li data-tabs-target="#abprf_related"><span><?php ABPRF_Layout::image_icon(ABPRF_Function::icon()); ?></span><?php esc_html_e('Related Post', 'abp-rentalforge'); ?></li>
+						<?php } ?>
+						<?php if (ABPRF_Function::on_off('tc')) { ?>
+                            <li data-tabs-target="#abprf_tc"><span>🤝</span><?php esc_html_e('Term & Conditions', 'abp-rentalforge'); ?></li>
+						<?php } ?>
+						<?php if (ABPRF_Function::on_off('faq')) { ?>
+                            <li data-tabs-target="#abprf_faqs"><span>❓</span><?php esc_html_e('F.A.Q', 'abp-rentalforge'); ?></li>
+						<?php } ?>
+                        <li data-tabs-target="#abprf_tax"><span>🧾</span><?php esc_html_e('Tax', 'abp-rentalforge'); ?></li>
+                    </ul>
+                    <div class="tab_content">
+						<?php $this->general_configuration($post_infos);
+						$this->related_configuration($post_infos);
+						$this->tax_configuration($post_infos);
+						do_action('abprf_post_content', $post_infos);
+						?>
                     </div>
                 </div>
 				<?php ABPRF_Layout::load_admin_globally(); ?>
@@ -206,8 +210,8 @@ if (!class_exists('ABPRF_Post')) {
 			$abprf_template = $abprf_infos['abprf_template'] ?? 'grid';
 			?>
             <div class="tab_item" data-tabs="#abprf_general">
-                <h4 class="abp_color_theme"><?php esc_html_e('General Configuration', 'abp-rentalforge'); ?></h4>
-                <div class="_divider_xs"></div>
+                <h5 class="abp_color_theme"><?php esc_html_e('General Configuration', 'abp-rentalforge'); ?></h5>
+                <div class="_divider_xxs"></div>
                 <div class="group_setting">
                     <div class="setting_item">
                         <label>
@@ -240,8 +244,18 @@ if (!class_exists('ABPRF_Post')) {
                                     <input class="_form_control" name="post_sku" value="<?php echo esc_attr($abprf_infos['post_sku'] ?? ''); ?>" placeholder="<?php esc_attr_e('Post SKU', 'abp-rentalforge'); ?>"/>
                                 </label>
                             </div>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPRF_Layout::info_text('post_sku'); ?>
+                        </div>
+					<?php } ?>
+					<?php if (ABPRF_Function::on_off('post_icon')) { ?>
+                        <div class="setting_item">
+                            <div class="_fj_between">
+                                <span class="abp_label"><?php esc_html_e('Post Icon', 'abp-rentalforge'); ?></span>
+								<?php do_action('abprf_add_icon', 'post_icon', ($abprf_infos['post_icon'] ?? '')); ?>
+                            </div>
+                            <div class="_divider_xxs"></div>
+							<?php ABPRF_Layout::info_text('post_icon'); ?>
                         </div>
 					<?php } ?>
 					<?php if (ABPRF_Function::on_off('sub_title')) { ?>
@@ -254,76 +268,111 @@ if (!class_exists('ABPRF_Post')) {
 							<?php ABPRF_Layout::info_text('sub_title'); ?>
                         </div>
 					<?php } ?>
-					<?php if (ABPRF_Function::on_off('post_icon')) { ?>
-                        <div class="setting_item">
-                            <div class="_fj_between">
-                                <span class="abp_label"><?php esc_html_e('Post Icon', 'abp-rentalforge'); ?></span>
-								<?php do_action('abprf_add_icon', 'post_icon', ($abprf_infos['post_icon'] ?? '')); ?>
-                            </div>
-                            <div class="_divider_xs"></div>
-							<?php ABPRF_Layout::info_text('post_icon'); ?>
-                        </div>
-					<?php } ?>
 					<?php if (ABPRF_Function::on_off('post_des')) { ?>
                         <div class="setting_item">
                             <label class="_f_equal_f_wrap">
                                 <span><?php esc_html_e('Post Short Description', 'abp-rentalforge'); ?></span>
                                 <textarea class="_form_control" name="post_description" placeholder="<?php esc_attr_e('EX: Description', 'abp-rentalforge'); ?>"><?php echo esc_html($abprf_infos['post_description'] ?? ''); ?></textarea>
                             </label>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPRF_Layout::info_text('post_description'); ?>
                         </div>
 					<?php } ?>
-					<?php if (ABPRF_Function::on_off('related')) { ?>
-                        <div class="setting_item full_width related_item">
-                            <span class="abp_label"><?php esc_html_e('Related Post', 'abp-rentalforge'); ?></span>
-							<?php ABPRF_Layout::info_text('related_item'); ?>
-                            <div class="_divider_xs"></div>
-                            <div class="_d_flex">
-                                <div class="selection_area">
-                                    <label>
-                                        <input class="_form_control item_search" type="text" placeholder="<?php esc_attr_e('Search Related Post ....', 'abp-rentalforge'); ?>"/>
-                                    </label>
-                                    <div class="selection_list"></div>
-                                </div>
-                                <div class="selected_area">
-                                    <input type="hidden" name="related_item" value="<?php echo esc_attr($abprf_infos['related_item'] ?? ''); ?>"/>
-                                    <div class="selected_list"></div>
-                                </div>
-                            </div>
-                        </div>
-					<?php } ?>
 					<?php if (ABPRF_Function::on_off('category')) { ?>
-                        <div class="setting_item full_width">
+                        <div class="setting_item">
                             <div class="_fj_between_fa_start">
                                 <label>
 									<?php ABPRF_Layout::switch_checkbox('display_category', ($abprf_infos['display_category'] ?? 'on')); ?>
                                     <span><?php echo esc_html(ABPRF_Function::category_label()); ?></span>
                                 </label>
-                                <div class="category_selection">
+                                <div class="_group_content tax_category">
 									<?php ABPRF_Category::category_selection($abprf_infos['abprf_category'] ?? ''); ?>
                                 </div>
                             </div>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPRF_Layout::info_text('display_category'); ?>
                         </div>
 					<?php } ?>
 					<?php if (ABPRF_Function::on_off('location')) { ?>
-                        <div class="setting_item full_width">
+                        <div class="setting_item tax_location _fc_gap_xxs">
                             <div class="_fj_between">
                                 <label>
 									<?php ABPRF_Layout::switch_checkbox('display_location', ($abprf_infos['display_location'] ?? 'on')); ?>
                                     <span><?php echo esc_html(ABPRF_Function::location_label()); ?></span>
                                 </label>
-                                <div class="location_selection">
-									<?php ABPRF_Location::location_selection($abprf_infos['abprf_location'] ?? ''); ?>
+                                <div class="_group_content">
+									<?php ABPRF_Layout::selection_area();
+									ABPRF_Layout::button_global_popup('tax_location', ABPRF_Function::location_label(), '_btn_active_xs'); ?>
                                 </div>
                             </div>
-                            <div class="_divider_xs"></div>
-							<?php ABPRF_Layout::info_text('display_location'); ?>
+							<?php ABPRF_Layout::info_text('display_location');
+							ABPRF_Layout::selected_area('abprf_location', ($abprf_infos['abprf_location'] ?? '')); ?>
                         </div>
 					<?php } ?>
                 </div>
+            </div>
+			<?php
+		}
+		public function related_configuration($post_infos = []): void {
+			if (ABPRF_Function::on_off('related')) { ?>
+                <div class="tab_item related_item" data-tabs="#abprf_related">
+                    <h5 class="abp_color_theme_gap_xs"><span><?php ABPRF_Layout::image_icon(ABPRF_Function::icon()); ?></span><?php esc_html_e('Related Post Configuration', 'abp-rentalforge'); ?></h5>
+                    <div class="_divider_xxs"></div>
+                    <div class="group_setting">
+                        <div class="setting_item _fc_gap_xxs">
+                            <div class="_fj_between_fa_center">
+                                <span class="abp_label"><?php esc_html_e('Related Posts', 'abp-rentalforge'); ?></span>
+								<?php ABPRF_Layout::selection_area(); ?>
+                            </div>
+							<?php ABPRF_Layout::info_text('related_item');
+							ABPRF_Layout::selected_area('related_item', ($post_infos['related_item'] ?? '')); ?>
+                        </div>
+                    </div>
+                </div>
+				<?php
+			}
+		}
+		public function tax_configuration($abprf_infos = []): void {
+			$tax_status = $abprf_infos['_tax_status'] ?? '';
+			$tax_classes = WC_Tax::get_tax_rate_classes();
+			$tax_class = $abprf_infos['_tax_class'] ?? '';
+			?>
+            <div class="tab_item" data-tabs="#abprf_tax">
+                <h5 class="abp_color_theme_gap_xs"><span>🧾 </span><?php esc_html_e('Tax Configuration', 'abp-rentalforge'); ?></h5>
+                <div class="_divider_xxs"></div>
+				<?php if (get_option('woocommerce_calc_taxes') == 'yes') { ?>
+                    <div class="group_setting">
+                        <div class="setting_item">
+                            <label class="_f_equal_f_wrap">
+                                <span><?php esc_html_e('Tax Status', 'abp-rentalforge'); ?></span>
+                                <select class="_form_control" name="_tax_status">
+                                    <option disabled selected><?php esc_html_e('Please Select', 'abp-rentalforge'); ?></option>
+                                    <option value="taxable" <?php echo esc_attr($tax_status == 'taxable' ? 'selected' : ''); ?>><?php esc_html_e('Taxable', 'abp-rentalforge'); ?></option>
+                                    <option value="shipping" <?php echo esc_attr($tax_status == 'shipping' ? 'selected' : ''); ?>><?php esc_html_e('Shipping only', 'abp-rentalforge'); ?></option>
+                                    <option value="none" <?php echo esc_attr($tax_status == 'none' ? 'selected' : ''); ?>><?php esc_html_e('None', 'abp-rentalforge'); ?></option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="setting_item">
+                            <label class="_f_equal_f_wrap">
+                                <span><?php esc_html_e('Tax Class', 'abp-rentalforge'); ?></span>
+                                <select class="_form_control" name="_tax_class">
+                                    <option disabled selected><?php esc_html_e('Please Select', 'abp-rentalforge'); ?></option>
+                                    <option value="standard" <?php echo esc_attr($tax_class == 'standard' ? 'selected' : ''); ?>><?php esc_html_e('Standard', 'abp-rentalforge'); ?></option>
+									<?php if (sizeof($tax_classes) > 0) { ?>
+										<?php foreach ($tax_classes as $class) { ?>
+                                            <option value="<?php echo esc_attr($class->slug); ?>" <?php echo esc_attr($tax_class == $class->slug ? 'selected' : ''); ?>> <?php echo esc_html($class->name); ?> </option>
+										<?php } ?>
+									<?php } ?>
+                                </select>
+                            </label>
+                            <div class="_divider_xs"></div>
+							<?php ABPRF_Layout::info_text('_tax_class'); ?>
+                        </div>
+                    </div>
+				<?php } else {
+					ABPRF_Layout::layout_warning_info('enable_tax_msg');
+				} ?>
             </div>
 			<?php
 		}
@@ -340,54 +389,52 @@ if (!class_exists('ABPRF_Post')) {
 			}
 			if (get_post_type($post_id) == ABPRF_Function::get_cpt()) {
 				//$post_int            = fn( $key, $default = 0 ) => isset( $_POST[ $key ] ) ? absint( $_POST[ $key ] ) : $default;
-				$post_val = fn($key, $default = '') => isset($_POST[$key]) ? sanitize_text_field(wp_unslash($_POST[$key])) : $default;
 				$post_textarea = fn($key, $default = '') => isset($_POST[$key]) ? sanitize_textarea_field(wp_unslash($_POST[$key])) : $default;
 				$post_html = fn($key, $default = '') => isset($_POST[$key]) ? wp_kses_post(wp_unslash($_POST[$key])) : $default;
 				$post_int_array = fn($key) => (isset($_POST[$key]) && is_array($_POST[$key])) ? array_map('absint', wp_unslash($_POST[$key])) : [];
-				//$post_array          = fn( $key ) => ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST[ $key ] ) ) : [];
 				//$post_textarea_array = fn( $key ) => ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) ? array_map( 'sanitize_textarea_field', wp_unslash( $_POST[ $key ] ) ) : [];
 				//$post_html_array     = fn( $key ) => ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) ? array_map( 'wp_kses_post', wp_unslash( $_POST[ $key ] ) ) : [];
 				//$format_date         = fn( $date ) => $date ? gmdate( 'Y-m-d', strtotime( $date ) ) : '';
 				$templates = ['grid', 'group'];
-				$abprf_template = $post_val('abprf_template', 'grid');
+				$abprf_template = ABPRF_Function::check_post_val('abprf_template', 'grid');
 				$meta_info = [
-					'rent_continue' => $post_val('rent_continue', 'on'),
+					'rent_continue' => ABPRF_Function::check_post_val('rent_continue', 'on'),
 					'sub_title' => $post_textarea('sub_title'),
-					'display_sku' => $post_val('display_sku', 'off'),
-					'post_sku' => $post_val('post_sku'),
-					'post_icon' => $post_val('post_icon'),
+					'display_sku' => ABPRF_Function::check_post_val('display_sku', 'off'),
+					'post_sku' => ABPRF_Function::check_post_val('post_sku'),
+					'post_icon' => ABPRF_Function::check_post_val('post_icon'),
 					'post_description' => $post_textarea('post_description'),
 					'abprf_template' => in_array($abprf_template, $templates) ? $abprf_template : 'grid',
-					'related_item' => $post_val('related_item'),
-					'display_category' => $post_val('display_category', 'off'),
-					'abprf_category' => $post_val('abprf_category'),
-					'display_location' => $post_val('display_location', 'off'),
-					'abprf_location' => $post_val('abprf_location'),
-					'rent_rule' => $post_val('rent_rule', 'hourly'),
-					'day_time_start' => $post_val('day_time_start'),
-					'day_time_end' => $post_val('day_time_end'),
-					'hour_threshold' => $post_val('hour_threshold', '24'),
-					'cut_off_date' => $post_val('cut_off_date', '10'),
-					'day_threshold' => $post_val('day_threshold', '30'),
-					'active_global_dates' => $post_val('active_global_dates', 'on'),
+					'related_item' => ABPRF_Function::check_post_val('related_item'),
+					'display_category' => ABPRF_Function::check_post_val('display_category', 'off'),
+					'abprf_category' => ABPRF_Function::check_post_val('abprf_category'),
+					'display_location' => ABPRF_Function::check_post_val('display_location', 'off'),
+					'abprf_location' => ABPRF_Function::check_post_val('abprf_location'),
+					'rent_rule' => ABPRF_Function::check_post_val('rent_rule', 'hourly'),
+					'day_time_start' => ABPRF_Function::check_post_val('day_time_start'),
+					'day_time_end' => ABPRF_Function::check_post_val('day_time_end'),
+					'hour_threshold' => ABPRF_Function::check_post_val('hour_threshold', '24'),
+					'cut_off_date' => ABPRF_Function::check_post_val('cut_off_date', '10'),
+					'day_threshold' => ABPRF_Function::check_post_val('day_threshold', '30'),
+					'active_global_dates' => ABPRF_Function::check_post_val('active_global_dates', 'on'),
 					'abprf_dates' => apply_filters('abprf_get_date_array', []),
-					'display_additional_services' => $post_val('display_additional_services', 'off'),
-					'active_global_additional' => $post_val('active_global_additional', 'on'),
+					'display_additional_services' => ABPRF_Function::check_post_val('display_additional_services', 'off'),
+					'active_global_additional' => ABPRF_Function::check_post_val('active_global_additional', 'on'),
 					'additional_services' => apply_filters('abprf_get_additional_array', []),
-					'display_client_form' => $post_val('display_client_form', 'off'),
-					'active_global_form' => $post_val('active_global_form', 'on'),
+					'display_client_form' => ABPRF_Function::check_post_val('display_client_form', 'off'),
+					'active_global_form' => ABPRF_Function::check_post_val('active_global_form', 'on'),
 					'abprf_forms' => apply_filters('abprf_get_form_array', []),
-					'display_faq' => $post_val('display_faq', 'on'),
-					'active_global_faq' => $post_val('active_global_faq', 'on'),
+					'display_faq' => ABPRF_Function::check_post_val('display_faq', 'on'),
+					'active_global_faq' => ABPRF_Function::check_post_val('active_global_faq', 'on'),
 					'abprf_faqs' => apply_filters('abprf_get_faq_array', []),
-					'display_tc' => $post_val('display_tc', 'on'),
-					'active_global_tc' => $post_val('active_global_tc', 'on'),
+					'display_tc' => ABPRF_Function::check_post_val('display_tc', 'on'),
+					'active_global_tc' => ABPRF_Function::check_post_val('active_global_tc', 'on'),
 					'abprf_tc' => $post_html('tc_content'),
 				];
 				//=============tax================//
 				if (get_option('woocommerce_calc_taxes') == 'yes') {
-					$meta_info['_tax_status'] = $post_val('_tax_status', 'none');
-					$meta_info['_tax_class'] = $post_val('_tax_class');
+					$meta_info['_tax_status'] = ABPRF_Function::check_post_val('_tax_status', 'none');
+					$meta_info['_tax_class'] = ABPRF_Function::check_post_val('_tax_class');
 				}
 				//=============================//
 				$old_rent_continue = ABPRF_Function::get_post_info($post_id, 'rent_continue', 'on');
@@ -533,8 +580,7 @@ if (!class_exists('ABPRF_Post')) {
 			if (!current_user_can('manage_options')) {
 				wp_send_json_error(['html' => '', 'msg' => __('Insufficient permissions.', 'abp-rentalforge'), 'type' => 'warn'], 403);
 			}
-			$post_array = fn($key) => (isset($_POST[$key]) && is_array($_POST[$key])) ? array_map('sanitize_text_field', wp_unslash($_POST[$key])) : [];
-			$filter_args = $post_array('filter_args');
+			$filter_args = ABPRF_Function::check_post_array('filter_args');
 			ob_start();
 			$this->post_table($filter_args);
 			$table_html = ob_get_clean();

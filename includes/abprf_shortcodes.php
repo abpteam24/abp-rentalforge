@@ -33,13 +33,14 @@ if (!class_exists('ABPRF_Shortcodes')) {
 				$params['all_post'] = ABPRF_Query::get_post_id($params);
 				$params['global_order'] = 'yes';
 				$style = sanitize_key(($params['style'] ?? 'grid') ?: 'grid');
-				$templates = ['grid' => 'list/grid.php', 'masonry' => 'list/masonry.php',];
+				$templates = ['grid' => 'list/grid.php', 'masonry' => 'list/masonry.php', 'minimal' => 'list/minimal.php',];
+				$params['list_style'] = $style;
 				$file = ABPRF_Function::template_path($templates[$style] ?? $templates['grid']);
 				?>
                 <div class="abprf_area">
                     <div class="abp_container">
                         <div class="global_form"><?php do_action('abprf_search_form', $params); ?></div>
-                        <div class="abprf_global_registration rf_pagination">
+                        <div class="abp_global_registration abp_pagination">
 							<?php
 							do_action('abprf_post_filter', $params);
 							if (is_file($file)) {
@@ -70,11 +71,11 @@ if (!class_exists('ABPRF_Shortcodes')) {
 			} else {
 				$params['all_post'] = ABPRF_Query::get_post_id($params);
 				$style = sanitize_key(($params['style'] ?? 'grid') ?: 'grid');
-				$templates = ['grid' => 'list/grid.php', 'masonry' => 'list/masonry.php',];
+				$templates = ['grid' => 'list/grid.php', 'masonry' => 'list/masonry.php', 'minimal' => 'list/minimal.php',];
 				$file = ABPRF_Function::template_path($templates[$style] ?? $templates['grid']);
 				?>
                 <div class="abprf_area">
-                    <div class="abp_container rf_pagination">
+                    <div class="abp_container abp_pagination">
 						<?php
 						do_action('abprf_post_filter', $params);
 						if (is_file($file)) {
@@ -107,7 +108,7 @@ if (!class_exists('ABPRF_Shortcodes')) {
 				$file = ABPRF_Function::template_path('list/property_' . $style . '.php');
 				?>
                 <div class="abprf_area">
-                    <div class="abp_container rf_pagination ">
+                    <div class="abp_container abp_pagination ">
 						<?php
 						do_action('abprf_post_filter', $params);
 						if (is_file($file)) {
@@ -133,7 +134,7 @@ if (!class_exists('ABPRF_Shortcodes')) {
 			ob_start();
 			?>
             <div class="abprf_area">
-                <div class="abp_container global_slider rf_pagination">
+                <div class="abp_container global_slider">
 					<?php
 					if (!empty($post_id)) {
 						$img_infos = ABPRF_Function::get_post_info($post_id, 'abprf_sliders', []);

@@ -15,14 +15,14 @@
             $args['page_item'] = $show_post;
             asort($post_ids);
             ?>
-            <div class=" abprf_masonry  item_<?php echo esc_attr($column); ?>">
+            <div class=" abp_masonry  item_<?php echo esc_attr($column); ?>">
                 <?php foreach ($post_ids as $post_id) {
                     $cat_id = ABPRF_Function::get_post_info($post_id, 'abprf_category');
                     $loc_id = ABPRF_Function::get_post_info($post_id, 'abprf_location');
                     $brand_id = ABPRF_Function::get_post_info($post_id, 'abprf_brand');
                     $post_count++;
                     $title = get_the_title($post_id); ?>
-                    <div class="pagination_item item_box_1  <?php echo esc_attr($show_post >= $post_count ? '' : 'abp_close'); ?>" data-cat_id="<?php echo esc_attr($cat_id); ?>" data-loc_id="<?php echo esc_attr($loc_id); ?>" data-brand_id="<?php echo esc_attr($brand_id); ?>">
+                    <div class="pagination_item item_box  <?php echo esc_attr($show_post >= $post_count ? '' : 'abp_close'); ?>" data-cat_id="<?php echo esc_attr($cat_id); ?>" data-loc_id="<?php echo esc_attr($loc_id); ?>" data-brand_id="<?php echo esc_attr($brand_id); ?>">
                         <div class="item_head">
                             <?php do_action('abprf_category', $post_id, 'ribbon'); ?>
                             <?php ABPRF_Layout::image($post_id); ?>

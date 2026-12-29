@@ -7,70 +7,55 @@ if (!class_exists('ABPRF_Dashboard')) {
 		public function __construct() {
 			add_action('abprf_load_dashboard', array($this, 'load_dashboard'));
 			add_action('wp_ajax_abprf_dashboard_booking_popup', array($this, 'booking_popup'));
-			//=============================//
 			add_action('wp_ajax_abprf_dashboard_book_status', array($this, 'update_book_status'));
-			//=============================//
-			add_action('wp_ajax_abprf_wc_config', array($this, 'wc_config'));
-			//=============================//
-			add_action('wp_ajax_abprf_create_page', array($this, 'create_page'));
 		}
 		public function load_dashboard($abprf_info): void {
 			ABPRF_Layout::sync_book_status();
-			$label = ABPRF_Function::label();
 			$kpi = self::kpi_data();
 			?>
-            <div class="abprf_dashboard">
-				<?php $this->hero($label); ?>
+            <div class="abp_dashboard">
+				<?php $this->hero(); ?>
 				<?php $this->kpi_cards($abprf_info, $kpi); ?>
                 <div class="dash_columns">
                     <div class="dash_main">
-						<?php $this->today_deliveries(); ?>
-						<?php $this->today_collections(); ?>
 						<?php $this->orders_summary(); ?>
                     </div>
                     <aside class="dash_side">
 						<?php do_action('abprf_dashboard_sidebar'); ?>
 						<?php $this->quick_actions(); ?>
-						<?php $this->system_status($abprf_info, $label); ?>
+						<?php $this->system_status($abprf_info); ?>
 						<?php $this->content_breakdown($abprf_info); ?>
                     </aside>
                 </div>
             </div>
 			<?php
 		}
-		//=============================//
-		private function hero($label): void {
+		private function hero(): void {
 			$user = wp_get_current_user();
 			$name = $user && !empty($user->display_name) ? $user->display_name : __('Admin', 'abp-rentalforge');
 			?>
             <div class="dash_hero">
                 <div class="dash_hero_main">
-                    <div class="dash_hero_text">
-                        <span class="dash_hero_date"><i class="far fa-calendar-alt"></i> <?php echo esc_html(ABPRF_Function::date_format(current_time('Y-m-d'))); ?></span>
-                        <h2>
-							<?php
-							/* translators: %s: current user display name. */
-							printf(esc_html__('Welcome back, %s!', 'abp-rentalforge'), esc_html($name));
-							?>
-                        </h2>
-                        <p>
-							<?php
-							/* translators: %s: plugin label. */
-							printf(esc_html__('Here is what is happening with your %s business today.', 'abp-rentalforge'), esc_html($label));
-							?>
-                        </p>
-                    </div>
+                    <span class="dash_hero_date _gap_xxs"><i class="far fa-calendar-alt"></i> <?php echo esc_html(ABPRF_Function::date_format(current_time('Y-m-d'))); ?></span>
+                    <h3 class="abp_color_white">
+						<?php
+						/* translators: %s: current user display name. */
+						printf(esc_html__('Welcome back, %s!', 'abp-rentalforge'), esc_html($name));
+						?>
+                    </h3>
+                    <p class="abp">
+						<?php
+						/* translators: %s: plugin label. */
+						printf(esc_html__('Here is what is happening with your %s business today.', 'abp-rentalforge'), esc_html(ABPRF_Function::label()));
+						?>
+                    </p>
                 </div>
-                <div class="dash_hero_side">
-                    <div class="dash_hero_actions">
-                        <a class="dash_btn dash_btn_solid" href="<?php echo esc_url(admin_url('post-new.php?post_type=' . ABPRF_Function::get_cpt())); ?>">
-                            <i class="fas fa-plus"></i> <?php echo esc_html($label); ?>
-                        </a>
-                        <a class="dash_btn dash_btn_ghost" href="<?php echo esc_url(ABPRF_Function::build_url('orders')); ?>">
-                            <i class="fas fa-file-invoice"></i> <?php esc_html_e('Orders', 'abp-rentalforge'); ?>
-                        </a>
+				<?php if (ABPRF_WC == 2) { ?>
+                    <div class="_gap_xs">
+                        <a class="_btn_white" href="<?php echo esc_url(admin_url('post-new.php?post_type=' . ABPRF_Function::get_cpt())); ?>"> <i class="fas fa-plus"></i> <?php echo esc_html(ABPRF_Function::label()); ?>                    </a>
+                        <a class="_btn_white" href="<?php echo esc_url(ABPRF_Function::build_url('orders')); ?>"> <i class="fas fa-file-invoice"></i> <?php esc_html_e('Orders', 'abp-rentalforge'); ?>                    </a>
                     </div>
-                </div>
+				<?php } ?>
             </div>
 			<?php
 		}
@@ -87,14 +72,212 @@ if (!class_exists('ABPRF_Dashboard')) {
 			?>
             <div class="dash_kpi_grid">
 				<?php foreach ($cards as $card) { ?>
-                    <a class="dash_kpi" href="<?php echo esc_url($card[4]); ?>">
-                        <span class="dash_kpi_icon <?php echo esc_attr($card[0]); ?>"><i class="<?php echo esc_attr($card[1]); ?>"></i></span>
-                        <span class="dash_kpi_body">
-                                <span class="dash_kpi_value"><?php echo esc_html($card[2]); ?></span>
-                                <span class="dash_kpi_label"><?php echo esc_html($card[3]); ?></span>
-                            </span>
-                    </a>
+                    <div class="dash_card" data-href="<?php echo esc_url($card[4]); ?>" data-blank="_blank">
+                        <div class="card_body xs _gap_xs">
+                            <span class="card_icon <?php echo esc_attr($card[0]); ?>"><i class="<?php echo esc_attr($card[1]); ?>"></i></span>
+                            <div class="card_action">
+                                <h5 class="abp_color_green_pale"><?php echo esc_html($card[2]); ?></h5>
+                                <small class="_color_muted_2"><?php echo esc_html($card[3]); ?></small>
+                            </div>
+                        </div>
+                    </div>
 				<?php } ?>
+            </div>
+			<?php
+		}
+		private function quick_actions(): void {
+			if (ABPRF_WC == 2) {
+				$actions = apply_filters('abprf_quick_actions', array(
+					array('fas fa-toggle-on', __('ON/OFF Configuration', 'abp-rentalforge'), __('Enable & disable features', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'on_off']), 'warning'),
+					array('fas fa-calendar-days', __('Global Dates', 'abp-rentalforge'), __('Manage global dates', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'dates']), 'theme'),
+				));
+				if (ABPRF_Function::on_off('additional_info')) {
+					$actions[] = array('fas fa-list-check', __('Additional Services', 'abp-rentalforge'), __('Manage additional services', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'additional']), 'success');
+				}
+				if (ABPRF_Function::on_off('client_info')) {
+					$actions[] = array('fas fa-user', __('Client Form', 'abp-rentalforge'), __('Manage client form fields', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'client_form']), 'purple');
+				}
+				if (ABPRF_Function::on_off('location')) {
+					$actions[] = array('fas fa-map-marker-alt', __('Locations', 'abp-rentalforge'), __('Manage rental locations', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'location']), 'navy');
+				}
+				if (ABPRF_Function::on_off('category')) {
+					$actions[] = array('fas fa-folder', __('Categories', 'abp-rentalforge'), __('Manage rental categories', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'category']), 'theme');
+				}
+				if (ABPRF_Function::on_off('brand')) {
+					$actions[] = array('fas fa-tag', __('Brands', 'abp-rentalforge'), __('Manage rental brands', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'brand']), 'purple');
+				}
+				?>
+                <div class="dash_card">
+                    <div class="card_head">
+                        <h6 class="abp_color_theme_gap_xs"><i class="fas fa-bolt"></i> <?php esc_html_e('Quick Actions', 'abp-rentalforge'); ?></h6>
+                    </div>
+                    <div class="card_body xs">
+                        <div class="_fd_column_gap_xs">
+							<?php foreach ($actions as $action) { ?>
+                                <a class="abp quick_action_item" href="<?php echo esc_url($action[3]); ?>">
+                                    <div class="_gap_xs">
+                                        <span class="card_icon <?php echo esc_attr($action[4]); ?>"><?php ABPRF_Layout::image_icon($action[0]); ?></span>
+                                        <div class="card_action">
+                                            <label class="_color_theme"><?php echo esc_html($action[1]); ?></label>
+                                            <small class="_color_muted_2"><?php echo esc_html($action[2]); ?></small>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-angle-right quick_action_item_arrow"></i>
+                                </a>
+							<?php } ?>
+                        </div>
+                    </div>
+                </div>
+				<?php
+			}
+		}
+		private function system_status($abprf_info): void {
+			$total = (int)($abprf_info['total_post'] ?? 0);
+			$total_property = (int)($abprf_info['total_property'] ?? 0);
+			$dummy_total = count(get_posts([
+				'post_type' => ABPRF_Function::get_cpt(),
+				'meta_key' => 'dummy',
+				'meta_value' => 'on',
+				'posts_per_page' => -1,
+				'post_status' => 'any',
+				'fields' => 'ids',
+			]));
+			$infos = [
+				['label' => __('Plugin', 'abp-rentalforge'), 'value' => ABPRF_VERSION, 'icon' => 'fas fa-check-circle _color_success'],
+				['label' => __('WordPress', 'abp-rentalforge'), 'value' => get_bloginfo('version'), 'icon' => 'fas fa-check-circle _color_success'],
+				['label' => __('PHP', 'abp-rentalforge'), 'value' => phpversion(), 'icon' => 'fas fa-check-circle _color_success']
+			];
+			if (defined('ABPRF_WC') && ABPRF_WC >= 2 && defined('WC_VERSION')) {
+				$wc_name = get_option('woocommerce_email_from_name');
+				$wc_email = get_option('woocommerce_email_from_address');
+				$infos[] = ['label' => __('WooCommerce', 'abp-rentalforge'), 'value' => WC_VERSION, 'class' => (version_compare(WC_VERSION, '8.0', '>') ? '' : '_color_warning'), 'icon' => (version_compare(WC_VERSION, '8.0', '>') ? 'fas fa-check-circle _color_success' : 'fas fa-circle')];
+				if (!empty($wc_name)) {
+					$infos[] = ['label' => __('WooCommerce Name', 'abp-rentalforge'), 'value' => $wc_name, 'icon' => 'fas fa-check-circle _color_success'];
+				}
+				if (!empty($wc_email)) {
+					$infos[] = ['label' => __('WooCommerce Email', 'abp-rentalforge'), 'value' => $wc_email, 'icon' => 'fas fa-check-circle _color_success'];
+				}
+			} else {
+				$infos[] = ['label' => __('WooCommerce', 'abp-rentalforge'), 'value' => __('Not Installed', 'abp-rentalforge'), 'class' => '_color_warning', 'icon' => 'fas fa-check-circle'];
+			}
+			$infos = apply_filters('abprf_add_tools_filter', $infos);
+			$infos[] = ['label' => __('Booking Page', 'abp-rentalforge'), 'page_type' => 'rf_booking'];
+			$infos[] = ['label' => __('Post List Page', 'abp-rentalforge'), 'page_type' => 'rf_post'];
+			$infos[] = ['label' => __('Property List Page', 'abp-rentalforge'), 'page_type' => 'rf_property'];
+			$infos[] = ['label' => __('Gallery Page', 'abp-rentalforge'), 'page_type' => 'rf_gallery'];
+			$infos[] = ['label' => __('Total Posts', 'abp-rentalforge'), 'value' => $total, 'class' => ($total > 0 ? '' : '_color_warning'), 'icon' => ($total == 0 ? 'fas fa-circle' : 'fas fa-check-circle _color_success')];
+			$infos[] = ['label' => __('Total Properties', 'abp-rentalforge'), 'value' => $total_property, 'class' => ($total_property > 0 ? '' : '_color_warning'), 'icon' => ($total_property == 0 ? 'fas fa-circle' : 'fas fa-check-circle _color_success')];
+			?>
+            <div class="dash_card dash_status">
+                <div class="card_head">
+                    <h6 class="abp_color_theme_gap_xs"><i class="fas fa-server"></i> <?php esc_html_e('System Status', 'abp-rentalforge'); ?></h6>
+                </div>
+                <div class="card_body xs">
+                    <ul class="abp_list">
+						<?php foreach ($infos as $info) {
+							if (!empty($info['page_type'])) {
+								$page_exit = (bool)ABPRF_Function::get_page_by_slug($info['page_type']); ?>
+                                <li class="_fj_between <?php echo esc_attr($page_exit ? '' : '_color_warning'); ?>">
+                                    <span class="_gap_xxs"><i class="<?php echo esc_attr($page_exit ? 'fas fa-check-circle _color_success' : 'fas fa-circle'); ?>"></i> <?php echo esc_html($info['label']); ?></span>
+									<?php if ($page_exit) { ?>
+                                        <b><?php esc_html_e('Ready', 'abp-rentalforge'); ?></b>
+									<?php } else { ?>
+                                        <button class="_btn_warning_xs" onclick="abprf_create_page('<?php echo esc_attr($info['page_type']); ?>')" type="button"><?php esc_html_e('Fix', 'abp-rentalforge'); ?></button>
+									<?php } ?>
+                                </li>
+							<?php } else { ?>
+                                <li class="_fj_between <?php echo esc_attr($info['class'] ?? ''); ?>">
+                                    <span class="_gap_xxs"><i class="<?php echo esc_attr($info['icon'] ?? ''); ?>"></i> <?php echo esc_html($info['label']); ?></span>
+                                    <b><?php echo esc_html($info['value']); ?></b>
+                                </li>
+							<?php } ?>
+						<?php } ?>
+                        <li class="_fj_between">
+                            <span class="_gap_xxs"><i class="fas fa-magic"></i> <?php esc_html_e('Dummy Import', 'abp-rentalforge'); ?></span>
+							<?php if ($dummy_total > 0) { ?>
+                                <button class="_btn_warning_xs remove_dummy" type="button"><?php esc_html_e('Remove', 'abp-rentalforge'); ?>(<?php echo esc_html($dummy_total); ?>)</button>
+							<?php } else { ?>
+                                <button class="_btn_theme_xs import_dummy" type="button"><?php esc_html_e('Add Post', 'abp-rentalforge'); ?></button>
+							<?php } ?>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+			<?php
+		}
+		private function content_breakdown($abprf_info): void {
+			$rows = array(
+				array('publish', __('Published', 'abp-rentalforge'), (int)($abprf_info['total_publish'] ?? 0)),
+				array('draft', __('Draft', 'abp-rentalforge'), (int)($abprf_info['total_draft'] ?? 0)),
+				array('private', __('Private', 'abp-rentalforge'), (int)($abprf_info['total_private'] ?? 0)),
+				array('trash', __('Trash', 'abp-rentalforge'), (int)($abprf_info['total_trash'] ?? 0)),
+			);
+			$sum = 0;
+			foreach ($rows as $row) {
+				$sum += $row[2];
+			}
+			?>
+            <div class="dash_card dash_breakdown">
+                <div class="card_head">
+                    <h6 class="abp_color_theme_gap_xs"><i class="fas fa-layer-group"></i> <?php esc_html_e('Content Breakdown', 'abp-rentalforge'); ?></h6>
+                </div>
+                <div class="card_body xs">
+                    <div class="breakdown_bar">
+						<?php foreach ($rows as $row) {
+							$width = $sum > 0 ? (int)round(($row[2] / $sum) * 100) : 0;
+							if ($row[2] > 0 && $width < 1) {
+								$width = 1;
+							}
+							?>
+                            <span class="<?php echo esc_attr($row[0]); ?>" style="width:<?php echo esc_attr($width); ?>%;" title="<?php echo esc_attr($row[1] . ': ' . $row[2]); ?>"></span>
+						<?php } ?>
+                    </div>
+                    <ul class="abp_list">
+						<?php foreach ($rows as $row) { ?>
+                            <li class="_fj_between">
+                                <div class="_gap_xxs">
+                                    <span class="dash_dot <?php echo esc_attr($row[0]); ?>"></span>
+									<?php echo esc_html($row[1]); ?>
+                                </div>
+                                <b><?php echo esc_html($row[2]); ?></b>
+                            </li>
+						<?php } ?>
+                    </ul>
+                </div>
+            </div>
+			<?php
+		}
+		//=============================//
+		private function orders_summary(): void {
+			$last = ABPRF_Query::get_booking_query(array(), 10);
+			$today = ABPRF_Query::get_booking_query(array('order_date' => current_time('Y-m-d')));
+			?>
+            <div class="dash_card  abp_tabs tab_top">
+                <div class="card_head ">
+                    <h5 class="abp_color_theme_gap_xs"><span class="fas fa-truck "></span> <?php esc_html_e('Order History', 'abp-rentalforge'); ?></h5>
+                    <ul class="abp tab_lists">
+                        <li class="" data-tabs-target="#upcoming_order"><span class="fas fa-truck "></span><?php esc_html_e('Upcomming Deliveries', 'abp-rentalforge'); ?></li>
+                        <li class="" data-tabs-target="#today_collection"><span class="fas fa-box-open"></span> <?php esc_html_e("Today's Collections", 'abp-rentalforge'); ?></li>
+                        <li class="" data-tabs-target="#last_order"><span class="fas fa-list-ul"></span><?php esc_html_e('Last 10 Orders', 'abp-rentalforge'); ?></li>
+                        <li class="" data-tabs-target="#today_order"><span class="fas fa-calendar-day"></span> <?php esc_html_e("Today's Orders", 'abp-rentalforge'); ?></li>
+                    </ul>
+                    <a class="_btn_light_theme_xs" href="<?php echo esc_url(ABPRF_Function::build_url('orders')); ?>"><?php esc_html_e('All Orders', 'abp-rentalforge'); ?> <i class="fas fa-angle-right"></i></a>
+                </div>
+                <div class="card_body tab_content">
+                    <div class="tab_item" data-tabs="#upcoming_order">
+						<?php $this->today_deliveries(); ?>
+                    </div>
+                    <div class="tab_item" data-tabs="#today_collection">
+						<?php $this->today_collections(); ?>
+                    </div>
+                    <div class="tab_item" data-tabs="#last_order">
+                        <div class="dash_order_meta"><?php echo esc_html(count($last)); ?>&nbsp;<?php echo esc_html(_n('order', 'orders', count($last), 'abp-rentalforge')); ?></div>
+						<?php $this->order_table($last); ?>
+                    </div>
+                    <div class="tab_item" data-tabs="#today_order">
+						<?php $this->today_orders_pane($today); ?>
+                    </div>
+                </div>
             </div>
 			<?php
 		}
@@ -122,169 +305,147 @@ if (!class_exists('ABPRF_Dashboard')) {
 			foreach (array_keys($groups) as $pid) {
 				$rows[] = self::booking_meta($pid, $today);
 			}
-			?>
-            <div class="dash_card">
-                <div class="dash_card_head">
-                    <h4 class="abp"><i class="fas fa-truck _color_theme"></i> <?php esc_html_e("Today's Deliveries", 'abp-rentalforge'); ?></h4>
-                    <a class="_btn_light_theme_xs" href="<?php echo esc_url(ABPRF_Function::build_url('orders')); ?>"><?php esc_html_e('View All', 'abp-rentalforge'); ?> <i class="fas fa-angle-right"></i></a>
-                </div>
-                <div class="dash_card_body dash_card_body_plain">
-					<?php $this->delivery_post_rows($rows, $today, $groups); ?>
-                </div>
-            </div>
-			<?php
-		}
-		private function delivery_post_rows($rows, $today, $groups = array()): void {
 			$rows = is_array($rows) ? array_values($rows) : array();
 			$groups = is_array($groups) ? $groups : array();
 			if (empty($rows)) {
 				?>
                 <div class="dash_empty">
                     <i class="fas fa-calendar-check"></i>
-                    <p><?php esc_html_e('No deliveries scheduled for today.', 'abp-rentalforge'); ?></p>
+                    <p><?php esc_html_e('No deliveries scheduled.', 'abp-rentalforge'); ?></p>
                 </div>
 				<?php
-				return;
-			}
-			$orders = 0;
-			$items = 0;
-			foreach ($groups as $group_bookings) {
-				foreach ($group_bookings as $gb) {
-					$orders++;
-					$pinfos = json_decode($gb['property_info'] ?? '', true) ?: array();
-					if (is_array($pinfos)) {
-						foreach ($pinfos as $pinfo) {
-							$items += (int)($pinfo['qty'] ?? 0);
+			} else {
+				$orders = 0;
+				$items = 0;
+				foreach ($groups as $group_bookings) {
+					foreach ($group_bookings as $gb) {
+						$orders++;
+						$pinfos = json_decode($gb['property_info'] ?? '', true) ?: array();
+						if (is_array($pinfos)) {
+							foreach ($pinfos as $pinfo) {
+								$items += (int)($pinfo['qty'] ?? 0);
+							}
 						}
 					}
 				}
-			}
-			$count_posts = count($rows);
-			/* translators: %d: number of posts. */
-			$meta_posts = sprintf(_n('%d post', '%d posts', $count_posts, 'abp-rentalforge'), $count_posts);
-			/* translators: %d: number of orders. */
-			$meta_orders = sprintf(_n('%d order', '%d orders', $orders, 'abp-rentalforge'), $orders);
-			/* translators: %d: number of items. */
-			$meta_items = sprintf(_n('%d item', '%d items', $items, 'abp-rentalforge'), $items);
-			?>
-            <div class="dash_orders_meta"><?php echo esc_html($meta_posts); ?> &bullet; <?php echo esc_html($meta_orders); ?> &bullet; <?php echo esc_html($meta_items); ?></div>
-            <div class="dash_rows">
-				<?php foreach ($rows as $row) {
-					$post_id = (int)($row['post_id'] ?? 0);
-					$sold = (int)($row['sold'] ?? 0);
-					$avail = (int)($row['available'] ?? 0);
-					$reserve = (int)($row['reserve'] ?? 0);
-					$rent = (float)($row['day_rent'] ?? 0);
-					$deposit = (float)($row['day_deposit'] ?? 0);
-					$row_orders = (int)($row['order_count'] ?? 0);
-					/* translators: %d: number of orders. */
-					$row_orders_text = sprintf(_n('%d order', '%d orders', $row_orders, 'abp-rentalforge'), $row_orders);
-					?>
-                    <div class="dash_deliver_group">
-                        <div class="dash_row dash_booking_row" data-booking data-post="<?php echo esc_attr($post_id); ?>" data-start="<?php echo esc_attr($row['start_time'] ?? $today); ?>" title="<?php esc_attr_e('Click to view booking details', 'abp-rentalforge'); ?>">
-                            <div class="dash_row_main">
-                                <h6 class="abp_gap_xs"><?php echo esc_html($row['title'] ?? get_the_title($post_id)); ?></h6>
-                                <small>
-                                    <i class="far fa-calendar-alt"></i> <?php echo esc_html(ABPRF_Function::date_format($row['start_time'] ?? $today)); ?>
-                                    &bullet; <?php echo esc_html($row_orders_text); ?>
-                                </small>
+				$count_posts = count($rows);
+				/* translators: %d: number of posts. */
+				$meta_posts = sprintf(_n('%d post', '%d posts', $count_posts, 'abp-rentalforge'), $count_posts);
+				/* translators: %d: number of orders. */
+				$meta_orders = sprintf(_n('%d order', '%d orders', $orders, 'abp-rentalforge'), $orders);
+				/* translators: %d: number of items. */
+				$meta_items = sprintf(_n('%d item', '%d items', $items, 'abp-rentalforge'), $items);
+				?>
+                <div class="dash_order_meta"><?php echo esc_html($meta_posts); ?> &bullet; <?php echo esc_html($meta_orders); ?> &bullet; <?php echo esc_html($meta_items); ?></div>
+                <div class="dash_order_rows">
+					<?php foreach ($rows as $row) {
+						$post_id = (int)($row['post_id'] ?? 0);
+						$sold = (int)($row['sold'] ?? 0);
+						$avail = (int)($row['available'] ?? 0);
+						$reserve = (int)($row['reserve'] ?? 0);
+						$rent = (float)($row['day_rent'] ?? 0);
+						$deposit = (float)($row['day_deposit'] ?? 0);
+						$row_orders = (int)($row['order_count'] ?? 0);
+						/* translators: %d: number of orders. */
+						$row_orders_text = sprintf(_n('%d order', '%d orders', $row_orders, 'abp-rentalforge'), $row_orders);
+						?>
+                        <div class="dash_order_group">
+                            <div class="dash_row dash_booking_row" data-booking data-post="<?php echo esc_attr($post_id); ?>" data-start="<?php echo esc_attr($row['start_time'] ?? $today); ?>" title="<?php esc_attr_e('Click to view booking details', 'abp-rentalforge'); ?>">
+                                <div class="dash_order_main">
+                                    <h6 class="abp_color_theme_gap_xs"><?php echo esc_html($row['title'] ?? get_the_title($post_id)); ?></h6>
+                                    <small class="abp_color_muted_2_gap_xxs"> <i class="far fa-calendar-alt"></i> <?php echo esc_html(ABPRF_Function::date_format($row['start_time'] ?? $today)); ?> &bullet; <?php echo esc_html($row_orders_text); ?>                                        </small>
+                                </div>
+                                <div class="dash_row_meta dash_booking_meta">
+                                    <span class="abp_tag dash_chip_total"><i class="fas fa-cube"></i> <?php echo esc_html(__('Booked', 'abp-rentalforge') . ' ' . $sold); ?></span>
+                                    <span class="dash_chip dash_chip_avail"><i class="fas fa-check-circle"></i> <?php /* translators: %d: available count */
+										echo esc_html(sprintf(__('Avail %d', 'abp-rentalforge'), $avail)); ?></span>
+                                    <span class="dash_chip dash_chip_reserve"><i class="fas fa-lock"></i> <?php /* translators: %d: reserved count */
+										echo esc_html(sprintf(__('Reserve %d', 'abp-rentalforge'), $reserve)); ?></span>
+                                    <span class="dash_chip"><i class="fas fa-money-bill-wave"></i> <?php /* translators: %s: rent amount */
+										echo esc_html(sprintf(__('Rent %s', 'abp-rentalforge'), $rent > 0 && function_exists('wc_price') ? wp_strip_all_tags(wc_price($rent)) : ($rent > 0 ? number_format_i18n($rent, 2) : 0))); ?></span>
+                                    <span class="dash_chip"><i class="fas fa-hand-holding-dollar"></i> <?php /* translators: %s: deposit amount */
+										echo esc_html(sprintf(__('Deposit %s', 'abp-rentalforge'), $deposit > 0 && function_exists('wc_price') ? wp_strip_all_tags(wc_price($deposit)) : ($deposit > 0 ? number_format_i18n($deposit, 2) : 0))); ?></span>
+                                </div>
                             </div>
-                            <div class="dash_row_meta dash_booking_meta">
-                                <span class="dash_chip dash_chip_total"><i class="fas fa-cube"></i> <?php /* translators: %d: booked count */
-	                                echo esc_html(sprintf(__('Booked %d', 'abp-rentalforge'), $sold)); ?></span>
-                                <span class="dash_chip dash_chip_avail"><i class="fas fa-check-circle"></i> <?php /* translators: %d: available count */
-									echo esc_html(sprintf(__('Avail %d', 'abp-rentalforge'), $avail)); ?></span>
-                                <span class="dash_chip dash_chip_reserve"><i class="fas fa-lock"></i> <?php /* translators: %d: reserved count */
-									echo esc_html(sprintf(__('Reserve %d', 'abp-rentalforge'), $reserve)); ?></span>
-                                <span class="dash_chip"><i class="fas fa-money-bill-wave"></i> <?php /* translators: %s: rent amount */
-									echo esc_html(sprintf(__('Rent %s', 'abp-rentalforge'), $rent > 0 && function_exists('wc_price') ? wp_strip_all_tags(wc_price($rent)) : ($rent > 0 ? number_format_i18n($rent, 2) : __('FREE', 'abp-rentalforge')))); ?></span>
-                                <span class="dash_chip"><i class="fas fa-hand-holding-dollar"></i> <?php /* translators: %s: deposit amount */
-									echo esc_html(sprintf(__('Deposit %s', 'abp-rentalforge'), $deposit > 0 && function_exists('wc_price') ? wp_strip_all_tags(wc_price($deposit)) : ($deposit > 0 ? number_format_i18n($deposit, 2) : __('FREE', 'abp-rentalforge')))); ?></span>
+                            <div class="dash_deliver_orders">
+								<?php foreach (($groups[$post_id] ?? array()) as $booking) {
+									$_post_id = (int)($booking['post_id'] ?? 0);
+									$order_id = (int)($booking['order_id'] ?? 0);
+									$book_item_id = (int)($booking['item_id'] ?? 0);
+									$book_status = (int)($booking['book_status'] ?? 0);
+									$start_time = $booking['start_time'] ?? '';
+									$end_time = $booking['end_time'] ?? '';
+									$status = $booking['order_status'] ?? '';
+									$name = $booking['billing_name'] ?? '';
+									$property_infos = json_decode($booking['property_info'] ?? '', true) ?: array();
+									$property_text = array();
+									$qty = 0;
+									if (is_array($property_infos)) {
+										foreach ($property_infos as $property_info) {
+											$p_qty = (int)($property_info['qty'] ?? 1);
+											$p_name = $property_info['name'] ?? '';
+											$qty += $p_qty;
+											if ($p_name !== '') {
+												$property_text[] = $p_name . ' x ' . $p_qty;
+											}
+										}
+									}
+									$price_info = json_decode($booking['price_info'] ?? '', true) ?: array();
+									$total = (float)($price_info['item_total'] ?? 0);
+									?>
+                                    <div class="dash_row dash_collect_row dash_deliver_row">
+                                        <div class="dash_order_main">
+                                            <h6 class="abp_gap_xs"><?php echo esc_html($name !== '' ? $name : __('Guest', 'abp-rentalforge')); ?> <span class="dash_oid">#<?php echo esc_html($order_id); ?></span></h6>
+                                            <small class="abp_color_muted_2_gap_xxs">
+                                                <i class="fas fa-cube"></i> <?php echo esc_html(!empty($property_text) ? implode(', ', $property_text) : __('No items', 'abp-rentalforge')); ?>
+                                                &bullet; <?php ABPRF_Layout::title($_post_id); ?>
+                                            </small>
+                                            <small class="abp_color_muted_2_gap_xxs">
+                                                <i class="fas fa-truck"></i>
+												<?php echo esc_html(ABPRF_Function::date_format($start_time)); ?>
+												<?php if ($end_time !== '') { ?>
+                                                    &mdash; <?php echo esc_html(ABPRF_Function::date_format($end_time)); ?>
+												<?php } ?>
+                                            </small>
+                                        </div>
+                                        <div class="dash_row_meta dash_booking_meta">
+                                            <span class="dash_pill <?php echo esc_attr($status); ?>"><?php echo esc_html(ABPRF_Layout::status_text($status)); ?></span>
+											<?php
+											$start_day = $start_time !== '' ? substr($start_time, 0, 10) : '';
+											if ($start_day !== '' && $start_day === current_time('Y-m-d')) {
+												$day_class = 'dash_chip_due';
+												$day_label = __('Due today', 'abp-rentalforge');
+											} elseif ($start_time !== '' && strtotime($start_time) < strtotime(current_time('Y-m-d H:i:s'))) {
+												$day_class = 'dash_chip_overdue';
+												$day_label = __('Overdue', 'abp-rentalforge');
+											} else {
+												$day_class = '';
+												$day_label = __('Upcoming', 'abp-rentalforge');
+											}
+											?>
+                                            <span class="dash_chip <?php echo esc_attr($day_class); ?>"><?php echo esc_html($day_label); ?></span>
+                                            <span class="dash_chip dash_chip_total"><?php echo esc_html('x' . $qty); ?></span>
+											<?php if ($total > 0) { ?>
+                                                <span class="dash_chip"><i class="fas fa-money-bill-wave"></i> <?php echo function_exists('wc_price') ? wp_kses_post(wc_price($total)) : esc_html(number_format_i18n($total, 2)); ?></span>
+											<?php } ?>
+											<?php if ($book_item_id > 0 && $book_status < 2) { ?>
+                                                <button type="button" class="_btn_light_theme_xs dash_book_status_btn" data-item="<?php echo esc_attr($book_item_id); ?>" data-status="2"><?php esc_html_e('Mark Delivered', 'abp-rentalforge'); ?></button>
+											<?php } else { ?>
+                                                <span class="dash_book_status_text"><?php echo esc_html(ABPRF_Layout::book_status_text($book_status)); ?></span>
+											<?php } ?>
+                                        </div>
+                                    </div>
+								<?php } ?>
                             </div>
                         </div>
-                        <div class="dash_deliver_orders">
-							<?php foreach (($groups[$post_id] ?? array()) as $delivery_booking) {
-								$this->delivery_order_row($delivery_booking);
-							} ?>
-                        </div>
-                    </div>
-				<?php } ?>
-            </div>
-            <div class="dash_booking_hint"><i class="fas fa-truck"></i> <?php esc_html_e('Use Mark Delivered when the item is handed over.', 'abp-rentalforge'); ?></div>
-            <div class="dash_empty dash_deliver_empty" style="display:none;">
-                <i class="fas fa-calendar-check"></i>
-                <p><?php esc_html_e('No deliveries scheduled for today.', 'abp-rentalforge'); ?></p>
-            </div>
-			<?php
-		}
-		private function delivery_order_row($booking): void {
-			$post_id = (int)($booking['post_id'] ?? 0);
-			$order_id = (int)($booking['order_id'] ?? 0);
-			$book_item_id = (int)($booking['item_id'] ?? 0);
-			$book_status = (int)($booking['book_status'] ?? 0);
-			$start_time = $booking['start_time'] ?? '';
-			$end_time = $booking['end_time'] ?? '';
-			$status = $booking['order_status'] ?? '';
-			$name = $booking['billing_name'] ?? '';
-			$property_infos = json_decode($booking['property_info'] ?? '', true) ?: array();
-			$property_text = array();
-			$qty = 0;
-			if (is_array($property_infos)) {
-				foreach ($property_infos as $property_info) {
-					$p_qty = (int)($property_info['qty'] ?? 1);
-					$p_name = $property_info['name'] ?? '';
-					$qty += $p_qty;
-					if ($p_name !== '') {
-						$property_text[] = $p_name . ' x ' . $p_qty;
-					}
-				}
-			}
-			$price_info = json_decode($booking['price_info'] ?? '', true) ?: array();
-			$total = (float)($price_info['item_total'] ?? 0);
-			?>
-            <div class="dash_row dash_collect_row dash_deliver_row">
-                <div class="dash_row_main">
-                    <h6 class="abp_gap_xs"><?php echo esc_html($name !== '' ? $name : __('Guest', 'abp-rentalforge')); ?> <span class="dash_oid">#<?php echo esc_html($order_id); ?></span></h6>
-                    <small>
-                        <i class="fas fa-cube"></i> <?php echo esc_html(!empty($property_text) ? implode(', ', $property_text) : __('No items', 'abp-rentalforge')); ?>
-                        &bullet; <?php ABPRF_Layout::title($post_id); ?>
-                    </small>
-                    <small>
-                        <i class="fas fa-truck"></i>
-						<?php echo esc_html(ABPRF_Function::date_format($start_time)); ?>
-						<?php if ($end_time !== '') { ?>
-                            &mdash; <?php echo esc_html(ABPRF_Function::date_format($end_time)); ?>
-						<?php } ?>
-                    </small>
-                </div>
-                <div class="dash_row_meta dash_booking_meta">
-                    <span class="dash_pill <?php echo esc_attr($status); ?>"><?php echo esc_html(ABPRF_Layout::status_text($status)); ?></span>
-					<?php
-					$start_day = $start_time !== '' ? substr($start_time, 0, 10) : '';
-					if ($start_day !== '' && $start_day === current_time('Y-m-d')) {
-						$day_class = 'dash_chip_due';
-						$day_label = __('Due today', 'abp-rentalforge');
-					} elseif ($start_time !== '' && strtotime($start_time) < strtotime(current_time('Y-m-d H:i:s'))) {
-						$day_class = 'dash_chip_overdue';
-						$day_label = __('Overdue', 'abp-rentalforge');
-					} else {
-						$day_class = '';
-						$day_label = __('Upcoming', 'abp-rentalforge');
-					}
-					?>
-                    <span class="dash_chip <?php echo esc_attr($day_class); ?>"><?php echo esc_html($day_label); ?></span>
-                    <span class="dash_chip dash_chip_total"><?php echo esc_html('x' . $qty); ?></span>
-					<?php if ($total > 0) { ?>
-                        <span class="dash_chip"><i class="fas fa-money-bill-wave"></i> <?php echo function_exists('wc_price') ? wp_kses_post(wc_price($total)) : esc_html(number_format_i18n($total, 2)); ?></span>
-					<?php } ?>
-					<?php if ($book_item_id > 0 && $book_status < 2) { ?>
-                        <button type="button" class="_btn_light_theme_xs dash_book_status_btn" data-item="<?php echo esc_attr($book_item_id); ?>" data-status="2"><?php esc_html_e('Mark Delivered', 'abp-rentalforge'); ?></button>
-					<?php } else { ?>
-                        <span class="dash_book_status_text"><?php echo esc_html(ABPRF_Layout::book_status_text($book_status)); ?></span>
 					<?php } ?>
                 </div>
-            </div>
-			<?php
+                <div class="dash_booking_hint"><i class="fas fa-truck"></i> <?php esc_html_e('Use Mark Delivered when the item is handed over.', 'abp-rentalforge'); ?></div>
+                <div class="dash_empty dash_deliver_empty" style="display:none;">
+                    <i class="fas fa-calendar-check"></i>
+                    <p><?php esc_html_e('No deliveries scheduled for today.', 'abp-rentalforge'); ?></p>
+                </div>
+			<?php }
 		}
 		private function today_collections(): void {
 			global $wpdb;
@@ -300,19 +461,6 @@ if (!class_exists('ABPRF_Dashboard')) {
 				$due = $wpdb->get_results($wpdb->prepare($sql, $params), ARRAY_A);
 				$due = is_array($due) ? $due : array();
 			}
-			?>
-            <div class="dash_card">
-                <div class="dash_card_head">
-                    <h4 class="abp"><i class="fas fa-box-open _color_theme"></i> <?php esc_html_e("Today's Collections", 'abp-rentalforge'); ?></h4>
-                    <a class="_btn_light_theme_xs" href="<?php echo esc_url(ABPRF_Function::build_url('orders')); ?>"><?php esc_html_e('View All', 'abp-rentalforge'); ?> <i class="fas fa-angle-right"></i></a>
-                </div>
-                <div class="dash_card_body dash_card_body_plain">
-					<?php $this->collection_order_rows($due); ?>
-                </div>
-            </div>
-			<?php
-		}
-		private function collection_order_rows($due): void {
 			$bookings = is_array($due) ? array_values($due) : array();
 			if (empty($bookings)) {
 				?>
@@ -321,201 +469,121 @@ if (!class_exists('ABPRF_Dashboard')) {
                     <p><?php esc_html_e('No collections pending.', 'abp-rentalforge'); ?></p>
                 </div>
 				<?php
-				return;
-			}
-			$now = current_time('Y-m-d H:i:s');
-			$items = 0;
-			$overdue_count = 0;
-			foreach ($bookings as $key => $booking) {
-				$property_infos = json_decode($booking['property_info'] ?? '', true) ?: array();
-				if (is_array($property_infos)) {
-					foreach ($property_infos as $property_info) {
-						$items += (int)($property_info['qty'] ?? 0);
-					}
-				}
-				$is_overdue = ($booking['end_time'] ?? '') !== '' && strtotime($booking['end_time']) < strtotime($now);
-				$bookings[$key]['_is_overdue'] = $is_overdue;
-				if ($is_overdue) {
-					$overdue_count++;
-				}
-			}
-			$count = count($bookings);
-			/* translators: %d: number of orders. */
-			$meta_orders = sprintf(_n('%d order', '%d orders', $count, 'abp-rentalforge'), $count);
-			/* translators: %d: number of items. */
-			$meta_items = sprintf(_n('%d item', '%d items', $items, 'abp-rentalforge'), $items);
-			/* translators: %d: number of overdue orders. */
-			$meta_overdue = $overdue_count > 0 ? sprintf(_n('%d overdue', '%d overdue', $overdue_count, 'abp-rentalforge'), $overdue_count) : '';
-			?>
-            <div class="dash_orders_meta"><?php echo esc_html($meta_orders); ?> &bullet; <?php echo esc_html($meta_items); ?><?php if ($meta_overdue !== '') { ?> &bullet; <?php echo esc_html($meta_overdue); ?><?php } ?></div>
-            <div class="dash_rows">
-				<?php foreach ($bookings as $booking) {
-					$is_overdue = !empty($booking['_is_overdue']);
-					$post_id = (int)($booking['post_id'] ?? 0);
-					$order_id = (int)($booking['order_id'] ?? 0);
-					$book_item_id = (int)($booking['item_id'] ?? 0);
-					$book_status = (int)($booking['book_status'] ?? 0);
-					$start_time = $booking['start_time'] ?? '';
-					$end_time = $booking['end_time'] ?? '';
-					$status = $booking['order_status'] ?? '';
-					$name = $booking['billing_name'] ?? '';
-					$is_overdue = !empty($booking['_is_overdue']);
+			} else {
+				$now = current_time('Y-m-d H:i:s');
+				$items = 0;
+				$overdue_count = 0;
+				foreach ($bookings as $key => $booking) {
 					$property_infos = json_decode($booking['property_info'] ?? '', true) ?: array();
-					$property_text = array();
-					$qty = 0;
 					if (is_array($property_infos)) {
 						foreach ($property_infos as $property_info) {
-							$p_qty = (int)($property_info['qty'] ?? 1);
-							$p_name = $property_info['name'] ?? '';
-							$qty += $p_qty;
-							if ($p_name !== '') {
-								$property_text[] = $p_name . ' x ' . $p_qty;
-							}
+							$items += (int)($property_info['qty'] ?? 0);
 						}
 					}
-					$price_info = json_decode($booking['price_info'] ?? '', true) ?: array();
-					$total = (float)($price_info['item_total'] ?? 0);
-					$deposit = (float)($price_info['deposit'] ?? 0);
-					?>
-                    <div class="dash_row dash_collect_row">
-                        <div class="dash_row_main">
-                            <h6 class="abp_gap_xs"><?php echo esc_html($name !== '' ? $name : __('Guest', 'abp-rentalforge')); ?> <span class="dash_oid">#<?php echo esc_html($order_id); ?></span></h6>
-                            <small>
-                                <i class="fas fa-cube"></i> <?php echo esc_html(!empty($property_text) ? implode(', ', $property_text) : __('No items', 'abp-rentalforge')); ?>
-                                &bullet; <?php ABPRF_Layout::title($post_id); ?>
-                            </small>
-                            <small>
-                                <i class="far fa-calendar-alt"></i>
-								<?php echo esc_html(ABPRF_Function::date_format($start_time)); ?>
-								<?php if ($end_time !== '') { ?>
-                                    &mdash; <?php echo esc_html(ABPRF_Function::date_format($end_time)); ?>
-								<?php } ?>
-                            </small>
-                        </div>
-                        <div class="dash_row_meta dash_booking_meta">
-                            <span class="dash_pill <?php echo esc_attr($status); ?>"><?php echo esc_html(ABPRF_Layout::status_text($status)); ?></span>
-							<?php if ($is_overdue) {
-								$late = ABPRF_Function::get_date_time_difference($end_time, $now, '');
-								$late_text = trim($late['text'] ?? '');
-								$late_text = preg_replace('/\s+\d+\s+Seconds?/i', '', (string)$late_text);
-								if ($late_text !== '') {
-									/* translators: %s: overdue duration. */
-									$overdue_label = sprintf(__('Overdue by %s', 'abp-rentalforge'), $late_text);
-								} else {
-									$overdue_label = __('Overdue', 'abp-rentalforge');
-								}
-								?>
-                                <span class="dash_chip dash_chip_overdue"><i class="fas fa-exclamation-triangle"></i> <?php echo esc_html($overdue_label); ?></span>
-							<?php } elseif ($end_time !== '' && substr($end_time, 0, 10) === current_time('Y-m-d')) { ?>
-                                <span class="dash_chip dash_chip_due"><?php esc_html_e('Due today', 'abp-rentalforge'); ?></span>
-							<?php } else { ?>
-                                <span class="dash_chip"><?php esc_html_e('Upcoming', 'abp-rentalforge'); ?></span>
-							<?php } ?>
-                            <span class="dash_chip dash_chip_total"><?php echo esc_html('x' . $qty); ?></span>
-							<?php if ($total > 0) { ?>
-                                <span class="dash_chip"><i class="fas fa-money-bill-wave"></i> <?php echo function_exists('wc_price') ? wp_kses_post(wc_price($total)) : esc_html(number_format_i18n($total, 2)); ?></span>
-							<?php } ?>
-							<?php if ($deposit > 0) { ?>
-                                <span class="dash_chip"><i class="fas fa-hand-holding-dollar"></i> <?php echo function_exists('wc_price') ? wp_kses_post(wc_price($deposit)) : esc_html(number_format_i18n($deposit, 2)); ?></span>
-							<?php } ?>
-							<?php if ($book_item_id > 0 && $book_status < 3) { ?>
-                                <button type="button" class="_btn_light_success_xs dash_book_status_btn" data-item="<?php echo esc_attr($book_item_id); ?>" data-status="3"><?php esc_html_e('Mark Received', 'abp-rentalforge'); ?></button>
-							<?php } else { ?>
-                                <span class="dash_book_status_text"><?php echo esc_html(ABPRF_Layout::book_status_text($book_status)); ?></span>
-							<?php } ?>
-                        </div>
-                    </div>
-				<?php } ?>
-            </div>
-            <div class="dash_booking_hint"><i class="fas fa-undo"></i> <?php esc_html_e('Use Mark Received when the item is returned.', 'abp-rentalforge'); ?></div>
-			<?php
-		}
-		private function quick_actions(): void {
-			$actions = array(
-				array('fas fa-toggle-on', __('ON/OFF Configuration', 'abp-rentalforge'), __('Enable & disable features', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'on_off']), 'warning'),
-				array('fas fa-calendar-days', __('Global Dates', 'abp-rentalforge'), __('Manage global dates', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'dates']), 'theme'),
-			);
-			if (ABPRF_Function::on_off('additional_info')) {
-				$actions[] = array('fas fa-list-check', __('Additional Services', 'abp-rentalforge'), __('Manage additional services', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'additional']), 'success');
-			}
-			if (ABPRF_Function::on_off('client_info')) {
-				$actions[] = array('fas fa-user', __('Client Form', 'abp-rentalforge'), __('Manage client form fields', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'client_form']), 'purple');
-			}
-			if (ABPRF_Function::on_off('location')) {
-				$actions[] = array('fas fa-map-marker-alt', __('Locations', 'abp-rentalforge'), __('Manage rental locations', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'location']), 'navy');
-			}
-			if (ABPRF_Function::on_off('category')) {
-				$actions[] = array('fas fa-folder', __('Categories', 'abp-rentalforge'), __('Manage rental categories', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'category']), 'theme');
-			}
-			if (ABPRF_Function::on_off('brand')) {
-				$actions[] = array('fas fa-tag', __('Brands', 'abp-rentalforge'), __('Manage rental brands', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'brand']), 'purple');
-			}
-			if (defined('ABPRF_DIR_PRO')) {
-				if (ABPRF_Function::on_off('partial_payment')) {
-					$actions[] = array('fas fa-hand-holding-dollar', __('Deposit Settings', 'abp-rentalforge'), __('Configure deposit system', 'abp-rentalforge'), ABPRF_Function::build_url('configuration', ['configuration' => 'discount']), 'success');
+					$is_overdue = ($booking['end_time'] ?? '') !== '' && strtotime($booking['end_time']) < strtotime($now);
+					$bookings[$key]['_is_overdue'] = $is_overdue;
+					if ($is_overdue) {
+						$overdue_count++;
+					}
 				}
+				$count = count($bookings);
+				/* translators: %d: number of orders. */
+				$meta_orders = sprintf(_n('%d order', '%d orders', $count, 'abp-rentalforge'), $count);
+				/* translators: %d: number of items. */
+				$meta_items = sprintf(_n('%d item', '%d items', $items, 'abp-rentalforge'), $items);
+				/* translators: %d: number of overdue orders. */
+				$meta_overdue = $overdue_count > 0 ? sprintf(_n('%d overdue', '%d overdue', $overdue_count, 'abp-rentalforge'), $overdue_count) : '';
+				?>
+                <div class="dash_order_meta"><?php echo esc_html($meta_orders); ?> &bullet; <?php echo esc_html($meta_items); ?><?php if ($meta_overdue !== '') { ?> &bullet; <?php echo esc_html($meta_overdue); ?><?php } ?></div>
+                <div class="dash_order_rows">
+					<?php foreach ($bookings as $booking) {
+						$post_id = (int)($booking['post_id'] ?? 0);
+						$order_id = (int)($booking['order_id'] ?? 0);
+						$book_item_id = (int)($booking['item_id'] ?? 0);
+						$book_status = (int)($booking['book_status'] ?? 0);
+						$start_time = $booking['start_time'] ?? '';
+						$end_time = $booking['end_time'] ?? '';
+						$status = $booking['order_status'] ?? '';
+						$name = $booking['billing_name'] ?? '';
+						$is_overdue = !empty($booking['_is_overdue']);
+						$property_infos = json_decode($booking['property_info'] ?? '', true) ?: array();
+						$property_text = array();
+						$qty = 0;
+						if (is_array($property_infos)) {
+							foreach ($property_infos as $property_info) {
+								$p_qty = (int)($property_info['qty'] ?? 1);
+								$p_name = $property_info['name'] ?? '';
+								$qty += $p_qty;
+								if ($p_name !== '') {
+									$property_text[] = $p_name . ' x ' . $p_qty;
+								}
+							}
+						}
+						$price_info = json_decode($booking['price_info'] ?? '', true) ?: array();
+						$total = (float)($price_info['item_total'] ?? 0);
+						$deposit = (float)($price_info['deposit'] ?? 0);
+						?>
+                        <div class="dash_row dash_collect_row">
+                            <div class="dash_order_main">
+                                <h6 class="abp_gap_xs"><?php echo esc_html($name !== '' ? $name : __('Guest', 'abp-rentalforge')); ?> <span class="dash_oid">#<?php echo esc_html($order_id); ?></span></h6>
+                                <small class="abp_color_muted_2_gap_xxs">
+                                    <i class="fas fa-cube"></i> <?php echo esc_html(!empty($property_text) ? implode(', ', $property_text) : __('No items', 'abp-rentalforge')); ?>
+                                    &bullet; <?php ABPRF_Layout::title($post_id); ?>
+                                </small>
+                                <small class="abp_color_muted_2_gap_xxs">
+                                    <i class="far fa-calendar-alt"></i>
+									<?php echo esc_html(ABPRF_Function::date_format($start_time)); ?>
+									<?php if ($end_time !== '') { ?>
+                                        &mdash; <?php echo esc_html(ABPRF_Function::date_format($end_time)); ?>
+									<?php } ?>
+                                </small>
+                            </div>
+                            <div class="dash_row_meta dash_booking_meta">
+                                <span class="dash_pill <?php echo esc_attr($status); ?>"><?php echo esc_html(ABPRF_Layout::status_text($status)); ?></span>
+								<?php if ($is_overdue) {
+									$late = ABPRF_Function::get_date_time_difference($end_time, $now, '');
+									$late_text = trim($late['text'] ?? '');
+									$late_text = preg_replace('/\s+\d+\s+Seconds?/i', '', (string)$late_text);
+									if ($late_text !== '') {
+										/* translators: %s: overdue duration. */
+										$overdue_label = sprintf(__('Overdue by %s', 'abp-rentalforge'), $late_text);
+									} else {
+										$overdue_label = __('Overdue', 'abp-rentalforge');
+									}
+									?>
+                                    <span class="dash_chip dash_chip_overdue"><i class="fas fa-exclamation-triangle"></i> <?php echo esc_html($overdue_label); ?></span>
+								<?php } elseif ($end_time !== '' && substr($end_time, 0, 10) === current_time('Y-m-d')) { ?>
+                                    <span class="dash_chip dash_chip_due"><?php esc_html_e('Due today', 'abp-rentalforge'); ?></span>
+								<?php } else { ?>
+                                    <span class="dash_chip"><?php esc_html_e('Upcoming', 'abp-rentalforge'); ?></span>
+								<?php } ?>
+                                <span class="dash_chip dash_chip_total"><?php echo esc_html('x' . $qty); ?></span>
+								<?php if ($total > 0) { ?>
+                                    <span class="dash_chip"><i class="fas fa-money-bill-wave"></i> <?php echo function_exists('wc_price') ? wp_kses_post(wc_price($total)) : esc_html(number_format_i18n($total, 2)); ?></span>
+								<?php } ?>
+								<?php if ($deposit > 0) { ?>
+                                    <span class="dash_chip"><i class="fas fa-hand-holding-dollar"></i> <?php echo function_exists('wc_price') ? wp_kses_post(wc_price($deposit)) : esc_html(number_format_i18n($deposit, 2)); ?></span>
+								<?php } ?>
+								<?php if ($book_item_id > 0 && $book_status < 3) { ?>
+                                    <button type="button" class="_btn_light_success_xs dash_book_status_btn" data-item="<?php echo esc_attr($book_item_id); ?>" data-status="3"><?php esc_html_e('Mark Received', 'abp-rentalforge'); ?></button>
+								<?php } else { ?>
+                                    <span class="dash_book_status_text"><?php echo esc_html(ABPRF_Layout::book_status_text($book_status)); ?></span>
+								<?php } ?>
+                            </div>
+                        </div>
+					<?php } ?>
+                </div>
+                <div class="dash_booking_hint"><i class="fas fa-undo"></i> <?php esc_html_e('Use Mark Received when the item is returned.', 'abp-rentalforge'); ?></div>
+				<?php
 			}
-			?>
-            <div class="dash_card">
-                <div class="dash_card_head">
-                    <h4><i class="fas fa-bolt"></i> <?php esc_html_e('Quick Actions', 'abp-rentalforge'); ?></h4>
-                </div>
-                <div class="dash_card_body">
-                    <div class="dash_action_grid">
-						<?php foreach ($actions as $action) { ?>
-                            <a class="dash_action" href="<?php echo esc_url($action[3]); ?>">
-                                <span class="dash_action_icon <?php echo esc_attr($action[4]); ?>"><i class="<?php echo esc_attr($action[0]); ?>"></i></span>
-                                <span class="dash_action_text">
-                                        <b><?php echo esc_html($action[1]); ?></b>
-                                        <small><?php echo esc_html($action[2]); ?></small>
-                                    </span>
-                                <i class="fas fa-angle-right dash_action_arrow"></i>
-                            </a>
-						<?php } ?>
-                    </div>
-                </div>
-            </div>
-			<?php
-		}
-		private function orders_summary(): void {
-			$last = ABPRF_Query::get_booking_query(array(), 10);
-			$today = ABPRF_Query::get_booking_query(array('order_date' => current_time('Y-m-d')));
-			?>
-            <div class="dash_card dash_orders_card">
-                <div class="dash_card_head ">
-                    <h4 class="abp_gap_xs"><i class="fas fa-receipt"></i> <?php esc_html_e('Recent Orders', 'abp-rentalforge'); ?></h4>
-                    <div class="_group_content">
-                        <button type="button" class="_btn_light_theme_xs abp_active dash_order_tab" data-dtab="recent"><i class="fas fa-list-ul"></i> <?php esc_html_e('Last 10 Orders', 'abp-rentalforge'); ?></button>
-                        <button type="button" class="_btn_light_theme_xs dash_order_tab" data-dtab="today"><i class="fas fa-calendar-day"></i> <?php esc_html_e("Today's Orders", 'abp-rentalforge'); ?></button>
-                    </div>
-                    <a class="dash_card_link" href="<?php echo esc_url(ABPRF_Function::build_url('orders')); ?>"><?php esc_html_e('All Orders', 'abp-rentalforge'); ?> <i class="fas fa-angle-right"></i></a>
-                </div>
-                <div class="dash_orders_body">
-                    <div class="dash_orders_pane abp_active" data-dpane="recent">
-                        <div class="dash_orders_meta"><?php echo esc_html(count($last)); ?><?php echo esc_html(_n('order', 'orders', count($last), 'abp-rentalforge')); ?></div>
-						<?php $this->order_table($last); ?>
-                    </div>
-                    <div class="dash_orders_pane" data-dpane="today">
-						<?php $this->today_orders_pane($today); ?>
-                    </div>
-                </div>
-            </div>
-			<?php
 		}
 		private function today_orders_pane($items): void {
 			$total = count($items);
-			$step = 10;
 			?>
-            <div class="dash_orders_meta"><?php echo esc_html($total); ?><?php echo esc_html(_n('order', 'orders', $total, 'abp-rentalforge')); ?></div>
-			<?php $this->order_table($items, $step); ?>
-			<?php if ($total > $step) { ?>
-                <div class="dash_pane_more">
-                    <button type="button" class="_btn_light_theme_xs dash_orders_loadmore" data-step="<?php echo esc_attr($step); ?>"><?php esc_html_e('Load More', 'abp-rentalforge'); ?></button>
-                </div>
-			<?php } ?>
-			<?php
+            <div class="dash_order_meta"><?php echo esc_html($total); ?>&nbsp;<?php echo esc_html(_n('order', 'orders', $total, 'abp-rentalforge')); ?></div>
+			<?php $this->order_table($items);
 		}
-		private function order_table($items, $limit = 0): void {
+		private function order_table($items): void {
 			$bookings = is_array($items) ? array_values($items) : array();
 			if (empty($bookings)) {
 				?>
@@ -523,81 +591,75 @@ if (!class_exists('ABPRF_Dashboard')) {
                     <i class="fas fa-file-invoice"></i>
                     <p><?php esc_html_e('No orders found.', 'abp-rentalforge'); ?></p>
                 </div>
-				<?php
-				return;
-			}
-			$total = 0;
-			?>
-            <div class="dash_rows">
-				<?php foreach ($bookings as $index => $booking) {
-					$order_id = (int)($booking['order_id'] ?? 0);
-					$post_id = (int)($booking['post_id'] ?? 0);
-					$start_time = $booking['start_time'] ?? '';
-					$end_time = $booking['end_time'] ?? '';
-					$status = $booking['order_status'] ?? '';
-					$book_status = (int)($booking['book_status'] ?? 0);
-					$name = $booking['billing_name'] ?? '';
-					$property_infos = json_decode($booking['property_info'] ?? '', true) ?: array();
-					$property_text = array();
-					$qty = 0;
-					if (is_array($property_infos)) {
-						foreach ($property_infos as $property_info) {
-							$p_qty = (int)($property_info['qty'] ?? 1);
-							$p_name = $property_info['name'] ?? '';
-							$qty += $p_qty;
-							if ($p_name !== '') {
-								$property_text[] = $p_name . ' x ' . $p_qty;
+			<?php } else { ?>
+                <div class="dash_order_rows">
+					<?php foreach ($bookings as $index => $booking) {
+						$order_id = (int)($booking['order_id'] ?? 0);
+						$post_id = (int)($booking['post_id'] ?? 0);
+						$start_time = $booking['start_time'] ?? '';
+						$end_time = $booking['end_time'] ?? '';
+						$status = $booking['order_status'] ?? '';
+						$book_status = (int)($booking['book_status'] ?? 0);
+						$name = $booking['billing_name'] ?? '';
+						$property_infos = json_decode($booking['property_info'] ?? '', true) ?: array();
+						$property_text = array();
+						$qty = 0;
+						if (is_array($property_infos)) {
+							foreach ($property_infos as $property_info) {
+								$p_qty = (int)($property_info['qty'] ?? 1);
+								$p_name = $property_info['name'] ?? '';
+								$qty += $p_qty;
+								if ($p_name !== '') {
+									$property_text[] = $p_name . ' x ' . $p_qty;
+								}
 							}
 						}
-					}
-					$price_info = json_decode($booking['price_info'] ?? '', true) ?: array();
-					$row_total = (float)($price_info['item_total'] ?? 0);
-					$total += $row_total;
-					$row_class = ($limit > 0 && $index >= $limit) ? 'dash_row_hidden' : '';
-					?>
-                    <div class="dash_row dash_collect_row <?php echo esc_attr($row_class); ?>">
-                        <div class="dash_row_main">
-                            <h6 class="abp_gap_xs"><?php echo esc_html($name !== '' ? $name : __('Guest', 'abp-rentalforge')); ?> <span class="dash_oid">#<?php echo esc_html($order_id); ?></span></h6>
-                            <small>
-                                <i class="fas fa-cube"></i> <?php echo esc_html(!empty($property_text) ? implode(', ', $property_text) : __('No items', 'abp-rentalforge')); ?>
-                                &bullet; <?php ABPRF_Layout::title($post_id); ?>
-                            </small>
-                            <small>
-                                <i class="far fa-calendar-alt"></i>
-								<?php
-								if (!empty($start_time)) {
-									echo esc_html(ABPRF_Function::date_format($start_time));
-									if (!empty($end_time)) {
-										echo ' &mdash; ' . esc_html(ABPRF_Function::date_format($end_time));
+						$price_info = json_decode($booking['price_info'] ?? '', true) ?: array();
+						$row_total = (float)($price_info['item_total'] ?? 0);
+						?>
+                        <div class="dash_row dash_collect_row">
+                            <div class="dash_order_main">
+                                <h6 class="abp_gap_xs"><?php echo esc_html($name !== '' ? $name : __('Guest', 'abp-rentalforge')); ?> <span class="dash_oid">#<?php echo esc_html($order_id); ?></span></h6>
+                                <small class="abp_color_muted_2_gap_xxs">
+                                    <i class="fas fa-cube"></i> <?php echo esc_html(!empty($property_text) ? implode(', ', $property_text) : __('No items', 'abp-rentalforge')); ?>
+                                    &bullet; <?php ABPRF_Layout::title($post_id); ?>
+                                </small>
+                                <small class="abp_color_muted_2_gap_xxs">
+                                    <i class="far fa-calendar-alt"></i>
+									<?php
+									if (!empty($start_time)) {
+										echo esc_html(ABPRF_Function::date_format($start_time));
+										if (!empty($end_time)) {
+											echo ' &mdash; ' . esc_html(ABPRF_Function::date_format($end_time));
+										}
+									} else {
+										echo '&mdash;';
 									}
-								} else {
-									echo '&mdash;';
-								}
-								?>
-                            </small>
+									?>
+                                </small>
+                            </div>
+                            <div class="dash_row_meta dash_booking_meta">
+                                <span class="dash_pill <?php echo esc_attr($status); ?>"><?php echo esc_html(ABPRF_Layout::status_text($status)); ?></span>
+                                <span class="dash_chip dash_book_status_chip"><i class="fas fa-clipboard-check"></i> <?php echo esc_html(ABPRF_Layout::book_status_text($book_status)); ?></span>
+                                <span class="dash_chip dash_chip_total"><?php echo esc_html('x' . $qty); ?></span>
+								<?php if ($row_total > 0) { ?>
+                                    <span class="dash_chip"><i class="fas fa-money-bill-wave"></i> <?php echo function_exists('wc_price') ? wp_kses_post(wc_price($row_total)) : esc_html(number_format_i18n($row_total, 2)); ?></span>
+								<?php } else { ?>
+                                    <span class="dash_chip"><?php esc_html_e('FREE', 'abp-rentalforge'); ?></span>
+								<?php } ?>
+								<?php $book_item_id = (int)($booking['item_id'] ?? 0);
+								if ($book_item_id > 0 && $book_status < 2) { ?>
+                                    <button type="button" class="_btn_light_theme_xs dash_book_status_btn" data-item="<?php echo esc_attr($book_item_id); ?>" data-status="2"><?php esc_html_e('Mark Delivered', 'abp-rentalforge'); ?></button>
+								<?php } elseif ($book_item_id > 0 && $book_status === 2) { ?>
+                                    <button type="button" class="_btn_light_success_xs dash_book_status_btn" data-item="<?php echo esc_attr($book_item_id); ?>" data-status="3"><?php esc_html_e('Mark Received', 'abp-rentalforge'); ?></button>
+								<?php } ?>
+                            </div>
                         </div>
-                        <div class="dash_row_meta dash_booking_meta">
-                            <span class="dash_pill <?php echo esc_attr($status); ?>"><?php echo esc_html(ABPRF_Layout::status_text($status)); ?></span>
-                            <span class="dash_chip dash_book_status_chip"><i class="fas fa-clipboard-check"></i> <?php echo esc_html(ABPRF_Layout::book_status_text($book_status)); ?></span>
-                            <span class="dash_chip dash_chip_total"><?php echo esc_html('x' . $qty); ?></span>
-							<?php if ($row_total > 0) { ?>
-                                <span class="dash_chip"><i class="fas fa-money-bill-wave"></i> <?php echo function_exists('wc_price') ? wp_kses_post(wc_price($row_total)) : esc_html(number_format_i18n($row_total, 2)); ?></span>
-							<?php } else { ?>
-                                <span class="dash_chip"><?php esc_html_e('FREE', 'abp-rentalforge'); ?></span>
-							<?php } ?>
-							<?php $book_item_id = (int)($booking['item_id'] ?? 0);
-							if ($book_item_id > 0 && $book_status < 2) { ?>
-                                <button type="button" class="_btn_light_theme_xs dash_book_status_btn" data-item="<?php echo esc_attr($book_item_id); ?>" data-status="2"><?php esc_html_e('Mark Delivered', 'abp-rentalforge'); ?></button>
-							<?php } elseif ($book_item_id > 0 && $book_status === 2) { ?>
-                                <button type="button" class="_btn_light_success_xs dash_book_status_btn" data-item="<?php echo esc_attr($book_item_id); ?>" data-status="3"><?php esc_html_e('Mark Received', 'abp-rentalforge'); ?></button>
-							<?php } ?>
-                        </div>
-                    </div>
-				<?php } ?>
-            </div>
-			<?php
+					<?php } ?>
+                </div>
+				<?php
+			}
 		}
-		//=============================//
 		public function booking_popup(): void {
 			if (!check_ajax_referer('abprf_admin_ajax_nonce', 'nonce', false) || !current_user_can('manage_options')) {
 				wp_send_json_error(['msg' => __('Invalid security token or Insufficient permissions.', 'abp-rentalforge'), 'type' => 'warn'], 403);
@@ -642,7 +704,6 @@ if (!class_exists('ABPRF_Dashboard')) {
 			$html = ob_get_clean();
 			wp_send_json_success(['html' => $html, 'msg' => esc_html__('Booking details loaded.', 'abp-rentalforge'), 'type' => 'success']);
 		}
-		//=============================//
 		public function update_book_status(): void {
 			if (!check_ajax_referer('abprf_admin_ajax_nonce', 'nonce', false) || !current_user_can('manage_options')) {
 				wp_send_json_error(['msg' => __('Invalid security token or Insufficient permissions.', 'abp-rentalforge'), 'type' => 'warn'], 403);
@@ -695,7 +756,6 @@ if (!class_exists('ABPRF_Dashboard')) {
 			/* translators: %s: new rent status label. */
 			wp_send_json_success(['msg' => sprintf(__('Status updated to %s.', 'abp-rentalforge'), $text), 'type' => 'success', 'book_status' => $book_status, 'book_status_text' => $text]);
 		}
-		//=============================//
 		private function today_bookings($post_id, $start_time): void {
 			$filters = array(
 				'post_id' => $post_id,
@@ -780,171 +840,8 @@ if (!class_exists('ABPRF_Dashboard')) {
             </div>
 			<?php
 		}
-		private function system_status($abprf_info, $label): void {
-			$total = (int)($abprf_info['total_post'] ?? 0);
-			$total_property = (int)($abprf_info['total_property'] ?? 0);
-			$dummy_total = count(get_posts([
-				'post_type' => ABPRF_Function::get_cpt(),
-				'meta_key' => 'dummy',
-				'meta_value' => 'on',
-				'posts_per_page' => -1,
-				'post_status' => 'any',
-				'fields' => 'ids',
-			]));
-			?>
-            <div class="dash_card">
-                <div class="dash_card_head">
-                    <h4 class="abp_gap_xs"><i class="fas fa-server"></i> <?php esc_html_e('System Status', 'abp-rentalforge'); ?></h4>
-                </div>
-                <div class="dash_card_body dash_card_body_plain">
-                    <div class="dash_kv_list">
-                        <div class="dash_kv">
-                            <span><?php esc_html_e('Plugin', 'abp-rentalforge'); ?></span>
-                            <b><?php echo esc_html(ABPRF_VERSION); ?></b>
-                        </div>
-                        <div class="dash_kv">
-                            <span><?php esc_html_e('WordPress', 'abp-rentalforge'); ?></span>
-                            <b><?php echo esc_html(get_bloginfo('version')); ?></b>
-                        </div>
-                        <div class="dash_kv">
-                            <span><?php esc_html_e('PHP', 'abp-rentalforge'); ?></span>
-                            <b><?php echo esc_html(phpversion()); ?></b>
-                        </div>
-                        <div class="dash_kv">
-                            <span><?php esc_html_e('WooCommerce', 'abp-rentalforge'); ?></span>
-							<?php if (defined('ABPRF_WC') && ABPRF_WC >= 2 && defined('WC_VERSION')) { ?>
-                                <b class="<?php echo esc_attr(version_compare(WC_VERSION, '8.0', '>') ? '' : 'dash_status_warn'); ?>"><?php echo esc_html(WC_VERSION); ?></b>
-							<?php } else { ?>
-                                <b class="dash_status_warn"><?php esc_html_e('Not active', 'abp-rentalforge'); ?></b>
-							<?php } ?>
-                        </div>
-						<?php if (defined('ABPRF_WC') && ABPRF_WC >= 2) {
-							$wc_name = get_option('woocommerce_email_from_name');
-							$wc_email = get_option('woocommerce_email_from_address');
-							if (!empty($wc_name)) { ?>
-                                <div class="dash_kv">
-                                    <span><?php esc_html_e('WC Name', 'abp-rentalforge'); ?></span>
-                                    <b><?php echo esc_html($wc_name); ?></b>
-                                </div>
-							<?php }
-							if (!empty($wc_email)) { ?>
-                                <div class="dash_kv">
-                                    <span><?php esc_html_e('WC Email', 'abp-rentalforge'); ?></span>
-                                    <b><?php echo esc_html($wc_email); ?></b>
-                                </div>
-							<?php }
-						} ?>
-                        <div class="dash_status_checklist">
-							<?php $this->checklist_item(__('WooCommerce Plugin', 'abp-rentalforge'), defined('ABPRF_WC') && ABPRF_WC >= 2, defined('ABPRF_WC') && ABPRF_WC == 1 ? 'wc_active' : 'wc_install_active'); ?>
-							<?php $this->checklist_item(__('Booking Page', 'abp-rentalforge'), (bool)ABPRF_Function::get_page_by_slug('rf_booking'), 'rf_booking'); ?>
-							<?php $this->checklist_item(
-							/* translators: %s: plugin label. */
-								sprintf(esc_html__('%s List Page', 'abp-rentalforge'), esc_html($label)),
-								(bool)ABPRF_Function::get_page_by_slug('rf_post'),
-								'rf_post'
-							); ?>
-							<?php $this->checklist_item(__('Property List Page', 'abp-rentalforge'), (bool)ABPRF_Function::get_page_by_slug('rf_property'), 'rf_property'); ?>
-							<?php $this->checklist_item(__('Gallery Page', 'abp-rentalforge'), (bool)ABPRF_Function::get_page_by_slug('rf_gallery'), 'rf_gallery'); ?>
-							<?php $this->checklist_item(__('First Post Added', 'abp-rentalforge'), $total > 0, 'add_new'); ?>
-							<?php do_action('abprf_add_tools'); ?>
-                            <div class="dash_kv">
-                                    <span class="dash_status_item is_todo">
-                                        <i class="far fa-circle"></i>
-                                        <?php esc_html_e('Number of Posts', 'abp-rentalforge'); ?>
-                                    </span>
-                                <b class="dash_status_ready"><?php echo esc_html($total); ?></b>
-                            </div>
-                            <div class="dash_kv">
-                                    <span class="dash_status_item <?php echo esc_attr($total_property > 0 ? 'is_done' : 'is_todo'); ?>">
-                                        <i class="<?php echo esc_attr($total_property > 0 ? 'fas fa-check-circle' : 'far fa-circle'); ?>"></i>
-                                        <?php esc_html_e('Number of Properties', 'abp-rentalforge'); ?>
-                                    </span>
-                                <b class="<?php echo esc_attr($total_property > 0 ? 'dash_status_ready' : 'dash_status_warn'); ?>"><?php echo esc_html($total_property); ?></b>
-                            </div>
-                            <div class="dash_kv">
-                                    <span class="dash_status_item is_todo">
-                                        <i class="fas fa-magic"></i>
-                                        <?php esc_html_e('Dummy Import', 'abp-rentalforge'); ?>
-	                                    <?php if ($dummy_total > 0) { ?>
-                                            <b><?php echo esc_html($dummy_total); ?></b>
-	                                    <?php } ?>
-                                    </span>
-                                <span class="dash_status_actions">
-                                        <?php if ($dummy_total > 0) { ?>
-                                            <button class="dash_status_fix remove_dummy" type="button"><?php esc_html_e('Remove Dummy Data', 'abp-rentalforge'); ?></button>
-                                        <?php } ?>
-                                        <button class="dash_status_fix import_dummy" type="button"><?php esc_html_e('Add New Dummy Post', 'abp-rentalforge'); ?></button>
-                                    </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-			<?php
-		}
-		private function checklist_item($label, $done, $fix_type = ''): void {
-			?>
-            <div class="dash_kv">
-                    <span class="dash_status_item <?php echo esc_attr($done ? 'is_done' : 'is_todo'); ?>">
-                        <i class="<?php echo esc_attr($done ? 'fas fa-check-circle' : 'far fa-circle'); ?>"></i>
-                        <?php echo esc_html($label); ?>
-                    </span>
-				<?php if ($done) { ?>
-                    <b class="dash_status_ready"><?php esc_html_e('Ready', 'abp-rentalforge'); ?></b>
-				<?php } elseif ($fix_type === 'add_new') { ?>
-                    <a class="dash_status_fix" href="<?php echo esc_url(admin_url('post-new.php?post_type=' . ABPRF_Function::get_cpt())); ?>"><?php esc_html_e('Fix', 'abp-rentalforge'); ?></a>
-				<?php } elseif (in_array($fix_type, array('wc_active', 'wc_install_active'), true)) { ?>
-                    <button class="dash_status_fix" onclick="abprf_wc_config('<?php echo esc_attr($fix_type); ?>', this)" type="button">
-						<?php echo esc_html($fix_type === 'wc_active' ? __('Active Now', 'abp-rentalforge') : __('Install & Activate', 'abp-rentalforge')); ?>
-                    </button>
-				<?php } elseif (!empty($fix_type)) { ?>
-                    <button class="dash_status_fix create_page" data-page_type="<?php echo esc_attr($fix_type); ?>" type="button"><?php esc_html_e('Fix', 'abp-rentalforge'); ?></button>
-				<?php } ?>
-            </div>
-			<?php
-		}
-		private function content_breakdown($abprf_info): void {
-			$rows = array(
-				array('publish', __('Published', 'abp-rentalforge'), (int)($abprf_info['total_publish'] ?? 0)),
-				array('draft', __('Draft', 'abp-rentalforge'), (int)($abprf_info['total_draft'] ?? 0)),
-				array('private', __('Private', 'abp-rentalforge'), (int)($abprf_info['total_private'] ?? 0)),
-				array('trash', __('Trash', 'abp-rentalforge'), (int)($abprf_info['total_trash'] ?? 0)),
-			);
-			$sum = 0;
-			foreach ($rows as $row) {
-				$sum += $row[2];
-			}
-			?>
-            <div class="dash_card">
-                <div class="dash_card_head">
-                    <h4><i class="fas fa-layer-group"></i> <?php esc_html_e('Content Breakdown', 'abp-rentalforge'); ?></h4>
-                </div>
-                <div class="dash_card_body">
-                    <div class="dash_bar">
-						<?php foreach ($rows as $row) {
-							$width = $sum > 0 ? (int)round(($row[2] / $sum) * 100) : 0;
-							if ($row[2] > 0 && $width < 1) {
-								$width = 1;
-							}
-							?>
-                            <span class="<?php echo esc_attr($row[0]); ?>" style="width:<?php echo esc_attr($width); ?>%;" title="<?php echo esc_attr($row[1] . ': ' . $row[2]); ?>"></span>
-						<?php } ?>
-                    </div>
-                    <ul class="dash_legend">
-						<?php foreach ($rows as $row) { ?>
-                            <li>
-                                <span class="dash_dot <?php echo esc_attr($row[0]); ?>"></span>
-								<?php echo esc_html($row[1]); ?>
-                                <b><?php echo esc_html($row[2]); ?></b>
-                            </li>
-						<?php } ?>
-                    </ul>
-                </div>
-            </div>
-			<?php
-		}
-		//=============================//
 		public static function kpi_data(): array {
+			$data = array('revenue' => 0, 'rented' => 0, 'today' => 0);
 			$cache_key = 'abprf_dashboard_kpi';
 			$cached = wp_cache_get($cache_key, 'abprf_dashboard');
 			if (is_array($cached)) {
@@ -952,7 +849,6 @@ if (!class_exists('ABPRF_Dashboard')) {
 			}
 			global $wpdb;
 			$table_name = $wpdb->prefix . 'abprf_orders';
-			$data = array('revenue' => 0, 'rented' => 0, 'today' => 0);
 			$statuses = array_filter(array_map('sanitize_text_field', explode(',', (string)ABPRF_Function::booking_status())));
 			if (!empty($statuses) && current($statuses) !== 'all') {
 				$placeholders = implode(',', array_fill(0, count($statuses), '%s'));
@@ -980,7 +876,6 @@ if (!class_exists('ABPRF_Dashboard')) {
 			wp_cache_set($cache_key, $data, 'abprf_dashboard');
 			return $data;
 		}
-		//=============================//
 		public static function booking_meta($post_id, $start_time): array {
 			$post_id = (int)$post_id;
 			$total = 0;
@@ -1028,7 +923,6 @@ if (!class_exists('ABPRF_Dashboard')) {
 				'order_count' => (int)$order_count,
 			);
 		}
-		//=============================//
 		private static function property_stock($property): array {
 			$stock = array('qty' => 0, 'reserve' => 0);
 			if (!is_array($property)) {
@@ -1062,115 +956,6 @@ if (!class_exists('ABPRF_Dashboard')) {
 				$stock['reserve'] = (int)($info['reserve'] ?? 0);
 			}
 			return $stock;
-		}
-		//=============================//
-		public function wc_config(): void {
-			if (!check_ajax_referer('abprf_admin_ajax_nonce', 'nonce', false) || !current_user_can('manage_options')) {
-				wp_send_json_error(['msg' => __('Invalid security token or Insufficient permissions.', 'abp-rentalforge'), 'type' => 'warn'], 403);
-			}
-			$post_val = fn($key, $default = '') => isset($_POST[$key]) ? sanitize_text_field(wp_unslash($_POST[$key])) : $default;
-			$page_type = $post_val('type');
-			if ($page_type == 'wc_install_active') {
-				include_once(ABSPATH . 'wp-admin/includes/plugin-install.php');
-				include_once(ABSPATH . 'wp-admin/includes/file.php');
-				include_once(ABSPATH . 'wp-admin/includes/misc.php');
-				include_once(ABSPATH . 'wp-admin/includes/class-wp-upgrader.php');
-				$plugin = 'woocommerce';
-				$api = plugins_api('plugin_information', array(
-					'slug' => $plugin,
-					'fields' => array(
-						'short_description' => false,
-						'sections' => false,
-						'requires' => false,
-						'rating' => false,
-						'ratings' => false,
-						'downloaded' => false,
-						'last_updated' => false,
-						'added' => false,
-						'tags' => false,
-						'compatibility' => false,
-						'homepage' => false,
-						'donate_link' => false,
-					),
-				));
-				if (is_wp_error($api)) {
-					wp_send_json_error(['html' => '', 'msg' => $api->get_error_message()]);
-				}
-				$title = 'title';
-				$url = 'url';
-				$nonce = 'nonce';
-				$woocommerce_plugin = new Plugin_Upgrader(new Plugin_Installer_Skin(compact('title', 'url', 'nonce', 'plugin', 'api')));
-				$installed = $woocommerce_plugin->install($api->download_link);
-				if (is_wp_error($installed)) {
-					wp_send_json_error(['msg' => $installed->get_error_message(), 'type' => 'warn']);
-				}
-				$activated = activate_plugin('woocommerce/woocommerce.php');
-				if (is_wp_error($activated)) {
-					wp_send_json_error(['msg' => $activated->get_error_message(), 'type' => 'warn']);
-				}
-				wp_send_json_success(['msg' => esc_html__('WooCommerce installed and activated successfully!', 'abp-rentalforge'), 'type' => 'success'], 200);
-			}
-			if ($page_type == 'wc_active') {
-				if (defined('ABPRF_WC') && ABPRF_WC == 1) {
-					$activated = activate_plugin('woocommerce/woocommerce.php');
-					if (is_wp_error($activated)) {
-						wp_send_json_error(['msg' => $activated->get_error_message(), 'type' => 'warn']);
-					}
-					wp_send_json_success(['msg' => esc_html__('WooCommerce activated successfully!', 'abp-rentalforge'), 'type' => 'success'], 200);
-				}
-			}
-			wp_send_json_error(['msg' => esc_html__('WooCommerce is either not installed or already active.', 'abp-rentalforge'), 'type' => 'warn'], 403);
-		}
-		//=============================//
-		public function create_page(): void {
-			if (!check_ajax_referer('abprf_admin_ajax_nonce', 'nonce', false)) {
-				wp_send_json_error(['info_type' => 'warn', 'msg' => __('Invalid security token.', 'abp-rentalforge')], 403);
-			}
-			if (!current_user_can('manage_options')) {
-				wp_send_json_error(['info_type' => 'warn', 'msg' => __('Insufficient permissions.', 'abp-rentalforge')], 403);
-			}
-			$post_val = fn($key, $default = '') => isset($_POST[$key]) ? sanitize_text_field(wp_unslash($_POST[$key])) : $default;
-			$page_type = $post_val('type');
-			if (!empty($page_type)) {
-				if (!ABPRF_Function::get_page_by_slug($page_type)) {
-					$label = ABPRF_Function::label();
-					$short_code = '';
-					if ($page_type == 'rf_booking') {
-						$label = __('Booking', 'abp-rentalforge');
-						$short_code = '[abprf-booking]';
-					}
-					if ($page_type == 'rf_post') {
-						$short_code = '[abprf-post]';
-					}
-					if ($page_type == 'rf_property') {
-						$label = __('Property', 'abp-rentalforge');
-						$short_code = '[abprf-property]';
-					}
-					if ($page_type == 'rf_gallery') {
-						$label = __('Gallery', 'abp-rentalforge');
-						$short_code = '[abprf-gallery]';
-					}
-					$page = array(
-						'post_type' => 'page',
-						'post_name' => $page_type,
-						'post_title' => $label,
-						'post_content' => $short_code,
-						'post_status' => 'publish',
-					);
-					$post_id = wp_insert_post($page);
-					if (is_wp_error($post_id) || 0 === $post_id) {
-						wp_send_json_error(['info_type' => 'warn', 'msg' => esc_html__('Failed to create page.', 'abp-rentalforge')]);
-					}
-					flush_rewrite_rules();
-					/* translators: %s: Custom rental item type label (e.g., Vehicle, Equipment, Property) */
-					$translated_format = esc_html__('%s Page Created successfully.....', 'abp-rentalforge');
-					$msg = sprintf($translated_format, $label);
-					wp_send_json_success(['info_type' => 'success', 'msg' => $msg]);
-				}
-				wp_send_json_error(['info_type' => 'warn', 'msg' => esc_html__('Page already exists.', 'abp-rentalforge')]);
-			} else {
-				wp_send_json_error(['info_type' => 'warn', 'msg' => esc_html__('Something Wrong...!', 'abp-rentalforge')]);
-			}
 		}
 	}
 	new ABPRF_Dashboard();

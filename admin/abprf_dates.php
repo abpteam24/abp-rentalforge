@@ -1,325 +1,335 @@
 <?php
-	if ( ! defined( 'ABSPATH' ) ) {
-		exit; // Exit if accessed directly
-	}
-	if ( ! class_exists( 'ABPRF_Dates' ) ) {
-		class ABPRF_Dates {
-			public function __construct() {
-				add_action( 'abprf_global_dates', array( $this, 'global_dates' ) );
-				add_action( 'abprf_post_content', array( $this, 'post_content_dates' ) );
-				add_filter( 'abprf_get_date_array', array( $this, 'get_date_array' ) );
-				add_action( 'wp_ajax_abprf_save_dates', array( $this, 'save_global_date' ) );
-			}
-			public function global_dates(): void {
-				$date_infos = ABPRF_Function::get_option( 'abprf_dates' );
-				?>
-                <form class="save_dates" method="post" action="">
-                    <h4 class="abp_gap_xs">🗓️<?php esc_html_e( 'Global Date Configuration', 'abp-rentalforge' ); ?></h4>
-					<?php ABPRF_Layout::info_text( 'abprf_dates' ); ?>
-                    <div class="_divider_xs"></div>
-					<?php $this->date_time_format( $date_infos );
-						$this->date_content( $date_infos ); ?>
-                    <div class="_divider_xs"></div>
-                    <button type="submit" class="_btn_theme"><?php ABPRF_Static::svg('save'); esc_html_e( 'Save Date Configuration', 'abp-rentalforge' ); ?></button>
-                </form>
-				<?php
-			}
-			public function post_content_dates( $post_infos ): void {
-				$date_infos          = $post_infos['abprf_dates'] ?? [];
-				$active_global_dates = $post_infos['active_global_dates'] ?? 'on';
-				?>
-                <div class="tab_item" data-tabs="#abprf_dates">
-                    <h4 class="abp_color_theme_gap_xs">🗓️ <?php esc_html_e( 'Date Configuration', 'abp-rentalforge' ); ?></h4>
-                    <div class="_divider_xs"></div>
-                    <div class="group_setting">
-                        <div class="setting_item">
-                            <div class="_fa_center">
-								<?php ABPRF_Layout::switch_checkbox( 'active_global_dates', $active_global_dates ); ?>
-                                <span class="_fs_label_mar_l_xs"><?php esc_html_e( 'Use Global Date Configuration?', 'abp-rentalforge' ); ?></span>
-                            </div>
-                            <div class="_divider_xs"></div>
-							<?php ABPRF_Layout::info_text( 'active_global_dates' ); ?>
-                        </div>
-                    </div>
-                    <div class="<?php echo esc_attr( $active_global_dates == 'off' ? 'abp_active' : '' ); ?>" data-collapse="#active_global_dates">
-						<?php $this->date_content( $date_infos ); ?>
-                    </div>
+if (!defined('ABSPATH')) {
+	exit; // Exit if accessed directly
+}
+if (!class_exists('ABPRF_Dates')) {
+	class ABPRF_Dates {
+		public function __construct() {
+			add_action('abprf_global_dates', array($this, 'global_dates'));
+			add_action('abprf_post_content', array($this, 'post_content_dates'));
+			add_filter('abprf_get_date_array', array($this, 'get_date_array'));
+			add_action('wp_ajax_abprf_save_global_dates', array($this, 'save_global_date'));
+		}
+		public function global_dates(): void {
+			$date_infos = ABPRF_Function::get_option('abprf_dates');
+			?>
+            <div class="abp_form">
+                <div class="_fj_between">
+                    <h4 class="abp_color_theme_gap_xs"><?php ABPRF_Static::svg('date_2'); ?><?php esc_html_e('Global Date Configuration', 'abp-rentalforge'); ?></h4>
+					<?php ABPRF_Layout::button_global_save('global_dates', __('Save Date Configuration', 'abp-rentalforge')); ?>
                 </div>
-				<?php
-			}
-			public function date_content( $date_infos ): void {
-				//echo '<pre>';print_r($date_rule_array);echo '</pre>';
-				?>
-                <div class="_mar_t_xs group_setting"><?php
-				$this->operation_time_slot( $date_infos );
-				$this->buffer_time( $date_infos );
-				$this->date_type( $date_infos );
-				$this->advance_day( $date_infos );
-				$this->specific_date_settings( $date_infos );
-				$this->operation_date( $date_infos );
-				$this->periodic_after( $date_infos );
-				?></div><?php
-				$this->special_on_off_dates( $date_infos );
-			}
-			//=============================//
-			public function date_time_format( $date_infos = [] ): void {
-				$format_array = ABPRF_Layout::array_date_format();
-				$date_format  = $date_infos['date_format'] ?? 'D d M , yy';
-				$time_format  = $date_infos['time_format'] ?? ABPRF_Time_Format;
-				?>
+				<?php ABPRF_Layout::info_text('abprf_dates'); ?>
+                <div class="_divider_xs"></div>
+                <div class="group_setting">
+					<?php $this->date_time_format($date_infos);
+					$this->date_content($date_infos); ?>
+                </div>
+            </div>
+			<?php
+		}
+		public function post_content_dates($post_infos): void {
+			$date_infos = $post_infos['abprf_dates'] ?? [];
+			$active_global_dates = $post_infos['active_global_dates'] ?? 'on';
+			?>
+            <div class="tab_item" data-tabs="#abprf_dates">
+                <h5 class="abp_color_theme_gap_xs"><span>🗓️ </span><?php esc_html_e('Date Configuration', 'abp-rentalforge'); ?></h5>
+                <div class="_divider_xs"></div>
                 <div class="group_setting">
                     <div class="setting_item">
-                        <label class="_f_wrap_fj_between_fa_center">
-                            <span><?php esc_html_e( 'Date Format', 'abp-rentalforge' ); ?></span>
-							<?php if ( sizeof( $format_array ) > 0 ) { ?>
-                                <select class="_form_control " name="date_format">
-									<?php foreach ( $format_array as $key => $format ) { ?>
-                                        <option value="<?php echo esc_attr( $key ); ?>" <?php echo esc_attr( $date_format == $key ? 'selected' : '' ); ?>><?php echo esc_html( $format ); ?></option>
-									<?php } ?>
-                                </select>
-							<?php } ?>
-                        </label>
-                        <div class="_divider_xs"></div>
-						<?php ABPRF_Layout::info_text( 'date_format' ); ?>
-                    </div>
-                    <div class="setting_item">
-                        <label class="_f_equal_f_wrap">
-                            <span><?php esc_html_e( 'Time Format', 'abp-rentalforge' ); ?></span>
-                            <input type="text" class="_form_control" name="time_format" placeholder="<?php echo esc_attr( ABPRF_Time_Format ); ?>" value="<?php echo esc_attr( $time_format ); ?>"/>
-                        </label>
-                        <div class="_divider_xs"></div>
-						<?php ABPRF_Layout::info_text( 'time_format' ); ?>
-                    </div>
-                </div>
-				<?php
-			}
-			public function operation_time_slot( $date_infos = [] ): void {
-				$operation_time_start = $date_infos['operation_time_start'] ?? '';
-				$operation_time_end   = $date_infos['operation_time_end'] ?? '';
-				$time_slot_length     = $date_infos['time_slot_length'] ?? 60;
-				?>
-                <div class="setting_item">
-                    <div class="_f_wrap_fj_between_fa_center">
-                        <span class="_mar_r_xs_fs_label"><?php esc_html_e( 'Operation Time(optional)', 'abp-rentalforge' ); ?></span>
-                        <div class="_group_content">
-							<?php ABPRF_Layout::input_time( 'operation_time_start', $operation_time_start );
-								ABPRF_Layout::input_time( 'operation_time_end', $operation_time_end ); ?>
+                        <div class="_fa_center">
+							<?php ABPRF_Layout::switch_checkbox('active_global_dates', $active_global_dates); ?>
+                            <span class="_fs_label_mar_l_xs"><?php esc_html_e('Use Global Date Configuration?', 'abp-rentalforge'); ?></span>
                         </div>
+                        <div class="_divider_xxs"></div>
+						<?php ABPRF_Layout::info_text('active_global_dates'); ?>
                     </div>
-                    <label class="_f_equal_f_wrap">
-                        <span><?php esc_html_e( 'Time Slot length in Min', 'abp-rentalforge' ); ?></span>
-                        <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="time_slot_length" placeholder="Ex:30" value="<?php echo esc_attr( $time_slot_length ); ?>"/>
-                    </label>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'operation_time' ); ?>
-					<?php ABPRF_Layout::info_text( 'time_slot_length' ); ?>
                 </div>
-				<?php
-			}
-			public function buffer_time( $date_infos = [] ): void {
-				$buffer_time_before = $date_infos['sale_close_before'] ?? 0;
-				$buffer_time_after  = $date_infos['sale_close_after'] ?? 0;
-				?>
-                <div class="setting_item">
-                    <label class="_f_equal_f_wrap">
-                        <span><?php esc_html_e( 'Before Buffer time in MIN (Optional)', 'abp-rentalforge' ); ?></span>
-                        <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="sale_close_before" placeholder="Ex: 15" value="<?php echo esc_attr( $buffer_time_before ); ?>"/>
-                    </label>
-                    <label class="_f_equal_f_wrap">
-                        <span><?php esc_html_e( 'After Buffer time in MIN (Optional)', 'abp-rentalforge' ); ?></span>
-                        <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="sale_close_after" placeholder="Ex: 15" value="<?php echo esc_attr( $buffer_time_after ); ?>"/>
-                    </label>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'sale_close_after' ); ?>
-					<?php ABPRF_Layout::info_text( 'sale_close_before' ); ?>
-                </div>
-				<?php
-			}
-			public function date_type( $date_infos = [] ): void {
-				$date_type = ( $date_infos['date_type'] ?? null ) ?: 'periodic_date';
-				?>
-                <div class="setting_item">
-                    <div class=" _fj_between">
-                        <h5 class="abp"><?php esc_html_e( 'Operational Date Type', 'abp-rentalforge' ); ?><sup class="_color_required">*</sup></h5>
-                        <div class="custom_radio">
-                            <input type="hidden" class="_form_control" name="date_type" value="<?php echo esc_attr( $date_type ); ?>"/>
-                            <div class="radio_item">
-                                <button type="button" class="_btn_light_info_xs <?php echo esc_attr( $date_type == 'specific_date' ? 'abp_active' : '' ); ?>" data-close-target="#specific_date" data-radio="specific_date" data-open-icon="far fa-check-circle" data-close-icon="far fa-circle">
-                                    <span data-icon class="<?php echo esc_attr( $date_type == 'specific_date' ? 'far fa-check-circle' : 'far fa-circle' ); ?>"></span><?php esc_html_e( 'Specific Dates', 'abp-rentalforge' ); ?>
-                                </button>
-                            </div>
-                            <div class="radio_item">
-                                <button type="button" class="_btn_light_info_xs <?php echo esc_attr( $date_type == 'periodic_date' ? 'abp_active' : '' ); ?>" data-close-target="#periodic_date" data-radio="periodic_date" data-open-icon="far fa-check-circle" data-close-icon="far fa-circle">
-                                    <span data-icon class="<?php echo esc_attr( $date_type == 'periodic_date' ? 'far fa-check-circle' : 'far fa-circle' ); ?>"></span><?php esc_html_e( 'Periodic Dates', 'abp-rentalforge' ); ?>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'date_type' ); ?>
-                </div>
-				<?php
-			}
-			public function advance_day( $date_infos = [] ): void {
-				$advance_date_number = $date_infos['advance_date_number'] ?? 28;
-				?>
-                <div class="setting_item">
-                    <label class="_f_equal_f_wrap">
-                        <span><?php esc_html_e( 'Number of advance booking date', 'abp-rentalforge' ); ?></span>
-                        <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="advance_date_number" placeholder="Ex: 28" value="<?php echo esc_attr( $advance_date_number ); ?>"/>
-                    </label>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'advance_date_number' ); ?>
-                </div>
-				<?php
-			}
-			public function operation_date( $date_infos = [] ): void {
-				$date_type  = ( $date_infos['date_type'] ?? null ) ?: 'periodic_date';
-				$start_date = $date_infos['periodic_start_date'] ?? '';
-				$end_date   = $date_infos['periodic_end_date'] ?? '';
-				?>
-                <div class="setting_item <?php echo esc_attr( $date_type == 'periodic_date' ? 'abp_active' : '' ); ?>" data-close="#periodic_date">
-                    <div class="_f_wrap_fj_between_fa_center">
-                        <span class="_mar_r_xs_fs_label"><?php esc_html_e( 'Property Rent From (Optional)', 'abp-rentalforge' ); ?></span>
-						<?php ABPRF_Layout::input_date( 'periodic_start_date', $start_date ); ?>
-                    </div>
-                    <div class="_f_wrap_fj_between_fa_center">
-                        <span class="_mar_r_xs_fs_label"><?php esc_html_e( 'Property Rent To (Optional)', 'abp-rentalforge' ); ?></span>
-						<?php ABPRF_Layout::input_date( 'periodic_end_date', $end_date ); ?>
-                    </div>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'periodic_start_date' ); ?>
-					<?php ABPRF_Layout::info_text( 'periodic_end_date' ); ?>
-                </div>
-				<?php
-			}
-			public function periodic_after( $date_infos = [] ): void {
-				$date_type      = ( $date_infos['date_type'] ?? null ) ?: 'periodic_date';
-				$periodic_after = $date_infos['periodic_after'] ?? 1;
-				?>
-                <div class="setting_item <?php echo esc_attr( $date_type == 'periodic_date' ? 'abp_active' : '' ); ?>" data-close="#periodic_date">
-                    <label class="_f_wrap_fj_between_fa_center">
-                        <span><?php esc_html_e( 'Periodic after', 'abp-rentalforge' ); ?></span>
-                        <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="periodic_after" placeholder="Ex: 5" value="<?php echo esc_attr( $periodic_after ); ?>"/>
-                    </label>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'periodic_after' ); ?>
-                </div>
-				<?php
-			}
-			public function special_on_off_dates( $date_infos = [] ): void {
-				$date_type       = ( $date_infos['date_type'] ?? null ) ?: 'periodic_date';
-				$date_rule       = $date_infos['date_rule'] ?? '';
-				$date_rule_array = $date_rule ? explode( ',', $date_rule ) : [];
-				$date_rules      = ABPRF_Layout::date_option_rules();
-				?>
-                <div class="<?php echo esc_attr( $date_type == 'periodic_date' ? 'abp_active' : '' ); ?>" data-close="#periodic_date">
+                <div class="<?php echo esc_attr($active_global_dates == 'off' ? 'abp_active' : ''); ?>" data-collapse="#active_global_dates">
                     <div class="group_setting _mar_t_xs">
-                        <div class="setting_item full_width">
-                            <div class="_fj_between _mar_t_xs">
-                                <h5 class="abp_color_theme"><?php esc_html_e( 'Special On/Off Date Time(optional)', 'abp-rentalforge' ); ?></h5>
-                                <div class="custom_checkbox _group_content">
-                                    <input type="hidden" name="date_rule" value="<?php echo esc_attr( $date_rule ); ?>"/>
-									<?php foreach ( $date_rules as $key => $rule ) { ?>
-                                        <div class="checkbox_item _min_100">
-                                            <button type="button" class="_btn_light_info_xs <?php echo esc_attr( in_array( $key, $date_rule_array ) ? 'abp_active' : '' ); ?>" data-collapse-target="#<?php echo esc_attr( $key ); ?>" data-checked="<?php echo esc_attr( $key ); ?>" data-open-icon="fa-check-square" data-close-icon="fa-square">
-                                                <span data-icon class="far <?php echo esc_attr( in_array( $key, $date_rule_array ) ? 'far fa-check-square' : 'fa-square' ); ?>"></span><?php echo esc_html( $rule ); ?>
-                                            </button>
-                                        </div>
-									<?php } ?>
-                                </div>
-                            </div>
-                            <div class="_divider_xs"></div>
-							<?php ABPRF_Layout::info_text( 'date_rule' ); ?>
-                        </div>
-						<?php
-							$this->weekend( $date_infos );
-							$this->off_dates( $date_infos );
-							$this->off_date_range( $date_infos );
-							$this->special_on( $date_infos );
-							$this->day_wise_time( $date_infos ); ?>
+						<?php $this->date_content($date_infos); ?>
                     </div>
                 </div>
-				<?php
-			}
-			public function weekend( $date_infos = [] ): void {
-				$date_rule       = $date_infos['date_rule'] ?? '';
-				$date_rule_array = $date_rule ? explode( ',', $date_rule ) : [];
-				$weekend         = $date_infos['weekend'] ?? '';
-				$off_day_array   = $weekend ? explode( ',', $weekend ) : [];
-				$days            = ABPRF_Layout::week_day(); ?>
-                <div class="setting_item full_width <?php echo esc_attr( in_array( 'weekend', $date_rule_array ) ? 'abp_active' : '' ); ?> " data-collapse="#weekend">
+            </div>
+			<?php
+		}
+		public function date_content($date_infos): void {
+			$this->operation_time_slot($date_infos);
+			$this->buffer_time($date_infos);
+			$this->date_type($date_infos);
+			$this->advance_day($date_infos);
+			$this->specific_date_settings($date_infos);
+			$this->operation_date($date_infos);
+			$this->periodic_after($date_infos);
+			$this->special_on_off_dates($date_infos);
+		}
+		//=============================//
+		public function date_time_format($date_infos = []): void {
+			$format_array = ABPRF_Layout::array_date_format();
+			$date_format = $date_infos['date_format'] ?? 'D d M , yy';
+			$time_format = $date_infos['time_format'] ?? ABPRF_Time_Format;
+			?>
+            <div class="setting_item">
+                <label class="_fj_between">
+                    <span><?php esc_html_e('Date Format', 'abp-rentalforge'); ?></span>
+					<?php if (sizeof($format_array) > 0) { ?>
+                        <select class="_form_control " name="date_format">
+							<?php foreach ($format_array as $key => $format) { ?>
+                                <option value="<?php echo esc_attr($key); ?>" <?php echo esc_attr($date_format == $key ? 'selected' : ''); ?>><?php echo esc_html($format); ?></option>
+							<?php } ?>
+                        </select>
+					<?php } ?>
+                </label>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('date_format'); ?>
+            </div>
+            <div class="setting_item">
+                <label class="_fj_between">
+                    <span><?php esc_html_e('Time Format', 'abp-rentalforge'); ?></span>
+                    <input type="text" class="_form_control" name="time_format" placeholder="<?php echo esc_attr(ABPRF_Time_Format); ?>" value="<?php echo esc_attr($time_format); ?>"/>
+                </label>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('time_format'); ?>
+            </div>
+			<?php
+		}
+		public function operation_time_slot($date_infos = []): void {
+			$operation_time_start = $date_infos['operation_time_start'] ?? '';
+			$operation_time_end = $date_infos['operation_time_end'] ?? '';
+			$time_slot_length = $date_infos['time_slot_length'] ?? 60;
+			?>
+            <div class="setting_item">
+                <div class="_f_wrap_fj_between_fa_center">
+                    <span class="_mar_r_xs_fs_label"><?php esc_html_e('Time(optional)', 'abp-rentalforge'); ?></span>
+                    <div class="_group_content">
+						<?php ABPRF_Layout::input_time('operation_time_start', $operation_time_start);
+						ABPRF_Layout::input_time('operation_time_end', $operation_time_end); ?>
+                    </div>
+                </div>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('operation_time'); ?>
+            </div>
+            <div class="setting_item">
+                <label class="_f_equal_f_wrap">
+                    <span><?php esc_html_e('Time Slot length in Min', 'abp-rentalforge'); ?></span>
+                    <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="time_slot_length" placeholder="Ex:30" value="<?php echo esc_attr($time_slot_length); ?>"/>
+                </label>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('time_slot_length'); ?>
+            </div>
+			<?php
+		}
+		public function buffer_time($date_infos = []): void {
+			$buffer_time_before = $date_infos['sale_close_before'] ?? 0;
+			$buffer_time_after = $date_infos['sale_close_after'] ?? 0;
+			?>
+            <div class="setting_item">
+                <label class="_f_equal_f_wrap">
+                    <span><?php esc_html_e('Before Buffer time (Optional)', 'abp-rentalforge'); ?></span>
+                    <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="sale_close_before" placeholder="Ex: 15" value="<?php echo esc_attr($buffer_time_before); ?>"/>
+                </label>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('sale_close_after'); ?>
+            </div>
+            <div class="setting_item">
+                <label class="_f_equal_f_wrap">
+                    <span><?php esc_html_e('After Buffer time (Optional)', 'abp-rentalforge'); ?></span>
+                    <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="sale_close_after" placeholder="Ex: 15" value="<?php echo esc_attr($buffer_time_after); ?>"/>
+                </label>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('sale_close_before'); ?>
+            </div>
+			<?php
+		}
+		public function date_type($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			?>
+            <div class="setting_item">
+                <div class=" _fj_between">
+                    <h6 class="abp"><?php esc_html_e('Date Type', 'abp-rentalforge'); ?><sup class="_color_required">*</sup></h6>
+                    <div class="custom_radio">
+                        <input type="hidden" class="_form_control" name="date_type" value="<?php echo esc_attr($date_type); ?>"/>
+                        <div class="radio_item">
+                            <button type="button" class="_btn_light_info_xs <?php echo esc_attr($date_type == 'specific_date' ? 'abp_active' : ''); ?>" data-close-target="#specific_date" data-radio="specific_date" data-open-icon="far fa-check-circle" data-close-icon="far fa-circle">
+                                <span data-icon class="<?php echo esc_attr($date_type == 'specific_date' ? 'far fa-check-circle' : 'far fa-circle'); ?>"></span><?php esc_html_e('Specific Dates', 'abp-rentalforge'); ?>
+                            </button>
+                        </div>
+                        <div class="radio_item">
+                            <button type="button" class="_btn_light_info_xs <?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close-target="#periodic_date" data-radio="periodic_date" data-open-icon="far fa-check-circle" data-close-icon="far fa-circle">
+                                <span data-icon class="<?php echo esc_attr($date_type == 'periodic_date' ? 'far fa-check-circle' : 'far fa-circle'); ?>"></span><?php esc_html_e('Periodic Dates', 'abp-rentalforge'); ?>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('date_type'); ?>
+            </div>
+			<?php
+		}
+		public function advance_day($date_infos = []): void {
+			$advance_date_number = $date_infos['advance_date_number'] ?? 28;
+			?>
+            <div class="setting_item">
+                <label class="_fj_between">
+                    <span><?php esc_html_e('Advance booking date', 'abp-rentalforge'); ?></span>
+                    <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="advance_date_number" placeholder="Ex: 28" value="<?php echo esc_attr($advance_date_number); ?>"/>
+                </label>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('advance_date_number'); ?>
+            </div>
+			<?php
+		}
+		public function operation_date($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			$start_date = $date_infos['periodic_start_date'] ?? '';
+			$end_date = $date_infos['periodic_end_date'] ?? '';
+			?>
+            <div class="setting_item <?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close="#periodic_date">
+                <div class="_f_wrap_fj_between_fa_center">
+                    <span class="_mar_r_xs_fs_label"><?php esc_html_e('Rent From (Optional)', 'abp-rentalforge'); ?></span>
+					<?php ABPRF_Layout::input_date('periodic_start_date', $start_date); ?>
+                </div>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('periodic_start_date'); ?>
+            </div>
+            <div class="setting_item <?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close="#periodic_date">
+                <div class="_f_wrap_fj_between_fa_center">
+                    <span class="_mar_r_xs_fs_label"><?php esc_html_e('Rent To (Optional)', 'abp-rentalforge'); ?></span>
+					<?php ABPRF_Layout::input_date('periodic_end_date', $end_date); ?>
+                </div>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('periodic_end_date'); ?>
+            </div>
+			<?php
+		}
+		public function periodic_after($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			$periodic_after = $date_infos['periodic_after'] ?? 1;
+			?>
+            <div class="setting_item <?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close="#periodic_date">
+                <label class="_f_wrap_fj_between_fa_center">
+                    <span><?php esc_html_e('Periodic after', 'abp-rentalforge'); ?></span>
+                    <input type="number" pattern="[0-9]*" step="1" class="_form_control validation_number" name="periodic_after" placeholder="Ex: 5" value="<?php echo esc_attr($periodic_after); ?>"/>
+                </label>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('periodic_after'); ?>
+            </div>
+			<?php
+		}
+		public function special_on_off_dates($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			$date_rule = $date_infos['date_rule'] ?? '';
+			$date_rule_array = $date_rule ? explode(',', $date_rule) : [];
+			$date_rules = ABPRF_Layout::date_option_rules();
+			?>
+            <div class="setting_item full_width <?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close="#periodic_date">
+                <div class="_fj_between">
+                    <h6 class="abp_color_theme"><?php esc_html_e('Special On/Off Date Time(optional)', 'abp-rentalforge'); ?></h6>
+                    <div class="custom_checkbox">
+                        <input type="hidden" name="date_rule" value="<?php echo esc_attr($date_rule); ?>"/>
+						<?php foreach ($date_rules as $key => $rule) { ?>
+                            <div class="checkbox_item _min_100">
+                                <button type="button" class="_btn_light_info_xs <?php echo esc_attr(in_array($key, $date_rule_array) ? 'abp_active' : ''); ?>" data-collapse-target="#<?php echo esc_attr($key); ?>" data-checked="<?php echo esc_attr($key); ?>" data-open-icon="fa-check-square" data-close-icon="fa-square">
+                                    <span data-icon class="far <?php echo esc_attr(in_array($key, $date_rule_array) ? 'far fa-check-square' : 'fa-square'); ?>"></span><?php echo esc_html($rule); ?>
+                                </button>
+                            </div>
+						<?php } ?>
+                    </div>
+                </div>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('date_rule'); ?>
+            </div>
+			<?php $this->weekend($date_infos);
+			$this->off_dates($date_infos);
+			$this->off_date_range($date_infos);
+			$this->special_on($date_infos);
+			$this->day_wise_time($date_infos);
+		}
+		public function weekend($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			$date_rule = $date_infos['date_rule'] ?? '';
+			$date_rule_array = $date_rule ? explode(',', $date_rule) : [];
+			$weekend = $date_infos['weekend'] ?? '';
+			$off_day_array = $weekend ? explode(',', $weekend) : [];
+			$days = ABPRF_Layout::week_day(); ?>
+            <div class="setting_item full_width <?php echo esc_attr(in_array('weekend', $date_rule_array) ? 'abp_active' : ''); ?> " data-collapse="#weekend">
+                <div class="<?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close="#periodic_date">
                     <div class="_f_wrap_fj_between_fa_center">
-                        <span class="abp_label"><?php esc_html_e( 'Weekend(optional)', 'abp-rentalforge' ); ?></span>
-                        <div class="custom_checkbox _group_content">
-                            <input type="hidden" name="weekend" value="<?php echo esc_attr( $weekend ); ?>"/>
-							<?php foreach ( $days as $key => $day ) { ?>
+                        <span class="abp_label"><?php esc_html_e('Weekend(optional)', 'abp-rentalforge'); ?></span>
+                        <div class="custom_checkbox">
+                            <input type="hidden" name="weekend" value="<?php echo esc_attr($weekend); ?>"/>
+							<?php foreach ($days as $key => $day) { ?>
                                 <div class="checkbox_item _min_100">
-                                    <button type="button" class="_btn_light_info_xs <?php echo esc_attr( in_array( $key, $off_day_array ) ? 'abp_active' : '' ); ?>" data-checked="<?php echo esc_attr( $key ); ?>" data-open-icon="far fa-check-square" data-close-icon="far fa-square">
-                                        <span data-icon class="<?php echo esc_attr( in_array( $key, $off_day_array ) ? 'far fa-check-square' : 'far fa-square' ); ?>"></span><?php echo esc_html( $day ); ?>
+                                    <button type="button" class="_btn_light_info_xs <?php echo esc_attr(in_array($key, $off_day_array) ? 'abp_active' : ''); ?>" data-checked="<?php echo esc_attr($key); ?>" data-open-icon="far fa-check-square" data-close-icon="far fa-square">
+                                        <span data-icon class="<?php echo esc_attr(in_array($key, $off_day_array) ? 'far fa-check-square' : 'far fa-square'); ?>"></span><?php echo esc_html($day); ?>
                                     </button>
                                 </div>
 							<?php } ?>
                         </div>
                     </div>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'weekend' ); ?>
+                    <div class="_divider_xxs"></div>
+					<?php ABPRF_Layout::info_text('weekend'); ?>
                 </div>
-				<?php
-			}
-			public function off_dates( $date_infos = [] ): void {
-				$date_rule          = $date_infos['date_rule'] ?? '';
-				$date_rule_array    = $date_rule ? explode( ',', $date_rule ) : [];
-				$specific_off_dates = $date_infos['specific_off_dates'] ?? [];
-				?>
-                <div class="setting_item full_width <?php echo esc_attr( in_array( 'specific_of_date', $date_rule_array ) ? 'abp_active' : '' ); ?>" data-collapse="#specific_of_date">
+            </div>
+			<?php
+		}
+		public function off_dates($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			$date_rule = $date_infos['date_rule'] ?? '';
+			$date_rule_array = $date_rule ? explode(',', $date_rule) : [];
+			$specific_off_dates = $date_infos['specific_off_dates'] ?? [];
+			?>
+            <div class="setting_item <?php echo esc_attr(in_array('specific_of_date', $date_rule_array) ? 'abp_active' : ''); ?>" data-collapse="#specific_of_date">
+                <div class="<?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close="#periodic_date">
                     <div class="configuration_content">
                         <div class="_fj_between_fa_conter">
-                            <span class="abp_label"><?php esc_html_e( 'Specific Off Dates(optional)', 'abp-rentalforge' ); ?></span>
-							<?php ABPRF_Layout::button_add_xs( __( 'Add Specific Off Date', 'abp-rentalforge' ) ); ?>
+                            <span class="abp_label"><?php esc_html_e('Specific Off Dates(optional)', 'abp-rentalforge'); ?></span>
+							<?php ABPRF_Layout::button_add_xs(__('Add Specific Off Date', 'abp-rentalforge')); ?>
                         </div>
-                        <div class="insertable_area sortable_area _f_wrap_gap_xs">
+                        <div class="insertable_area sortable_area _fc_gap_xxs_mar_t_xxs">
 							<?php
-								if ( sizeof( $specific_off_dates ) ) {
-									foreach ( $specific_off_dates as $specific_date ) {
-										if ( $specific_date ) {
-											$this->date_item( 'specific_off_dates[]', $specific_date );
-										}
+							if (sizeof($specific_off_dates)) {
+								foreach ($specific_off_dates as $specific_date) {
+									if ($specific_date) {
+										$this->date_item('specific_off_dates[]', $specific_date);
 									}
 								}
+							}
 							?>
                         </div>
                         <div class="abp_hidden">
                             <div class="hidden_content">
-								<?php $this->date_item( 'specific_off_dates[]' ); ?>
+								<?php $this->date_item('specific_off_dates[]'); ?>
                             </div>
                         </div>
                     </div>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'specific_off_dates' ); ?>
+                    <div class="_divider_xxs"></div>
+					<?php ABPRF_Layout::info_text('specific_off_dates'); ?>
                 </div>
-				<?php
-			}
-			public function off_date_range( $date_infos = [] ): void {
-				$date_rule       = $date_infos['date_rule'] ?? '';
-				$date_rule_array = $date_rule ? explode( ',', $date_rule ) : [];
-				$off_date_range  = $date_infos['off_date_range'] ?? [];
-				?>
-                <div class="setting_item full_width <?php echo esc_attr( in_array( 'off_date_range', $date_rule_array ) ? 'abp_active' : '' ); ?>" data-collapse="#off_date_range">
+            </div>
+			<?php
+		}
+		public function off_date_range($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			$date_rule = $date_infos['date_rule'] ?? '';
+			$date_rule_array = $date_rule ? explode(',', $date_rule) : [];
+			$off_date_range = $date_infos['off_date_range'] ?? [];
+			?>
+            <div class="setting_item <?php echo esc_attr(in_array('off_date_range', $date_rule_array) ? 'abp_active' : ''); ?>" data-collapse="#off_date_range">
+                <div class="  <?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close="#periodic_date">
                     <div class="configuration_content">
                         <div class="_fj_between_fa_conter">
-                            <span class="abp_label"><?php esc_html_e( 'Off Date Range(optional)', 'abp-rentalforge' ); ?></span>
-							<?php ABPRF_Layout::button_add_xs( __( 'Add Off Date Range', 'abp-rentalforge' ) ); ?>
+                            <span class="abp_label"><?php esc_html_e('Off Date Range(optional)', 'abp-rentalforge'); ?></span>
+							<?php ABPRF_Layout::button_add_xs(__('Add Off Date Range', 'abp-rentalforge')); ?>
                         </div>
-                        <div class="insertable_area sortable_area _f_wrap_gap_xs_w">
+                        <div class="insertable_area sortable_area _fc_gap_xxs_mar_t_xxs">
 							<?php
-								if ( sizeof( $off_date_range ) ) {
-									foreach ( $off_date_range as $specific_date ) {
-										if ( sizeof( $specific_date ) > 0 && $specific_date['from'] && $specific_date['to'] ) {
-											$this->off_day_range( $specific_date['from'], $specific_date['to'] );
-										}
+							if (sizeof($off_date_range)) {
+								foreach ($off_date_range as $specific_date) {
+									if (sizeof($specific_date) > 0 && $specific_date['from'] && $specific_date['to']) {
+										$this->off_day_range($specific_date['from'], $specific_date['to']);
 									}
 								}
+							}
 							?>
                         </div>
                         <div class="abp_hidden">
@@ -328,267 +338,256 @@
                             </div>
                         </div>
                     </div>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'off_date_range' ); ?>
+                    <div class="_divider_xxs"></div>
+					<?php ABPRF_Layout::info_text('off_date_range'); ?>
                 </div>
-				<?php
-			}
-			public function special_on( $date_infos = [] ): void {
-				$date_rule       = $date_infos['date_rule'] ?? '';
-				$date_rule_array = $date_rule ? explode( ',', $date_rule ) : [];
-				$special_dates   = $date_infos['special_on_dates'] ?? [];
-				//echo '<pre>';print_r($special_dates);echo '</pre>';
-				?>
-                <div class="setting_item full_width  <?php echo esc_attr( in_array( 'special_on_dates', $date_rule_array ) ? 'abp_active' : '' ); ?>" data-collapse="#special_on_dates">
-                    <div class="configuration_content">
-                        <div class="_fj_between_fa_conter">
-                            <span class="abp_label"><?php esc_html_e( 'Special On Dates (optional)', 'abp-rentalforge' ); ?></span>
-							<?php ABPRF_Layout::button_add_xs( __( 'Add Special On Dates', 'abp-rentalforge' ) ); ?>
-                        </div>
-                        <div class="insertable_area sortable_area _f_wrap_gap_xs">
-							<?php
-								if ( sizeof( $special_dates ) ) {
-									foreach ( $special_dates as $specific_date ) {
-										if ( $specific_date && is_array( $specific_date ) ) {
-											$this->special_on_date_item( $specific_date );
-										}
-									}
+            </div>
+			<?php
+		}
+		public function special_on($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			$date_rule = $date_infos['date_rule'] ?? '';
+			$date_rule_array = $date_rule ? explode(',', $date_rule) : [];
+			$special_dates = $date_infos['special_on_dates'] ?? [];
+			//echo '<pre>';print_r($special_dates);echo '</pre>';
+			?>
+            <div class="setting_item  configuration_content <?php echo esc_attr(in_array('special_on_dates', $date_rule_array) ? 'abp_active' : ''); ?>" data-collapse="#special_on_dates">
+                <div class="<?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close="#periodic_date">
+                    <div class="_fj_between_fa_conter">
+                        <span class="abp_label"><?php esc_html_e('Special On Dates (optional)', 'abp-rentalforge'); ?></span>
+						<?php ABPRF_Layout::button_add_xs(__('Add Special On Dates', 'abp-rentalforge')); ?>
+                    </div>
+                    <div class="insertable_area sortable_area _fc_gap_xxs_mar_t_xxs">
+						<?php
+						if (sizeof($special_dates)) {
+							foreach ($special_dates as $specific_date) {
+								if ($specific_date && is_array($specific_date)) {
+									$this->special_on_date_item($specific_date);
 								}
-							?>
-                        </div>
-                        <div class="abp_hidden">
-                            <div class="hidden_content">
-								<?php $this->special_on_date_item(); ?>
-                            </div>
+							}
+						}
+						?>
+                    </div>
+                    <div class="abp_hidden">
+                        <div class="hidden_content">
+							<?php $this->special_on_date_item(); ?>
                         </div>
                     </div>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'special_on_dates' ); ?>
+                    <div class="_divider_xxs"></div>
+					<?php ABPRF_Layout::info_text('special_on_dates'); ?>
                 </div>
-				<?php
-			}
-			public function day_wise_time( $date_infos = [] ): void {
-				$date_rule       = $date_infos['date_rule'] ?? '';
-				$date_rule_array = $date_rule ? explode( ',', $date_rule ) : [];
-				$operation_times = (array) ( $date_infos['day_wise_time'] ?? [] );
-				$days            = ABPRF_Layout::week_day();
-				?>
-                <div class="setting_item full_width  <?php echo esc_attr( in_array( 'day_wise_time', $date_rule_array ) ? 'abp_active' : '' ); ?>" data-collapse="#day_wise_time">
-                    <div class="_f_wrap_f_equal_f_gap_xxs">
-                        <span class="_fs_label_min_500_max_600"><?php esc_html_e( 'Operation Time day Wise(Optional) ', 'abp-rentalforge' ); ?></span>
-						<?php foreach ( $days as $key => $day ) {
-							$times = $operation_times[ $key ] ?? [];
+            </div>
+			<?php
+		}
+		public function day_wise_time($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			$date_rule = $date_infos['date_rule'] ?? '';
+			$date_rule_array = $date_rule ? explode(',', $date_rule) : [];
+			$operation_times = (array)($date_infos['day_wise_time'] ?? []);
+			$days = ABPRF_Layout::week_day();
+			?>
+            <div class="setting_item full_width  <?php echo esc_attr(in_array('day_wise_time', $date_rule_array) ? 'abp_active' : ''); ?>" data-collapse="#day_wise_time">
+                <div class="<?php echo esc_attr($date_type == 'periodic_date' ? 'abp_active' : ''); ?>" data-close="#periodic_date">
+                    <div class="_f_wrap_f_equal_gap_xxs">
+                        <span class="_fs_label_min_500_max_600"><?php esc_html_e('Operation Time day Wise(Optional) ', 'abp-rentalforge'); ?></span>
+						<?php foreach ($days as $key => $day) {
+							$times = $operation_times[$key] ?? [];
 							$start = $times['start'] ?? '';
-							$end   = $times['end'] ?? '';
+							$end = $times['end'] ?? '';
 							?>
                             <div class="_fj_between_fa_center_min_500_max_600">
-                                <span class="abp_label"><?php echo esc_html( $day ); ?></span>
+                                <span class="abp_label"><?php echo esc_html($day); ?></span>
                                 <div class="_group_content">
-									<?php ABPRF_Layout::input_time( $key . '_time_start', $start );
-										ABPRF_Layout::input_time( $key . '_time_end', $end ); ?>
+									<?php ABPRF_Layout::input_time($key . '_time_start', $start);
+									ABPRF_Layout::input_time($key . '_time_end', $end); ?>
                                 </div>
                             </div>
 						<?php } ?>
                     </div>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'day_wise_time' ); ?>
+                    <div class="_divider_xxs"></div>
+					<?php ABPRF_Layout::info_text('day_wise_time'); ?>
                 </div>
-				<?php
-			}
-			public function off_day_range( $from_date = '', $to_date = '' ): void {
-				?>
-                <div class="delete_area">
-                    <div class="_all_center">
-                        <div class="_group_content">
-							<?php
-								ABPRF_Layout::button_sort();
-								ABPRF_Layout::input_date( 'abprf_off_from[]', $from_date );
-								ABPRF_Layout::input_date( 'abprf_off_to[]', $to_date );
-								ABPRF_Layout::button_delete();
-							?>
-                        </div>
-                    </div>
-                </div>
-				<?php
-			}
-			public function date_item( $name, $date = '' ): void {
-				?>
-                <div class="delete_area ">
-                    <div class="_all_center">
-                        <div class="_group_content">
-							<?php
-								ABPRF_Layout::button_sort();
-								ABPRF_Layout::input_date( $name, $date );
-								ABPRF_Layout::button_delete();
-							?>
-                        </div>
-                    </div>
-                </div>
-				<?php
-			}
-			public function specific_date_settings( $date_infos = [] ): void {
-				$date_type      = ( $date_infos['date_type'] ?? null ) ?: 'periodic_date';
-				$specific_dates = $date_infos['specific_dates'] ?? [];
-				?>
-                <div class="setting_item full_width  <?php echo esc_attr( $date_type == 'specific_date' ? 'abp_active' : '' ); ?>" data-close="#specific_date">
-                    <div class="_f_wrap_fj_between">
-                        <span class="abp_label"><?php esc_html_e( 'Specific Dates & Operation Times', 'abp-rentalforge' ); ?></span>
-                        <div class="configuration_content">
-                            <div class="insertable_area sortable_area">
-								<?php
-									if ( sizeof( $specific_dates ) ) {
-										foreach ( $specific_dates as $specific_date ) {
-											if ( ! empty( $specific_date ) && is_array( $specific_date ) ) {
-												$this->specific_date_item( $specific_date );
-											}
-										}
-									}
-								?>
-                            </div>
-							<?php ABPRF_Layout::button_add_xs( __( 'Add Specific Date', 'abp-rentalforge' ) ); ?>
-                            <div class="abp_hidden">
-                                <div class="hidden_content">
-									<?php $this->specific_date_item(); ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="_divider_xs"></div>
-					<?php ABPRF_Layout::info_text( 'specific_dates' ); ?>
-                </div>
-				<?php
-			}
-			public function specific_date_item( $specific_date = [] ): void {
-				$date       = $specific_date['date'] ?? '';
-				$time_start = $specific_date['start'] ?? '';
-				$time_end   = $specific_date['end'] ?? '';
-				?>
-                <div class="delete_area ">
-                    <div class="_all_center">
-                        <div class="_group_content">
-							<?php
-								ABPRF_Layout::button_sort();
-								ABPRF_Layout::input_date( 'specific_dates[]', $date );
-								ABPRF_Layout::input_time( 'specific_time_start[]', $time_start );
-								ABPRF_Layout::input_time( 'specific_time_end[]', $time_end );
-								ABPRF_Layout::button_delete(); ?>
-                        </div>
-                    </div>
-                    <div class="_divider_xs"></div>
-                </div>
-				<?php
-			}
-			public function special_on_date_item( $specific_date = [] ): void {
-				$date       = $specific_date['date'] ?? '';
-				$time_start = $specific_date['start'] ?? '';
-				$time_end   = $specific_date['end'] ?? '';
-				?>
-                <div class="delete_area ">
-                    <div class="_all_center">
-                        <div class="_group_content">
-							<?php
-								ABPRF_Layout::button_sort();
-								ABPRF_Layout::input_date( 'special_on_dates[]', $date );
-								ABPRF_Layout::input_time( 'special_on_time_start[]', $time_start );
-								ABPRF_Layout::input_time( 'special_on_time_end[]', $time_end );
-								ABPRF_Layout::button_delete(); ?>
-                        </div>
-                    </div>
-                </div>
-				<?php
-			}
-			//==============================//
-			public function get_date_array( array $date_infos = [] ): array {
-				$has_post_nonce = isset( $_POST['abprf_post_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['abprf_post_nonce'] ) ), 'abprf_post_nonce' );
-				$has_ajax_nonce = check_ajax_referer( 'abprf_admin_ajax_nonce', 'nonce', false );
-				if ( ( $has_post_nonce || $has_ajax_nonce ) && current_user_can( 'manage_options' ) ) {
-					$post_val                           = fn( $key, $default = '' ) => isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : $default;
-					$post_array                         = fn( $key ) => ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST[ $key ] ) ) : [];
-					$format_date                        = fn( $date ) => $date ? gmdate( 'Y-m-d', strtotime( $date ) ) : '';
-					$date_infos['date_type']            = $post_val( 'date_type', 'periodic_date' );
-					$date_infos['operation_time_start'] = $post_val( 'operation_time_start' );
-					$date_infos['operation_time_end']   = $post_val( 'operation_time_end' );
-					$date_infos['time_slot_length']     = $post_val( 'time_slot_length', '60' );
-					$date_infos['advance_date_number']  = $post_val( 'advance_date_number', '28' );
-					$date_infos['sale_close_before']    = $post_val( 'sale_close_before' );
-					$date_infos['sale_close_after']     = $post_val( 'sale_close_after' );
-					$date_infos['periodic_start_date']  = $format_date( $post_val( 'periodic_start_date' ) );
-					$date_infos['periodic_end_date']    = $format_date( $post_val( 'periodic_end_date' ) );
-					$date_infos['periodic_after']       = $post_val( 'periodic_after', '1' );
-					$date_rule                          = $post_val( 'date_rule' );
-					$date_infos['date_rule']            = $post_val( 'date_rule' );
-					$date_rule_array                    = $date_rule ? explode( ',', $date_rule ) : [];
-					if ( in_array( 'weekend', $date_rule_array ) ) {
-						$date_infos['weekend'] = $post_val( 'weekend' );
-					}
-					if ( in_array( 'specific_off_dates', $date_rule_array ) ) {
-						$specific_off_dates               = array_filter( $post_array( 'specific_off_dates' ) );
-						$date_infos['specific_off_dates'] = array_unique( array_map( fn( $d ) => gmdate( 'Y-m-d', strtotime( $d ) ), $specific_off_dates ) );
-					}
-					if ( in_array( 'off_date_range', $date_rule_array ) ) {
-						$off_schedules = [];
-						$from_dates    = $post_array( 'abprf_off_from' );
-						$to_dates      = $post_array( 'abprf_off_to' );
-						foreach ( $from_dates as $key => $from_date ) {
-							if ( $from_date && ! empty( $to_dates[ $key ] ) ) {
-								$off_schedules[] = [ 'from' => $from_date, 'to' => $to_dates[ $key ] ];
-							}
-						}
-						$date_infos['off_date_range'] = $off_schedules;
-					}
-					if ( in_array( 'special_on_dates', $date_rule_array ) ) {
-						$special_on_dates = $post_array( 'special_on_dates' );
-						$on_start         = $post_array( 'special_on_time_start' );
-						$on_end           = $post_array( 'special_on_time_end' );
-						$specific_on      = [];
-						foreach ( $special_on_dates as $key => $date ) {
-							if ( $date ) {
-								$specific_on[ $key ] = [ 'date' => $format_date( $date ), 'start' => $on_start[ $key ] ?? '', 'end' => $on_end[ $key ] ?? '' ];
-							}
-						}
-						$date_infos['special_on_dates'] = $specific_on;
-					}
-					if ( in_array( 'day_wise_time', $date_rule_array ) ) {
-						$time_info = [];
-						foreach ( ABPRF_Layout::week_day() as $key => $day ) {
-							$start = $post_val( $key . '_time_start' );
-							$end   = $post_val( $key . '_time_end' );
-							if ( $start && $end ) {
-								$time_info[ $key ] = [ 'start' => $start, 'end' => $end ];
-							}
-						}
-						$date_infos['day_wise_time'] = $time_info;
-					}
-					$specific_dates = $post_array( 'specific_dates' );
-					$spec_start     = $post_array( 'specific_time_start' );
-					$spec_end       = $post_array( 'specific_time_end' );
-					$specific       = [];
-					foreach ( $specific_dates as $key => $date ) {
-						if ( $date ) {
-							$specific[ $key ] = [ 'date' => $format_date( $date ), 'start' => $spec_start[ $key ] ?? '', 'end' => $spec_end[ $key ] ?? '' ];
-						}
-					}
-					$date_infos['specific_dates'] = $specific;
-				}
-
-				return $date_infos;
-			}
-			public function save_global_date(): void {
-				if ( ! check_ajax_referer( 'abprf_admin_ajax_nonce', 'nonce', false ) ) {
-					wp_send_json_error( [ 'msg' => __( 'Invalid security token.', 'abp-rentalforge' ) ], 403 );
-				}
-				if ( ! current_user_can( 'manage_options' ) ) {
-					wp_send_json_error( [ 'msg' => __( 'Insufficient permissions.', 'abp-rentalforge' ) ], 403 );
-				}
-				$post_val                  = fn( $key, $default = '' ) => isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : $default;
-				$date_infos                = $this->get_date_array();
-				$date_infos['date_format'] = $post_val( 'date_format' );
-				$date_infos['time_format'] = $post_val( 'time_format' );
-				update_option( 'abprf_dates', $date_infos );
-				ABPRF_Function::update_dates( 'global' );
-				ABPRF_Function::update_time_slot();
-				wp_send_json_success( [ 'msg' => __( 'Date Configuration Saved Successfully ! ! ', 'abp-rentalforge' ) ] );
-			}
+            </div>
+			<?php
 		}
-		new ABPRF_Dates();
+		public function off_day_range($from_date = '', $to_date = ''): void {
+			?>
+            <div class="delete_area">
+                <div class="_all_center">
+                    <div class="_group_content">
+						<?php
+						ABPRF_Layout::button_sort();
+						ABPRF_Layout::input_date('abprf_off_from[]', $from_date);
+						ABPRF_Layout::input_date('abprf_off_to[]', $to_date);
+						ABPRF_Layout::button_delete();
+						?>
+                    </div>
+                </div>
+            </div>
+			<?php
+		}
+		public function date_item($name, $date = ''): void {
+			?>
+            <div class="delete_area ">
+                <div class="_all_center">
+                    <div class="_group_content">
+						<?php
+						ABPRF_Layout::button_sort();
+						ABPRF_Layout::input_date($name, $date);
+						ABPRF_Layout::button_delete();
+						?>
+                    </div>
+                </div>
+            </div>
+			<?php
+		}
+		public function specific_date_settings($date_infos = []): void {
+			$date_type = ($date_infos['date_type'] ?? null) ?: 'periodic_date';
+			$specific_dates = $date_infos['specific_dates'] ?? [];
+			?>
+            <div class="setting_item  full_width configuration_content <?php echo esc_attr($date_type == 'specific_date' ? 'abp_active' : ''); ?>" data-close="#specific_date">
+                <div class="_f_wrap_fj_between">
+                    <span class="abp_label"><?php esc_html_e('Specific Dates & Times', 'abp-rentalforge'); ?></span>
+					<?php ABPRF_Layout::button_add_xs(__('Add Specific Date', 'abp-rentalforge')); ?>
+                </div>
+                <div class="insertable_area sortable_area _gap_xxs_f_wrap_mar_t_xxs">
+					<?php
+					if (sizeof($specific_dates)) {
+						foreach ($specific_dates as $specific_date) {
+							if (!empty($specific_date) && is_array($specific_date)) {
+								$this->specific_date_item($specific_date);
+							}
+						}
+					}
+					?>
+                </div>
+                <div class="abp_hidden">
+                    <div class="hidden_content">
+						<?php $this->specific_date_item(); ?>
+                    </div>
+                </div>
+                <div class="_divider_xxs"></div>
+				<?php ABPRF_Layout::info_text('specific_dates'); ?>
+            </div>
+			<?php
+		}
+		public function specific_date_item($specific_date = []): void {
+			$date = $specific_date['date'] ?? '';
+			$time_start = $specific_date['start'] ?? '';
+			$time_end = $specific_date['end'] ?? '';
+			?>
+            <div class="delete_area ">
+                <div class="_all_center">
+                    <div class="_group_content">
+						<?php
+						ABPRF_Layout::button_sort();
+						ABPRF_Layout::input_date('specific_dates[]', $date);
+						ABPRF_Layout::input_time('specific_time_start[]', $time_start);
+						ABPRF_Layout::input_time('specific_time_end[]', $time_end);
+						ABPRF_Layout::button_delete(); ?>
+                    </div>
+                </div>
+            </div>
+			<?php
+		}
+		public function special_on_date_item($specific_date = []): void {
+			$date = $specific_date['date'] ?? '';
+			$time_start = $specific_date['start'] ?? '';
+			$time_end = $specific_date['end'] ?? '';
+			?>
+            <div class="delete_area ">
+                <div class="_all_center">
+                    <div class="_group_content">
+						<?php
+						ABPRF_Layout::button_sort();
+						ABPRF_Layout::input_date('special_on_dates[]', $date);
+						ABPRF_Layout::input_time('special_on_time_start[]', $time_start);
+						ABPRF_Layout::input_time('special_on_time_end[]', $time_end);
+						ABPRF_Layout::button_delete(); ?>
+                    </div>
+                </div>
+            </div>
+			<?php
+		}
+		//==============================//
+		public function get_date_array(array $date_infos = []): array {
+			$format_date = fn($date) => $date ? gmdate('Y-m-d', strtotime($date)) : '';
+			$date_infos['date_type'] = ABPRF_Function::check_post_val('date_type', 'periodic_date');
+			$date_infos['operation_time_start'] = ABPRF_Function::check_post_val('operation_time_start');
+			$date_infos['operation_time_end'] = ABPRF_Function::check_post_val('operation_time_end');
+			$date_infos['time_slot_length'] = ABPRF_Function::check_post_val('time_slot_length', '60');
+			$date_infos['advance_date_number'] = ABPRF_Function::check_post_val('advance_date_number', '28');
+			$date_infos['sale_close_before'] = ABPRF_Function::check_post_val('sale_close_before');
+			$date_infos['sale_close_after'] = ABPRF_Function::check_post_val('sale_close_after');
+			$date_infos['periodic_start_date'] = $format_date(ABPRF_Function::check_post_val('periodic_start_date'));
+			$date_infos['periodic_end_date'] = $format_date(ABPRF_Function::check_post_val('periodic_end_date'));
+			$date_infos['periodic_after'] = ABPRF_Function::check_post_val('periodic_after', '1');
+			$date_rule = ABPRF_Function::check_post_val('date_rule');
+			$date_infos['date_rule'] = $date_rule;
+			$date_rule_array = $date_rule ? explode(',', $date_rule) : [];
+			if (in_array('weekend', $date_rule_array)) {
+				$date_infos['weekend'] = ABPRF_Function::check_post_val('weekend');
+			}
+			if (in_array('specific_off_dates', $date_rule_array)) {
+				$specific_off_dates = array_filter(ABPRF_Function::check_post_array('specific_off_dates'));
+				$date_infos['specific_off_dates'] = array_unique(array_map(fn($d) => gmdate('Y-m-d', strtotime($d)), $specific_off_dates));
+			}
+			if (in_array('off_date_range', $date_rule_array)) {
+				$off_schedules = [];
+				$from_dates = ABPRF_Function::check_post_array('abprf_off_from');
+				$to_dates = ABPRF_Function::check_post_array('abprf_off_to');
+				foreach ($from_dates as $key => $from_date) {
+					if ($from_date && !empty($to_dates[$key])) {
+						$off_schedules[] = ['from' => $from_date, 'to' => $to_dates[$key]];
+					}
+				}
+				$date_infos['off_date_range'] = $off_schedules;
+			}
+			if (in_array('special_on_dates', $date_rule_array)) {
+				$special_on_dates = ABPRF_Function::check_post_array('special_on_dates');
+				$on_start = ABPRF_Function::check_post_array('special_on_time_start');
+				$on_end = ABPRF_Function::check_post_array('special_on_time_end');
+				$specific_on = [];
+				foreach ($special_on_dates as $key => $date) {
+					if ($date) {
+						$specific_on[$key] = ['date' => $format_date($date), 'start' => $on_start[$key] ?? '', 'end' => $on_end[$key] ?? ''];
+					}
+				}
+				$date_infos['special_on_dates'] = $specific_on;
+			}
+			if (in_array('day_wise_time', $date_rule_array)) {
+				$time_info = [];
+				foreach (ABPRF_Layout::week_day() as $key => $day) {
+					$start = ABPRF_Function::check_post_val($key . '_time_start');
+					$end = ABPRF_Function::check_post_val($key . '_time_end');
+					if ($start && $end) {
+						$time_info[$key] = ['start' => $start, 'end' => $end];
+					}
+				}
+				$date_infos['day_wise_time'] = $time_info;
+			}
+			$specific_dates = ABPRF_Function::check_post_array('specific_dates');
+			$spec_start = ABPRF_Function::check_post_array('specific_time_start');
+			$spec_end = ABPRF_Function::check_post_array('specific_time_end');
+			$specific = [];
+			foreach ($specific_dates as $key => $date) {
+				if ($date) {
+					$specific[$key] = ['date' => $format_date($date), 'start' => $spec_start[$key] ?? '', 'end' => $spec_end[$key] ?? ''];
+				}
+			}
+			$date_infos['specific_dates'] = $specific;
+			return $date_infos;
+		}
+		public function save_global_date(): void {
+			ABPRF_Function::check_admin_ajax_nonce();
+			$date_infos = $this->get_date_array();
+			$date_infos['date_format'] = ABPRF_Function::check_post_val('date_format');
+			$date_infos['time_format'] = ABPRF_Function::check_post_val('time_format');
+			update_option('abprf_dates', $date_infos);
+			ABPRF_Function::update_dates('global');
+			ABPRF_Function::update_time_slot();
+			wp_send_json_success(['msg' => __('Date Configuration Saved Successfully ! ! ', 'abp-rentalforge'), 'type' => 'success']);
+		}
 	}
+	new ABPRF_Dates();
+}

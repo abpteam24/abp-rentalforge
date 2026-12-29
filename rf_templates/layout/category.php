@@ -2,7 +2,7 @@
 	if ( ! defined( 'ABSPATH' ) ) {
 		exit; // Exit if accessed directly
 	}
-	add_action( 'abprf_category_template', function ( $post_id, $ribbon = '' ) {
+	add_action( 'abprf_category', function ( $post_id, $ribbon = '' ) {
 		if ( ABPRF_Function::on_off( 'category' ) ) {
 			$post_id = absint( $post_id );
 			if ( $post_id <= 0 ) {
